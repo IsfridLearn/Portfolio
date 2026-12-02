@@ -7,7 +7,7 @@
    ------------------------------------------------------------------ */
 :root {
   --black: #080808;
-  --white: #F5F5F5;
+  --white: #FFFFFF;
   --red: #E50920;
   --red-deep: #8d0512;
   --char: #1A1A1A;
@@ -19,7 +19,7 @@
   --sans: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
   --mono: var(--font-mono), ui-monospace, Consolas, monospace;
   --poster: var(--font-poster), "Arial Narrow", Impact, sans-serif;
-  --display: var(--font-display), Impact, "Arial Narrow", sans-serif;
+  --display: var(--font-poster), Impact, "Arial Narrow", sans-serif;
 }
 
 html {

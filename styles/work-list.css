@@ -1,0 +1,37 @@
+/* The work index page, one row per project. */
+
+/* --------------------------------------------------------- All projects */
+.work-index { padding-top: clamp(72px, 7vw, 112px); overflow: hidden; }
+.work-list {
+  margin: clamp(88px, 10vw, 160px) var(--gutter) clamp(72px, 9vw, 144px);
+  border-bottom: 1px solid var(--white);
+}
+.work-row {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr) minmax(0, 14em) auto;
+  align-items: baseline;
+  gap: 8px var(--gap);
+  padding: clamp(10px, 1.2vw, 18px) 0;
+  border-top: 1px solid var(--white);
+  text-decoration: none;
+}
+.work-row-title {
+  font-size: clamp(48px, 7vw, 120px);
+  line-height: 0.92;
+}
+.work-row-blurb {
+  grid-column: 2 / 4;
+  max-width: 40em;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.work-row .sprite { align-self: center; }
+.work-row:hover { color: var(--red); }
+.work-row:hover .work-row-blurb { color: var(--white); }
+
+@media (max-width: 760px) {
+  .work-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .work-row-title, .work-row-blurb { grid-column: 1 / -1; }
+}
+.work-row-meta { display: grid; }
+.work-row-meta span:last-child { color: var(--red); }

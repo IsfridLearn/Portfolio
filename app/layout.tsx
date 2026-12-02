@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, IBM_Plex_Mono, IBM_Plex_Sans, League_Gothic } from "next/font/google";
+import { Geist, Geist_Mono, League_Gothic } from "next/font/google";
 import { pageMetadata, siteUrl } from "@/data/site";
 import "./globals.css";
 
-const sans = IBM_Plex_Sans({
+// Geist carries reading and the interface; Geist Mono the broadcast readouts;
+// League Gothic the name and the big statements.
+const sans = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const mono = IBM_Plex_Mono({
+const mono = Geist_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -18,13 +20,6 @@ const mono = IBM_Plex_Mono({
 const poster = League_Gothic({
   variable: "--font-poster",
   subsets: ["latin"],
-});
-
-// Editorial grotesk for headings, titles and statements.
-const display = Anton({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -37,15 +32,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#080808",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${sans.variable} ${mono.variable} ${poster.variable} ${display.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${poster.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

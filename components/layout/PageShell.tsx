@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Nav } from "@/components/layout/Nav";
+import { Hud } from "@/components/onair/Hud";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 
 type PageShellProps = {
@@ -18,7 +18,7 @@ export function PageShell({ children, footer, mainClassName, activeSection, navB
         Skip to content
       </a>
       <SmoothScroll />
-      <Nav active={activeSection} base={navBase} />
+      <Hud active={activeSection} base={navBase} />
       <main id="main" className={mainClassName}>
         {children}
       </main>

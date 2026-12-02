@@ -1,23 +1,26 @@
 import { ArchiveFooter } from "@/components/layout/Footer";
 import { PageShell } from "@/components/layout/PageShell";
-import { About } from "@/components/sections/About";
-import { BeyondTheScreen } from "@/components/sections/BeyondTheScreen";
+import { HeroStage } from "@/components/onair/HeroStage";
+import { Opening } from "@/components/onair/Opening";
+import { Reel } from "@/components/onair/Reel";
+import { Roles } from "@/components/onair/Roles";
+import { StackBoard } from "@/components/onair/StackBoard";
+import { Statement } from "@/components/onair/Statement";
+import { Takes } from "@/components/onair/Takes";
 import { Contact } from "@/components/sections/Contact";
-import { Experience } from "@/components/sections/Experience";
-import { Hero } from "@/components/sections/Hero";
-import { SelectedWork } from "@/components/sections/SelectedWork";
-import { Stack } from "@/components/sections/Stack";
 import { hasContact } from "@/data/contact";
 
+/** The homepage as one broadcast: the opening, the two worlds, the takes, the reel, the wrap. */
 export default function HomePage() {
   return (
     <PageShell footer={<ArchiveFooter />}>
-      <Hero />
-      <SelectedWork />
-      <Stack />
-      <Experience />
-      <BeyondTheScreen />
-      <About />
+      <Opening />
+      <HeroStage />
+      <Takes />
+      <StackBoard />
+      <Roles />
+      <Reel />
+      <Statement />
       {hasContact && <Contact />}
     </PageShell>
   );
