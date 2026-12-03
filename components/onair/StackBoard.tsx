@@ -24,7 +24,7 @@ export function StackBoard() {
       <header className="scene-head">
         <div>
           <p className="mono-label">
-            <b>Scene 02</b> Stack
+            <b>02</b> Stack
           </p>
           <h2 id="stack-title">What I build with, and where it went.</h2>
         </div>

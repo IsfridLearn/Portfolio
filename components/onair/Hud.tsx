@@ -5,7 +5,7 @@ import { contact } from "@/data/contact";
 import { navSections } from "@/data/navigation";
 import { useActiveSection } from "@/hooks/useActiveSection";
 
-const LABELS: Record<string, string> = { home: "Opening", work: "Selected work", beyond: "Beyond the screen" };
+const LABELS: Record<string, string> = { home: "Home", work: "Selected work", beyond: "Beyond the screen" };
 const SCENES = [{ id: "home", label: "Home" }, ...navSections].map((section) => ({
   id: section.id,
   label: LABELS[section.id] ?? section.label,
@@ -26,9 +26,7 @@ type HudProps = {
 };
 
 /**
- * The recording overlay that frames every page: a tally light, the real time spent
- * on the site as a timecode, the current scene, and the scene-select menu.
- * At the contact section the tally goes out and the readout says the take is a wrap.
+ * The bar that frames every page: the name, the current section, the résumé and the menu.
  */
 export function Hud({ active, base = "" }: HudProps) {
   const [open, setOpen] = useState(false);
@@ -36,31 +34,11 @@ export function Hud({ active, base = "" }: HudProps) {
   const scrolled = useActiveSection(SCENE_IDS);
   const current = active ?? scrolled;
   const index = Math.max(0, SCENES.findIndex((scene) => scene.id === current));
-  const wrap = !active && current === "contact";
   const hudRef = useRef<HTMLDivElement>(null);
-  const timeRef = useRef<HTMLSpanElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const resume = contact.resume.trim();
   const email = contact.email.trim();
-
-  // The timecode: time on the site, hours to frames at 24 fps. It freezes on the wrap.
-  useEffect(() => {
-    const start = performance.now();
-    let frame = 0;
-    let last = "";
-    const tick = (now: number) => {
-      const elapsed = (now - start) / 1000;
-      const text = `${pad(Math.floor(elapsed / 3600))}:${pad(Math.floor(elapsed / 60) % 60)}:${pad(Math.floor(elapsed) % 60)}:${pad(Math.floor((elapsed % 1) * 24))}`;
-      if (text !== last && timeRef.current && hudRef.current?.dataset.live !== "false") {
-        timeRef.current.textContent = text;
-        last = text;
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, []);
 
   // How far down the page you are, as a thin red line along the top edge.
   useEffect(() => {
@@ -188,20 +166,14 @@ export function Hud({ active, base = "" }: HudProps) {
 
   return (
     <>
-      <div ref={hudRef} className="hud" data-live={wrap ? "false" : "true"}>
+      <div ref={hudRef} className="hud">
         <span className="hud-progress" aria-hidden="true" />
-        <span className="corner tl" aria-hidden="true" />
-        <span className="corner tr" aria-hidden="true" />
-        <span className="corner bl" aria-hidden="true" />
-        <span className="corner br" aria-hidden="true" />
         <div className="hud-bar">
-          <p className="hud-rec" aria-hidden="true">
-            <span className="tally" />
-            <span>{wrap ? "Wrap" : "Rec"}</span>
-            <span ref={timeRef}>00:00:00:00</span>
-          </p>
+          <a className="hud-name" href={`${base}#home`} onClick={(event) => goToScene(event, "home")}>
+            Andrei Sanchez
+          </a>
           <p className="hud-scene" aria-live="polite">
-            <span>Scene {pad(index)}</span>
+            <span>{pad(index)}</span>
             <span>{SCENES[index].label}</span>
           </p>
           <div className="hud-right">
@@ -231,11 +203,11 @@ export function Hud({ active, base = "" }: HudProps) {
           className="menu-panel"
           role="dialog"
           aria-modal="true"
-          aria-label="Scene select"
+          aria-label="Sections"
           onKeyDown={onPanelKey}
         >
           <div className="menu-top">
-            <span>Scene select, 1 to {SCENES.length}</span>
+            <span>Sections, keys 1 to {SCENES.length}</span>
             <button type="button" className="menu-close" onClick={() => close(true)}>
               Close
             </button>

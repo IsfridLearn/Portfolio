@@ -1,0 +1,45 @@
+/* ================================================================ THE ACE
+   The opening, once per visit. Hidden unless the inline script marked <html data-ace>,
+   so without JavaScript the page is simply there. Above everything, the menu included. */
+
+.ace { display: none; position: fixed; inset: 0; z-index: 300; background: #060606; color: var(--ink); }
+html[data-ace] .ace { display: block; }
+.ace.broken { background: transparent; }
+.ace-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ace-ui { position: absolute; inset: 0; pointer-events: none; }
+.ace-top { position: absolute; left: 24px; right: 24px; top: 20px; display: flex; justify-content: space-between; align-items: center; font: 500 12px/1 var(--mono); color: var(--ink-3); transition: opacity .2s ease; }
+.ace-top a { pointer-events: auto; color: var(--ink); text-decoration: none; padding: 12px 0; border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+.ace-top a:hover { border-color: var(--red); }
+.ace-top a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.ace-hit { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; opacity: 0; pointer-events: none; }
+.ace-hit.on { pointer-events: auto; }
+.ace-hit:focus-visible { opacity: 1; outline: 2px solid var(--red); outline-offset: 8px; border-radius: 14px; }
+
+/* the prompt: three cut-out slabs, tilted and stacked, slammed in one after another */
+.ace-prompt { position: absolute; left: 0; right: 0; bottom: 8.5vh; display: grid; justify-items: center; gap: 14px; text-align: center; transition: opacity .2s ease; }
+.ace-cta { display: flex; align-items: center; transform: rotate(-4deg); }
+.ace-cta span { display: block; font: 400 clamp(26px, 2.5vw, 36px)/1 var(--poster); letter-spacing: .06em; text-transform: uppercase; padding: .2em .42em .14em; opacity: 0; }
+.ace-cta .a { background: #fff; color: #0a0a0a; transform: skewX(-12deg); box-shadow: 5px 5px 0 var(--red); }
+.ace-cta .b { position: relative; z-index: 1; margin: 0 -4px; background: var(--red); color: #fff; font-size: clamp(34px, 3.3vw, 48px); transform: skewX(-12deg) rotate(5deg) translateY(-6px); box-shadow: 5px 5px 0 #000, 5px 5px 0 2px #fff; }
+.ace-cta .c { background: #0a0a0a; color: #fff; outline: 2px solid #fff; outline-offset: -2px; transform: skewX(-12deg) rotate(-2deg) translateY(3px); }
+.ace-prompt small { font: 500 11px/1 var(--mono); color: var(--ink-3); opacity: 0; transition: opacity .5s ease .35s; }
+.ace-prompt.in .ace-cta span { animation: ace-slam .42s cubic-bezier(.2, 1.4, .4, 1) both; }
+.ace-prompt.in .ace-cta .b { animation-delay: .07s; }
+.ace-prompt.in .ace-cta .c { animation-delay: .14s; }
+.ace-prompt.in small { opacity: 1; }
+@keyframes ace-slam { from { opacity: 0; scale: 1.7; translate: 0 -10px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+.ace.entering .ace-top, .ace.entering .ace-prompt { opacity: 0; }
+
+/* the hero waits behind the card and makes its entrance as the card breaks */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ace="on"] .ox-hero .ox-name .ln > span { transform: translateY(108%); }
+  html[data-ace="on"] .ox-hero .ox-side, html[data-ace="on"] .ox-hero .ox-world, html[data-ace="on"] .ox-hero .ox-hint { opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .ace-top { left: 16px; right: 16px; }
+  .ace-prompt { bottom: 10vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ace-prompt.in .ace-cta span { animation: none; opacity: 1; }
+}

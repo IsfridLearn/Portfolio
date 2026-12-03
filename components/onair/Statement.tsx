@@ -52,7 +52,7 @@ export function Statement() {
 
   return (
     <section id="about" className="ox-about" aria-labelledby="about-title">
-      <p className="mono-label">Scene 05 About</p>
+      <p className="mono-label">05 About</p>
       <h2 id="about-title" className="ab-stmt">
         <span>
           {camLead}

@@ -97,7 +97,7 @@ export function Darkroom() {
       <div className="dr-pin">
         <div className="dr-panel">
           <p className="mono-label">
-            <b>Scene 04</b> Beyond the screen
+            <b>04</b> Beyond the screen
           </p>
           <h2 id="beyond-title">The darkroom.</h2>
           <p className="dr-lede">Model, brand ambassador and pageant titleholder. Point at a print to develop it.</p>

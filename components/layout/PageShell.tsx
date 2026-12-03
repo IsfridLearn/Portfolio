@@ -8,12 +8,15 @@ type PageShellProps = {
   mainClassName?: string;
   activeSection?: string;
   navBase?: string;
+  /** A full-screen opening shown before the page, kept outside <main> so the page can blur behind it. */
+  intro?: ReactNode;
 };
 
 /** The frame shared by every page: skip link, navigation, main content and footer. */
-export function PageShell({ children, footer, mainClassName, activeSection, navBase }: PageShellProps) {
+export function PageShell({ children, footer, mainClassName, activeSection, navBase, intro }: PageShellProps) {
   return (
     <div className="site">
+      {intro}
       <a className="skip" href="#main">
         Skip to content
       </a>

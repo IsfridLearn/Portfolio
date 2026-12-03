@@ -45,7 +45,7 @@ export function Roles() {
       <header className="scene-head">
         <div>
           <p className="mono-label">
-            <b>Scene 03</b> Experience
+            <b>03</b> Experience
           </p>
           <h2 id="experience-title">Three roles, learned project by project.</h2>
         </div>

@@ -10,9 +10,6 @@ import type { Project } from "@/types";
 type Frame = { project: number; shot: number; src: string; alt: string; logo: boolean };
 
 const pad = (value: number) => String(value).padStart(2, "0");
-const SECONDS_PER_FRAME = 4;
-const timecode = (seconds: number) =>
-  `00:${pad(Math.floor(seconds / 60))}:${pad(Math.floor(seconds) % 60)}:${pad(Math.floor((seconds % 1) * 24))}`;
 
 /** The first line of a project's role, without the middle-dot label style. */
 function rolePart(role: Project["role"]): string {
@@ -40,19 +37,17 @@ export function EditBay() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLSpanElement>(null);
-  const tcRef = useRef<HTMLSpanElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
   const progressRef = useRef(0);
   const [frameIndex, setFrameIndex] = useState(0);
   const frame = frames[frameIndex];
   const project = projects[frame.project];
 
-  // Moves the playhead and the timecode without re-rendering; re-renders only on a new frame.
+  // Moves the playhead without re-rendering; re-renders only on a new frame.
   const setProgress = (value: number) => {
     const p = Math.min(1, Math.max(0, value));
     progressRef.current = p;
     headRef.current?.style.setProperty("--p", p.toFixed(4));
-    if (tcRef.current) tcRef.current.textContent = timecode(p * total * SECONDS_PER_FRAME);
     const next = Math.min(total - 1, Math.floor(p * total));
     setFrameIndex((current) => (current === next ? current : next));
   };
@@ -135,7 +130,7 @@ export function EditBay() {
         <header className="scene-head eb-head">
           <div>
             <p className="mono-label">
-              <b>Scene 01</b> Selected work
+              <b>01</b> Selected work
             </p>
             <h2 id="work-title">The edit bay.</h2>
           </div>
@@ -157,10 +152,7 @@ export function EditBay() {
             ))}
             <span key={`wipe-${frame.project}`} className="eb-wipe" aria-hidden="true" />
             <p className="eb-osd tl" aria-hidden="true">
-              <span className="tally" /> Take {pad(frame.project + 1)}, screen {frame.shot + 1} of {shotsOf(frame.project).length}
-            </p>
-            <p className="eb-osd tr" aria-hidden="true">
-              <span ref={tcRef}>00:00:00:00</span>
+              Project {pad(frame.project + 1)}, screen {frame.shot + 1} of {shotsOf(frame.project).length}
             </p>
             <div key={`lt-${frame.project}`} className="eb-lower" aria-hidden="true">
               <span className="eb-lower-name">{project.title}</span>
@@ -172,7 +164,7 @@ export function EditBay() {
 
           <aside className="eb-notes" aria-live="polite">
             <p className="mono-label">
-              <b>Take {pad(frame.project + 1)}</b> of {pad(projects.length)}
+              <b>Project {pad(frame.project + 1)}</b> of {pad(projects.length)}
             </p>
             <h3 className="eb-title">{project.title}</h3>
             <p className="eb-blurb">{project.blurb}</p>
