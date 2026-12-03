@@ -35,7 +35,8 @@ export function SmoothScroll() {
     const handleClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = (event.target as HTMLElement).closest<HTMLAnchorElement>("a[href*='#']");
-      if (!link || link.target === "_blank" || link.classList.contains("skip")) return;
+      // The scene menu handles its own links: it must unfreeze the page before scrolling.
+      if (!link || link.target === "_blank" || link.classList.contains("skip") || link.closest(".menu")) return;
       const url = new URL(link.href, location.href);
       if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
       const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
@@ -73,15 +74,38 @@ export function SmoothScroll() {
     );
     titles.forEach((title) => reveal.observe(title));
 
-    // Pinned scenes measure after fonts and images settle.
-    const refresh = () => ScrollTrigger.refresh();
+    // Pinned scenes measure after fonts and images settle. Arriving with a section in the
+    // address (from the menu on another page), land on it once the measuring is done.
+    // The landing holds through every re-measure until the visitor scrolls on their own.
+    let holding = Boolean(location.hash);
+    const release = () => {
+      holding = false;
+    };
+    const land = () => {
+      if (!holding) return;
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!target) return;
+      const offset = target.id === "home" ? 0 : ANCHOR_OFFSET;
+      if (lenis) lenis.scrollTo(target, { offset, immediate: true, force: true });
+      else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset });
+    };
+    const refresh = () => {
+      ScrollTrigger.refresh();
+      requestAnimationFrame(land);
+    };
     window.addEventListener("load", refresh);
     document.fonts?.ready.then(refresh);
+    const landTimers = [600, 1500, 3000].map((ms) => window.setTimeout(refresh, ms));
+    const stopTimer = window.setTimeout(release, 3200);
+    for (const type of ["wheel", "touchstart", "keydown"]) window.addEventListener(type, release, { once: true, passive: true });
 
     return () => {
       if (tick) gsap.ticker.remove(tick);
       document.removeEventListener("click", handleClick, true);
       window.removeEventListener("load", refresh);
+      landTimers.forEach((timer) => window.clearTimeout(timer));
+      window.clearTimeout(stopTimer);
+      for (const type of ["wheel", "touchstart", "keydown"]) window.removeEventListener(type, release);
       lockWatch.disconnect();
       reveal.disconnect();
       titles.forEach((title) => title.classList.remove("wipe-wait", "wipe-in"));

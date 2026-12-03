@@ -16,11 +16,11 @@ export const portfolioCase: CaseStudyContent = {
   id: "portfolio",
   lead: portfolioShot(
     "",
-    "The opening screen of this portfolio, with the name Andrei Sanchez in red across a portrait",
-    "The front page, in the dark print",
+    "The opening screen of this portfolio: the portrait cut into shards, the middle ones turned into code by the cursor",
+    "The front page: the shattered portrait, part camera and part code",
   ),
   intro: [
-    { label: "What it is", text: "My personal site, designed as an archive of one person in two prints." },
+    { label: "What it is", text: "My personal site, built as a live broadcast of one person: some of the time on camera, some of it in code." },
     {
       label: "The idea",
       text: "My first version leaned on template content and didn't say who I am. I wanted a site that introduces me, what I do and what I'm learning.",
@@ -32,30 +32,30 @@ export const portfolioCase: CaseStudyContent = {
   tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   techNote: "Built on the Next.js App Router. Fonts load through next/font and images through next/image.",
   direction: [
-    "The page is black, white and one red, with a poster headline for every section.",
-    "League Gothic carries the name and section titles, Anton the headings and statements, IBM Plex Sans the reading and IBM Plex Mono the labels.",
-    "The same portrait is printed dark and light, and one button swaps between the two.",
-    "Image details are reduced to 1-bit dither, the way early computers drew photographs, and jump to the real image on hover.",
+    "The whole site is framed as a live broadcast: a recording light, a real timecode and the name of the current scene.",
+    "Black, white and one red, and the red only marks what is live, chosen or moving.",
+    "Geist carries the reading and the interface, Geist Mono the broadcast readouts, and League Gothic the name and the big statements.",
+    "Projects are clips in an edit bay, and photographs are prints in a darkroom under a red safelight.",
   ],
   shots: [
     portfolioShot(
-      "-light",
-      "The front page in the light print, with the portrait in a white suit",
-      "The same front page, in the light print",
+      "-bay",
+      "Selected work as an edit bay: a monitor showing Isfridia, a lower third with its name, and a timeline of every project",
+      "Selected work, scrubbed like footage in an edit bay",
     ),
     portfolioShot(
-      "-work",
-      "The Selected Work section, showing one project as a cut-paper spread with its screenshots and details",
-      "Selected Work, one cut-paper spread per project",
+      "-dark",
+      "Beyond the screen as a darkroom: a pageant photograph as a red print, developed into black and white around the cursor",
+      "Beyond the screen, developed by hand in the darkroom",
     ),
   ],
   features: [
-    "Print dark and print light: one button swaps the front-page portrait between the two prints",
-    "Selected Work as cut-paper spreads, changed with the arrows, the arrow keys or a swipe",
+    "A shattered hero portrait whose shards turn into code under the cursor",
+    "Selected work as an edit bay, scrubbed by scrolling, dragging the playhead or the arrow keys",
+    "Beyond the screen as a darkroom, where the cursor develops each red print into black and white",
     "A case-study page for every project",
-    "Dithered contact sheet in Beyond the Screen, revealing each photo on hover",
-    "Navigation that marks the section you are reading",
-    "An archive index in the footer that lists every project and photo by its file number",
+    "A recording overlay that names the current scene, and a full-height scene menu with number keys",
+    "Smooth scrolling with Lenis and pinned scenes with GSAP, all off under reduced motion",
   ],
   implementation: [
     {
@@ -64,15 +64,15 @@ export const portfolioCase: CaseStudyContent = {
     },
     {
       label: "Components",
-      text: "The homepage is built from section components, such as Hero, Selected Work and Stack, inside a shared shell with the navigation and footer.",
+      text: "The homepage is built from scene components, such as the shattered hero, the edit bay and the darkroom, inside a shared shell with the recording overlay and footer.",
     },
     {
       label: "Styles",
       text: "Plain CSS split by section in the styles folder, with shared colors, fonts and spacing set once in base.css.",
     },
     {
-      label: "Generated art",
-      text: "The smeared portraits and red outlines on the front page are made from the original photos by a Node script using sharp.",
+      label: "Drawn in the browser",
+      text: "The code side of the hero portrait is drawn on a canvas in the browser, from the photograph and the site’s own source code.",
     },
   ],
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { contact } from "@/data/contact";
 import { navSections } from "@/data/navigation";
 import { useActiveSection } from "@/hooks/useActiveSection";
@@ -12,6 +12,8 @@ const SCENES = [{ id: "home", label: "Home" }, ...navSections].map((section) => 
 }));
 const SCENE_IDS = SCENES.map((scene) => scene.id);
 const pad = (value: number) => String(value).padStart(2, "0");
+// A scene lands just below the overlay's bar.
+const SCENE_OFFSET = 64;
 
 type LenisLike = { stop: () => void; start: () => void };
 const lenis = () => (window as unknown as { __lenis?: LenisLike }).__lenis;
@@ -108,6 +110,35 @@ export function Hud({ active, base = "" }: HudProps) {
     // Focus the current scene only when the menu opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, shown]);
+
+  // Choosing a scene: unfreeze the page first, then glide there. On another page, a normal link.
+  const goToScene = (event: ReactMouseEvent<HTMLAnchorElement>, id: string) => {
+    if (base) {
+      close(false);
+      return;
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    close(false);
+    const smooth = lenis() as (LenisLike & { scrollTo: (target: HTMLElement, options?: object) => void }) | undefined;
+    smooth?.start();
+    document.documentElement.classList.remove("menu-open");
+    const offset = id === "home" ? 0 : -SCENE_OFFSET;
+    const arrived = () => Math.abs(target.getBoundingClientRect().top + offset) < 24;
+    // If the page re-measures mid-glide (fonts or images still landing), finish the move.
+    const settle = () => {
+      if (arrived()) return;
+      if (smooth) smooth.scrollTo(target, { offset, immediate: true, force: true });
+      else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset });
+    };
+    requestAnimationFrame(() => {
+      if (smooth) smooth.scrollTo(target, { offset, force: true, onComplete: settle });
+      else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset });
+      history.pushState(null, "", `#${id}`);
+      window.setTimeout(settle, 2200);
+    });
+  };
 
   const close = (returnFocus: boolean) => {
     panelRef.current?.closest(".menu")?.classList.remove("open");
@@ -217,7 +248,7 @@ export function Hud({ active, base = "" }: HudProps) {
                   href={`${base}#${scene.id}`}
                   aria-current={i === index}
                   style={{ "--i": i } as CSSProperties}
-                  onClick={() => close(false)}
+                  onClick={(event) => goToScene(event, scene.id)}
                 >
                   <span className="n">{pad(i)}</span>
                   <span className="t">{scene.label}</span>

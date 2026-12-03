@@ -19,7 +19,7 @@ export const experience: ExperienceContent = {
       shots: [
         shot(
           "work-portfolio",
-          "The opening screen of this portfolio, with the name Andrei Sanchez in red across a portrait",
+          "The opening screen of this portfolio: the portrait cut into shards, the middle ones turned into code by the cursor",
         ),
       ],
       link: { label: "This portfolio", href: "/work/portfolio" },

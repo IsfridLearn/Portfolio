@@ -118,44 +118,6 @@
 .scene-head > p { margin: 0; max-width: 36ch; color: var(--ink-2); font-size: 16px; line-height: 1.5; text-align: right; }
 .scene-head .mono-label { margin: 0; }
 
-/* ---------------------------------------------------------- selected work: takes */
-.ox-takes { position: relative; padding-top: clamp(96px, 12vw, 168px); background: var(--black); }
-.tk-stage { position: relative; margin-top: clamp(40px, 5vw, 72px); }
-.tk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 72px); align-items: center; padding: 48px var(--gut); }
-.tk-info { display: grid; gap: 18px; align-content: center; }
-.tk-take { font: 500 13px/1 var(--mono); color: var(--red); }
-.tk-title { margin: 0; overflow: hidden; font: 400 clamp(76px, 9.4vw, 168px)/.84 var(--poster); text-transform: uppercase; color: var(--ink); }
-.tk-title span { display: block; padding-bottom: .04em; }
-.tk-meta { font: 500 13px/1.4 var(--mono); color: var(--ink-3); }
-.tk-blurb { max-width: 42ch; margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink-2); }
-.tk-facts { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 15px; }
-.tk-facts dt { color: var(--ink-3); }
-.tk-facts dd { margin: 0; color: var(--ink); }
-.tk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 6px; }
-.tk-view { display: grid; grid-template-rows: auto 52px; gap: 14px; perspective: 1600px; background: var(--black); }
-.tk-screen { position: relative; aspect-ratio: 1.9 / 1; overflow: hidden; background: var(--wall); border: 1px solid var(--line); transform-style: preserve-3d; }
-.tk-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity .5s ease; }
-.tk-screen img[data-on="false"] { opacity: 0; }
-.tk-screen.logo { display: grid; place-items: center; background: var(--red); }
-.tk-screen.logo img { position: static; width: 26%; height: auto; }
-.tk-logo-note { position: absolute; left: 18px; bottom: 16px; font: 500 13px/1 var(--mono); color: var(--black); }
-.tk-thumbs { display: flex; gap: 8px; }
-.tk-thumb { width: 92px; height: 50px; padding: 0; overflow: hidden; border: 1px solid var(--line); background: var(--wall); opacity: .5; cursor: pointer; transition: opacity .2s ease, border-color .2s ease; }
-.tk-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.tk-thumb[aria-pressed="true"] { opacity: 1; border-color: var(--red); }
-.tk-thumb:hover { opacity: 1; }
-.tk-rail { display: none; }
-.tk-bar { display: none; }
-
-/* pinned on wide screens: one take fills the screen, scroll cuts to the next */
-.ox-takes.is-pinned .tk-stage { height: 100svh; margin-top: 0; overflow: hidden; }
-.ox-takes.is-pinned .tk { position: absolute; inset: 0; padding: calc(var(--hud-h) + 32px) var(--gut) 96px; }
-.ox-takes.is-pinned .tk-screen { will-change: clip-path; }
-.ox-takes.is-pinned .tk-rail { position: absolute; z-index: 6; left: var(--gut); right: var(--gut); bottom: 32px; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; }
-.tk-rail button { display: grid; gap: 8px; padding: 10px 0 0; background: none; border: 0; border-top: 2px solid #2b2b2b; color: var(--ink-3); text-align: left; font: 500 13px/1 var(--mono); cursor: pointer; transition: color .2s ease, border-color .2s ease; }
-.tk-rail button[aria-current="true"] { border-top-color: var(--red); color: var(--ink); }
-.ox-takes.is-pinned .tk-bar { display: block; position: absolute; z-index: 7; top: -4%; bottom: -4%; left: 110%; width: 22px; background: var(--red); transform: skewX(-10deg); pointer-events: none; }
-
 /* ------------------------------------------------------------------- stack */
 .ox-stack { padding: clamp(110px, 13vw, 180px) 0 clamp(80px, 9vw, 140px); background: var(--black); }
 .st-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 72px); margin-top: 56px; padding: 0 var(--gut); align-items: start; }
@@ -191,28 +153,6 @@
 .role-peek.on { opacity: 1; }
 .role-peek img { transition: opacity .2s ease; }
 .roles-note { margin: 0 var(--gut); padding-top: 18px; font-size: 15px; color: var(--ink-3); }
-
-/* ---------------------------------------------------------- beyond: the reel */
-.ox-reel { position: relative; padding: clamp(80px, 9vw, 140px) 0; background: var(--black); }
-.reel-track { display: flex; align-items: flex-end; gap: clamp(16px, 2vw, 32px); padding: 56px var(--gut) 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.reel-track::-webkit-scrollbar { display: none; }
-.reel-intro { flex: 0 0 min(420px, 82vw); scroll-snap-align: start; display: grid; gap: 24px; align-self: stretch; align-content: end; }
-.reel-intro h3 { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
-.reel-intro ul { list-style: none; margin: 0; padding: 0; }
-.reel-intro li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-weight: 500; }
-.reel-intro li span { color: var(--ink-3); font-weight: 400; }
-.reel-item { flex: 0 0 auto; scroll-snap-align: center; margin: 0; display: grid; gap: 12px; }
-.reel-photo { position: relative; display: block; height: clamp(360px, 66svh, 680px); padding: 0; overflow: hidden; border: 0; background: var(--wall); cursor: zoom-in; }
-.reel-photo img { height: 100%; width: auto; filter: grayscale(1) contrast(1.08); transition: transform .8s var(--ease-out); }
-.reel-photo .duo { position: absolute; inset: 0; background: var(--red); mix-blend-mode: multiply; transition: opacity .6s ease; }
-.reel-item.lit .duo, .reel-photo:hover .duo, .reel-photo:focus-visible .duo { opacity: 0; }
-.reel-photo:hover img { transform: scale(1.025); }
-.reel-cap { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500; }
-.reel-cap span { font: 500 12px/1.6 var(--mono); color: var(--ink-3); }
-.ox-reel.is-pinned { padding-bottom: 0; }
-.ox-reel.is-pinned .reel-pin { height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--hud-h) + 12px); overflow: hidden; }
-.ox-reel.is-pinned .reel-photo { height: min(58svh, 600px); }
-.ox-reel.is-pinned .reel-track { overflow: visible; scroll-snap-type: none; width: max-content; padding-top: 32px; }
 
 /* ----------------------------------------------------- about: the statement */
 .ox-about { padding: clamp(110px, 13vw, 190px) var(--gut); background: var(--red); color: var(--black); text-align: center; }
