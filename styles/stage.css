@@ -33,6 +33,17 @@
 /* Sized by the longest line (--fit, set in Stage.tsx) so any headline fits its column. */
 .stage-title { margin: 0; font: 800 max(24px, min(5.4cqi, calc(48cqi / (var(--fit, 9) * .95))))/.94 var(--display); font-stretch: 125%; letter-spacing: -.02em; text-transform: uppercase; }
 .stage-lead { margin: 2.4cqi 0 0; max-width: 34cqi; font: 400 max(14px, 1.4cqi)/1.5 var(--sans); color: rgb(244 242 237 / .8); }
+.stage-ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.stage-ln > span { display: block; }
+
+/* Arrival: the headline lines rise out of their masks one after another and settle from
+   wide to tight; the sentence and the instruments follow. Once, on load; nothing waits. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .stage-ln > span { animation: stage-ln 1.15s var(--o) calc(.2s + var(--i, 0) * .09s) backwards; }
+  .js :is(.stage-lead, .stage-out, .stage-side, .stage-idx, .stage-foot) { animation: stage-fade 1s var(--o) .7s backwards; }
+  @keyframes stage-ln { from { transform: translateY(108%); letter-spacing: .06em; } }
+  @keyframes stage-fade { from { opacity: 0; } }
+}
 
 .stage-out { position: absolute; right: var(--gut); top: calc(var(--bar) + 12px); z-index: 4; display: flex; align-items: center; gap: 10px; }
 .stage-sq { min-width: 32px; min-height: 32px; border: 1px solid rgb(244 242 237 / .35); background: none; color: inherit; font: 500 13px/1 var(--sans); cursor: pointer; transition: border-color .2s, background-color .2s; }

@@ -1,6 +1,7 @@
 import { About } from "@/components/home/About";
 import { Contact } from "@/components/home/Contact";
 import { Stage } from "@/components/home/Stage";
+import { Transitions } from "@/components/home/Transitions";
 import { Work } from "@/components/home/Work";
 import { ArchiveFooter } from "@/components/layout/Footer";
 import { PageShell } from "@/components/layout/PageShell";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Work />
       <About />
       {hasContact && <Contact />}
+      <Transitions />
     </PageShell>
   );
 }

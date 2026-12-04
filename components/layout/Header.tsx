@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type CSSProperties } from "react";
 import { contact } from "@/data/contact";
 import { navSections } from "@/data/navigation";
 import { useActiveSection } from "@/hooks/useActiveSection";
 
+// How long the menu takes to close (header.css, menu-shut).
+const SHUT_MS = 520;
 // "home" is tracked too, so no section is marked while the hero is on screen.
 const IDS = ["home", ...navSections.map((section) => section.id)];
 type Ground = "black" | "paper" | "red";
-type LenisLike = { stop: () => void; start: () => void };
+type LenisLike = { stop: () => void; start: () => void; scrollTo: (target: Element, options: { offset: number; force: boolean }) => void };
 const lenis = () => (window as unknown as { __lenis?: LenisLike }).__lenis;
 
 type HeaderProps = {
@@ -26,6 +28,8 @@ type HeaderProps = {
  */
 export function Header({ active, base = "" }: HeaderProps) {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const shutTimer = useRef(0);
   const [ground, setGround] = useState<Ground>("black");
   const scrolled = useActiveSection(IDS);
   const current = active ?? scrolled;
@@ -40,13 +44,14 @@ export function Header({ active, base = "" }: HeaderProps) {
     const sync = () => {
       frame = 0;
       const y = 32;
-      for (const section of document.querySelectorAll<HTMLElement>("main [data-ground], footer[data-ground]")) {
+      // Sections can overlap while one slides over another (components/home/Transitions.tsx);
+      // the later one is on top, so the last match wins.
+      let found: Ground | null = null;
+      for (const section of document.querySelectorAll<HTMLElement>("main [data-ground]")) {
         const box = section.getBoundingClientRect();
-        if (box.top <= y && box.bottom > y) {
-          setGround((section.dataset.ground as Ground) ?? "black");
-          return;
-        }
+        if (box.top <= y && box.bottom > y) found = (section.dataset.ground as Ground) ?? "black";
       }
+      if (found) setGround(found);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(sync);
@@ -73,9 +78,38 @@ export function Header({ active, base = "" }: HeaderProps) {
     };
   }, [open]);
 
+  useEffect(() => () => window.clearTimeout(shutTimer.current), []);
+
+  // Closing plays the opening backwards (the curtain lifts, the items drop away), then hides.
   const close = (returnFocus: boolean) => {
-    setOpen(false);
-    if (returnFocus) triggerRef.current?.focus({ preventScroll: true });
+    if (!open || closing) return;
+    const finish = () => {
+      setClosing(false);
+      setOpen(false);
+      if (returnFocus) triggerRef.current?.focus({ preventScroll: true });
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+    setClosing(true);
+    shutTimer.current = window.setTimeout(finish, SHUT_MS);
+  };
+
+  // A section link on this page: free the page and glide there while the curtain lifts.
+  const go = (event: ReactMouseEvent<HTMLAnchorElement>, id: string) => {
+    const target = base ? null : document.getElementById(id);
+    close(false);
+    if (!target) return;
+    event.preventDefault();
+    document.documentElement.classList.remove("menu-open");
+    const offset = id === "home" ? 0 : -64;
+    const glide = lenis();
+    if (glide) {
+      glide.start();
+      glide.scrollTo(target, { offset, force: true });
+    } else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset, behavior: "smooth" });
+    history.pushState(null, "", `#${id}`);
   };
 
   const onMenuKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -108,7 +142,9 @@ export function Header({ active, base = "" }: HeaderProps) {
           {navSections.map((section) => (
             <li key={section.id}>
               <a href={`${base}#${section.id}`} aria-current={current === section.id ? "true" : undefined}>
-                {section.label}
+                <span className="roll">
+                  <span>{section.label}</span>
+                </span>
               </a>
             </li>
           ))}
@@ -134,17 +170,23 @@ export function Header({ active, base = "" }: HeaderProps) {
           aria-controls="site-menu"
           onClick={() => (open ? close(true) : setOpen(true))}
         >
-          {open ? "Close" : "Menu"}
+          {open && !closing ? "Close" : "Menu"}
         </button>
       </div>
 
-      <div id="site-menu" ref={menuRef} className="menu" hidden={!open} role="dialog" aria-modal="true" aria-label="Menu" onKeyDown={onMenuKey}>
+      <div id="site-menu" ref={menuRef} className="menu" hidden={!open} data-state={closing ? "out" : "in"} role="dialog" aria-modal="true" aria-label="Menu" onKeyDown={onMenuKey}>
         <nav aria-label="Sections">
           <ul className="menu-list">
-            {navSections.map((section) => (
-              <li key={section.id}>
-                <a href={`${base}#${section.id}`} aria-current={current === section.id ? "true" : undefined} onClick={() => close(false)}>
-                  {section.label}
+            {navSections.map((section, i) => (
+              <li key={section.id} style={{ "--i": i } as CSSProperties}>
+                <a href={`${base}#${section.id}`} aria-current={current === section.id ? "true" : undefined} onClick={(event) => go(event, section.id)}>
+                  <span className="menu-n t-meta" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="menu-t">
+                    <span>{section.label}</span>
+                  </span>
+                  <span className="menu-arw" aria-hidden="true" />
                 </a>
               </li>
             ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { ContentImage } from "@/components/ui/ContentImage";
 import { prints } from "@/data/photos";
 import { profile, stage } from "@/data/profile";
@@ -62,11 +62,11 @@ export function Stage() {
           <span className="sr-only">
             {profile.first} {profile.last}:{" "}
           </span>
+          {/* One mask per line: the lines rise into place on arrival (stage.css). */}
           {stage.headline.map((line, i) => (
-            <Fragment key={line}>
-              {i > 0 && <br />}
-              {line}
-            </Fragment>
+            <span key={line} className="stage-ln" style={{ "--i": i } as CSSProperties}>
+              <span>{line}</span>
+            </span>
           ))}
         </h1>
         <p className="stage-lead">{stage.sentence}</p>

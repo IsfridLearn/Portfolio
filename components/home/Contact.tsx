@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { contact } from "@/data/contact";
 
 type Pulse = { x: number; t: number; dir: 1 | -1; a: number };
@@ -221,10 +221,16 @@ export function Contact() {
         <span data-clock>Davao City · UTC+8</span>
       </div>
 
-      <h2 id="contact-title" className="ct-title" data-rise>
-        <span>
-          <span>Write to me.</span>
-        </span>
+      {/* Word by word, each out of its own mask (base.css, .rise-words). */}
+      <h2 id="contact-title" className="ct-title rise-words" data-rise>
+        {["Write", "to", "me."].map((word, i) => (
+          <Fragment key={word}>
+            {i > 0 && " "}
+            <span>
+              <span>{word}</span>
+            </span>
+          </Fragment>
+        ))}
       </h2>
       <p className="ct-lead" data-fade>
         {contact.lead}

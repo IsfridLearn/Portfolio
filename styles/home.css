@@ -1,6 +1,11 @@
 /* ================================================================== About
    On black: headline, the statement filling in as it is read, the profile photo. */
-.about { padding: clamp(96px, 11vw, 170px) var(--gut) clamp(80px, 9vw, 140px); }
+.about { position: relative; padding: clamp(110px, 12vw, 180px) var(--gut) clamp(80px, 9vw, 140px); }
+/* The ribbon lies across the seam with the work, half on the paper, half on the black. */
+.ribbon { position: absolute; left: -4%; right: -4%; top: 0; z-index: 3; translate: 0 -50%; rotate: -2deg; background: var(--red); color: var(--white); overflow: hidden; pointer-events: none; }
+.ribbon-track { display: flex; width: max-content; margin: 0; padding: clamp(10px, 1.1vw, 18px) 0; font: 800 clamp(17px, 2vw, 32px)/1 var(--display); font-stretch: 125%; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; will-change: transform; }
+.ribbon-track > span { display: inline-flex; align-items: center; }
+.ribbon-track i { display: inline-block; width: .3em; height: .3em; margin: 0 .7em; background: var(--ink); }
 .about-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 120px); align-items: start; }
 .about-title { margin: 14px 0 clamp(40px, 5vw, 72px); font-size: clamp(36px, 4.4vw, 76px); }
 .about-title > span + span { color: var(--mute); }

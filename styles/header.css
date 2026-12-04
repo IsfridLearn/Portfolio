@@ -17,6 +17,10 @@
 .hdr-nav ul { display: flex; gap: clamp(18px, 2.2vw, 34px); margin: 0; padding: 0; list-style: none; }
 .hdr-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font: 500 14px/1 var(--sans); color: var(--mute); transition: color .2s ease; }
 .hdr-nav a:hover, .hdr-nav a[aria-current="true"] { color: var(--fg); }
+/* The label rolls: a copy drawn by its own shadow comes up from below as it leaves. */
+.roll { display: inline-block; overflow: hidden; line-height: 1.2; vertical-align: top; }
+.roll > span { display: inline-block; text-shadow: 0 1.4em currentColor; transition: translate .45s var(--o); }
+.hdr-nav a:hover .roll > span, .hdr-nav a:focus-visible .roll > span { translate: 0 -1.4em; }
 .hdr-nav a::before { content: ""; position: absolute; left: -11px; top: 50%; width: 3px; height: 15px; margin-top: -8px; background: var(--red); transform: scaleY(0); transition: transform .24s var(--o); }
 .hdr-nav a[aria-current="true"]::before { transform: scaleY(1); }
 [data-ground="red"] .hdr-nav a::before { background: var(--white); }
@@ -33,19 +37,42 @@
 /* --------------------------------------------------------------- the menu */
 .menu { position: fixed; inset: var(--bar) 0 0; z-index: 89; display: flex; flex-direction: column; justify-content: space-between; padding: 6vh var(--gut) max(28px, env(safe-area-inset-bottom)); background: var(--ink); color: var(--paper); overflow-y: auto; }
 .menu[hidden] { display: none; }
-.menu-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
-.menu-list a { position: relative; display: inline-block; padding: 4px 0; font: 600 clamp(40px, 11vw, 72px)/1 var(--display); letter-spacing: -.035em; color: var(--paper); }
-.menu-list a[aria-current="true"]::after { content: ""; display: inline-block; width: .1em; height: .8em; margin-left: .14em; background: var(--red); vertical-align: -.04em; }
+.menu-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+/* Each item: its number, the word out of a mask, and an arrow line that draws on hover.
+   The current section keeps its arrow, in red. */
+.menu-list a { position: relative; display: inline-flex; align-items: center; gap: 0 14px; padding: 6px 0; font: 800 clamp(44px, 12vw, 84px)/.95 var(--display); font-stretch: 125%; letter-spacing: -.02em; text-transform: uppercase; color: var(--paper); transition: opacity .3s var(--ui); }
+.menu-n { align-self: flex-start; min-width: 2ch; padding-top: .5em; color: var(--mute); transition: color .3s var(--ui); }
+.menu-t { display: inline-block; overflow: hidden; padding-bottom: .04em; }
+.menu-t > span { display: inline-block; }
+.menu-arw { position: relative; width: 0; height: 2px; background: currentColor; transition: width .45s var(--o); }
+.menu-arw::after { content: ""; position: absolute; right: 0; top: 50%; width: 10px; height: 10px; border: solid currentColor; border-width: 2px 2px 0 0; translate: 0 -50%; rotate: 45deg; opacity: 0; transition: opacity .2s var(--ui); }
+.menu-list a:hover .menu-arw, .menu-list a:focus-visible .menu-arw, .menu-list a[aria-current="true"] .menu-arw { width: .9em; }
+.menu-list a:hover .menu-arw::after, .menu-list a:focus-visible .menu-arw::after, .menu-list a[aria-current="true"] .menu-arw::after { opacity: 1; }
+.menu-list a[aria-current="true"] { color: var(--paper); }
+.menu-list a[aria-current="true"] .menu-arw, .menu-list a[aria-current="true"] .menu-n { color: var(--red); }
+.menu-list:hover a:not(:hover) { opacity: .4; }
 .menu-foot { display: grid; gap: 6px; padding-top: 32px; border-top: 1px solid rgb(244 242 237 / .16); }
 .menu-foot a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 .menu-mail { font: 600 20px/1.2 var(--sans); overflow-wrap: anywhere; }
 .menu-close { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--mute); font: 500 14px/1 var(--sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+/* Opening: a curtain comes down from the bar, the words rise out of their masks one after
+   another, the details follow. Closing (data-state="out", Header.tsx) plays it backwards. */
 @media (prefers-reduced-motion: no-preference) {
-  .menu:not([hidden]) .menu-list li { animation: menu-in .5s var(--o) backwards; }
-  .menu:not([hidden]) .menu-list li:nth-child(2) { animation-delay: .04s; }
-  .menu:not([hidden]) .menu-list li:nth-child(3) { animation-delay: .08s; }
-  .menu:not([hidden]) .menu-list li:nth-child(4) { animation-delay: .12s; }
-  @keyframes menu-in { from { opacity: 0; translate: 0 14px; } }
+  .menu:not([hidden]) { animation: menu-open .62s var(--io) both; }
+  .menu:not([hidden]) .menu-t > span { animation: menu-rise .85s var(--o) calc(.16s + var(--i, 0) * .07s) backwards; }
+  .menu:not([hidden]) .menu-n, .menu:not([hidden]) .menu-foot { animation: menu-fade .6s var(--o) .42s backwards; }
+  .menu[data-state="out"] { animation: menu-shut .52s var(--io) both; }
+  .menu[data-state="out"] .menu-t > span { animation: menu-drop .32s var(--io) both; }
+  .menu[data-state="out"] .menu-n, .menu[data-state="out"] .menu-foot { animation: menu-gone .2s var(--ui) both; }
+  @keyframes menu-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes menu-shut { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+  @keyframes menu-rise { from { transform: translateY(105%); } }
+  @keyframes menu-drop { to { transform: translateY(-105%); } }
+  @keyframes menu-fade { from { opacity: 0; } }
+  @keyframes menu-gone { to { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll > span, .menu-arw, .menu-list a { transition: none; }
 }
 
 @media (max-width: 899px) {
