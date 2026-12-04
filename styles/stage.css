@@ -28,6 +28,8 @@
 .stage.gl-lost .stage-print { visibility: visible; }
 .stage:is(.no-gl, .gl-lost) :is(.stage-out, .stage-idx, .stage-foot, .stage-side, .stage-label) { display: none; }
 .stage-flash { position: absolute; inset: 0; z-index: 3; background: var(--paper); opacity: 0; pointer-events: none; }
+/* The veil the stage sinks under as the work rises over it (--sink, Transitions.tsx). */
+.stage::after { content: ""; position: absolute; inset: 0; z-index: 6; background: #000; opacity: var(--sink, 0); pointer-events: none; }
 
 .stage-copy { position: absolute; left: var(--gut); top: max(15cqi, calc(var(--bar) + 64px)); z-index: 2; width: 48cqi; pointer-events: none; }
 /* Sized by the longest line (--fit, set in Stage.tsx) so any headline fits its column. */

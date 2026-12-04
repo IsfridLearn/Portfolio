@@ -1,14 +1,13 @@
 import { Fragment } from "react";
 import { Statement } from "@/components/home/Statement";
-import { ContentImage } from "@/components/ui/ContentImage";
 import { experience } from "@/data/experience";
-import { photos } from "@/data/photos";
 import { about, profile, stage } from "@/data/profile";
 import { skillGroups } from "@/data/skills";
 
 /**
- * About, on black: the two-line headline, the first paragraph filling in as it is read,
- * the profile photograph, the rest of the story, then what I bring as a ruled list.
+ * About, on black and led by the words: one centred column with the two-line headline,
+ * the first paragraph filling in as it is read and the rest of the story, then what I
+ * bring as an index of big lines and the rest of the stack. The portrait belongs to Contact.
  */
 // The ribbon across the seam between the work and About: the headline, what I bring and
 // where, all from the data, so it never says anything the page doesn't.
@@ -48,51 +47,72 @@ export function About() {
           <Statement text={first} underline="hours of unseen work behind it." />
           <div className="about-more">
             {rest.map((paragraph) => (
-              <p key={paragraph} className="t-body">
+              <p key={paragraph} className="t-body" data-fade>
                 {paragraph}
               </p>
             ))}
           </div>
         </div>
-        <div className="about-photo" data-wipe>
-          <ContentImage image={photos.profile} sizes="(max-width: 899px) 92vw, 38vw" />
-        </div>
       </div>
 
+      {/* What I bring, as an index: each skill one big line with its real picture set into
+          it. Pointing at a line opens its picture and dims the others (home.css). */}
       <div className="bring">
-        <div className="bring-head">
-          <h3 id="bring-title" className="t-head">
-            What I bring
-          </h3>
-          <p className="t-label">{experience.note}</p>
-        </div>
+        <p className="pill">What I bring</p>
+        <p className="bring-note">{experience.note}</p>
         <ul className="bring-list">
           {experience.lines.map((line) => (
             <li key={line.title} className="bring-row">
-              <h4 className="bring-title">{line.title}</h4>
-              <p className="bring-text">{line.text}</p>
-              <p className="bring-tools t-meta">{line.tools.join(" · ")}</p>
-              {line.proof ? (
-                <a className="lnk bring-proof" href={line.proof.href}>
-                  {line.proof.label} <span className="arw" aria-hidden="true">→</span>
-                </a>
-              ) : (
-                <span className="bring-proof" />
-              )}
+              <h3 className="bring-big" aria-label={line.title} data-rise>
+                <span>
+                  <span>
+                    <span className="bring-nw">
+                      {line.display[0]}{" "}
+                      <span className="bring-chip" data-fit={line.chip.fit ?? "cover"} aria-hidden="true">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- a small picture set into a line of type */}
+                        <img src={line.chip.src} alt="" loading="lazy" decoding="async" style={{ objectPosition: line.chip.position }} />
+                      </span>
+                    </span>{" "}
+                    <span className="bring-nw">{line.display[1]}</span>
+                  </span>
+                </span>
+              </h3>
+              <p className="bring-text" data-fade>
+                {line.text}
+              </p>
+              <p className="bring-tools" data-fade>
+                {line.tools.join(" / ")}
+                {line.proof && (
+                  <>
+                    {" · "}
+                    <a href={line.proof.href}>
+                      {line.proof.label} <span aria-hidden="true">→</span>
+                    </a>
+                  </>
+                )}
+              </p>
             </li>
           ))}
         </ul>
-        <div className="workflow">
-          <h4 className="t-label">Also in my workflow</h4>
-          <dl className="workflow-list t-meta">
-            {skillGroups.map((group) => (
-              <div key={group.category}>
-                <dt>{group.category}</dt>
-                <dd>{group.items.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      </div>
+
+      {/* The rest of the stack: one line of large type per group, centred. */}
+      <div className="stack">
+        <h3 className="pill">Also in my workflow</h3>
+        <dl className="stack-list">
+          {skillGroups.map((group) => (
+            <div key={group.category} className="stack-row" data-fade>
+              <dt>{group.category}</dt>
+              <dd>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

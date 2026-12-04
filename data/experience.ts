@@ -7,24 +7,32 @@ export const experience: ExperienceContent = {
   lines: [
     {
       title: "Web apps, end to end",
-      text: "Accounts, a database, image storage and an admin dashboard, built in Next.js and TypeScript.",
+      display: ["Web", "apps"],
+      chip: { src: "/photos/work-isfridia-home.webp", position: "left top" },
+      text: "End to end: accounts, a database, image storage and an admin dashboard, built in Next.js and TypeScript.",
       tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
       proof: { label: "Isfridia", href: "/work/isfridia" },
     },
     {
       title: "Android apps",
+      display: ["Android", "apps"],
+      chip: { src: "/logos/rentdavao.svg", fit: "contain" },
       text: "Java on Android, with Firebase sign-in and a live database.",
       tools: ["Java", "Android", "Firebase"],
       proof: { label: "RentDavao", href: "/work/rentdavao" },
     },
     {
       title: "Interfaces and user flows",
+      display: ["Interfaces", "& flows"],
+      chip: { src: "/photos/work-daba-courses.webp", position: "left top" },
       text: "Screens and flows for a Human-Computer Interaction class, built in plain HTML, CSS and JavaScript.",
       tools: ["HTML", "CSS", "JavaScript"],
       proof: { label: "DabaShare", href: "/work/dabashare" },
     },
     {
       title: "On camera",
+      display: ["On", "camera"],
+      chip: { src: "/photos/chip-stage.webp", position: "center" },
       text: "Model, brand ambassador and pageant titleholder.",
       tools: ["Holy Cross of Davao College", "Avi Glow", "Casino Ethyl Alcohol"],
       // Beyond the screen is off the page for now; put back { label: "Beyond the screen", href: "/#beyond" } with it.

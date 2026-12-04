@@ -61,6 +61,13 @@ export function mountStage(root: HTMLElement, portraitSrc: string): () => void {
     if (outEl) outEl.textContent = `${String(k).padStart(2, "0")} ${names[k]}`;
     if (hintEl) hintEl.textContent = hints[k];
     root.dataset.scene = String(k);
+    // The readouts roll in with the new scene; the side panels arrive once it has settled.
+    if (!reduce) {
+      const roll = [{ transform: "translateY(70%)", opacity: 0 }, { transform: "none", opacity: 1 }];
+      outEl?.animate(roll, { duration: 520, easing: "cubic-bezier(.16,1,.3,1)" });
+      hintEl?.animate(roll, { duration: 520, delay: 90, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
+      root.querySelector(".stage-side")?.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: WIPE_MS * 0.55, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
+    }
   };
   const go = (k: number) => {
     k = clamp(k, 0, SCENE_COUNT - 1);
@@ -293,6 +300,9 @@ void main(){ float a = 1. - smoothstep(0., 1., length(u)); gl_FragColor = vec4(C
   /* ---------------- drawing ---------------- */
   let PV = identity(), OXY = [0, 0], FOG = [6, 16];
   let CAM = { eye: [0, 0, 1] as V3, at: [0, 0, 0] as V3, fov: 0.6 };
+  // During a scene change the camera pushes into the old scene and settles back into the
+  // new one: a share of the way from the eye to the target (set in frame()).
+  let DOLLY = 0;
   const common = (u: Prog) => {
     gl.useProgram(u.prog);
     gl.uniformMatrix4fv(U(u, "PV"), false, PV);
@@ -360,7 +370,8 @@ void main(){ float a = 1. - smoothstep(0., 1., length(u)); gl_FragColor = vec4(C
     gl.polygonOffset(1.2, 2);
   };
   const wide = () => cv.width > cv.height;
-  const camera = (eye: V3, at: V3, fov: number, ox: number, oy: number) => {
+  const camera = (eye0: V3, at: V3, fov: number, ox: number, oy: number) => {
+    const eye = DOLLY ? (eye0.map((v, i) => v + (at[i] - v) * DOLLY) as V3) : eye0;
     CAM = { eye, at, fov };
     OXY = wide() ? [ox, oy] : [0, -0.1 + oy];
     const d = length(sub(eye, at));
@@ -909,13 +920,15 @@ void main(){ float a = 1. - smoothstep(0., 1., length(u)); gl_FragColor = vec4(C
       // The change: the next scene wipes up behind a red line.
       const y = Math.round(ease(tp) * cv.height), up = from < cur, edge = up ? y : cv.height - y;
       gl.enable(gl.SCISSOR_TEST);
+      const pushOut = 0.16 * ease(tp), settleIn = 0.16 * (1 - ease(tp));
       if (up) {
-        gl.scissor(0, edge, cv.width, cv.height - edge); scene(from, t, dt);
-        gl.scissor(0, 0, cv.width, edge); labels = scene(cur, t, dt);
+        gl.scissor(0, edge, cv.width, cv.height - edge); DOLLY = pushOut; scene(from, t, dt);
+        gl.scissor(0, 0, cv.width, edge); DOLLY = settleIn; labels = scene(cur, t, dt);
       } else {
-        gl.scissor(0, 0, cv.width, edge); scene(from, t, dt);
-        gl.scissor(0, edge, cv.width, cv.height - edge); labels = scene(cur, t, dt);
+        gl.scissor(0, 0, cv.width, edge); DOLLY = pushOut; scene(from, t, dt);
+        gl.scissor(0, edge, cv.width, cv.height - edge); DOLLY = settleIn; labels = scene(cur, t, dt);
       }
+      DOLLY = 0;
       const band = Math.max(2, Math.round(3 * (window.devicePixelRatio || 1)));
       gl.scissor(0, Math.max(0, edge - band), cv.width, band * 2);
       gl.clearColor(0.898, 0.035, 0.125, 1);
@@ -925,8 +938,11 @@ void main(){ float a = 1. - smoothstep(0., 1., length(u)); gl_FragColor = vec4(C
     }
     labelEls.forEach((el, i) => {
       const j = labels[i];
+      const was = el.style.display === "block";
       el.style.display = j ? "block" : "none";
       if (!j) return;
+      // A label arriving draws its line and slides its text in, rather than popping on.
+      if (!was && !reduce) el.animate([{ opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0 0 0)" }], { duration: 480, delay: i * 50, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
       el.style.left = `${j.x}%`;
       el.style.top = `${j.y}%`;
       if (el.textContent !== j.text) el.textContent = j.text;

@@ -1,16 +1,11 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
+import { ContentImage } from "@/components/ui/ContentImage";
 import { contact } from "@/data/contact";
+import { prints } from "@/data/photos";
 
 type Pulse = { x: number; t: number; dir: 1 | -1; a: number };
-
-const clockFormat = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Manila",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-});
 
 /**
  * The close, on black. The address sits on a live signal line: the line listens when the
@@ -33,15 +28,10 @@ export function Contact() {
     const addr = root.querySelector<HTMLAnchorElement>("[data-addr]");
     const state = root.querySelector<HTMLElement>("[data-state]");
     const copy = root.querySelector<HTMLButtonElement>("[data-copy]");
-    const clock = root.querySelector<HTMLElement>("[data-clock]");
+    const print = root.querySelector<HTMLElement>("[data-print]");
     const ctx = sig?.getContext("2d");
 
-    const setClock = () => {
-      if (clock) clock.textContent = `Davao City · ${clockFormat.format(new Date())} · UTC+8`;
-    };
-    setClock();
-    const clockTimer = window.setInterval(setClock, 1000);
-    if (!sig || !ctx || !addr || !state || !copy) return () => window.clearInterval(clockTimer);
+    if (!sig || !ctx || !addr || !state || !copy) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let W = 0;
@@ -61,6 +51,8 @@ export function Contact() {
     const now = () => performance.now() / 1000;
     const pulses: Pulse[] = [];
     const near = { x: -1e4, on: 0, target: 0 };
+    // The portrait leans a few pixels away from the pointer (mouse only); its marks follow it.
+    const lean = { x: 0, y: 0, tx: 0, ty: 0 };
     let overMail = false;
     let nextBeat = 0;
     let sentUntil = 0;
@@ -79,11 +71,16 @@ export function Contact() {
     };
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") {
+        lean.tx = (e.clientX / window.innerWidth) * 2 - 1;
+        lean.ty = (e.clientY / window.innerHeight) * 2 - 1;
+      }
       const r = sig.getBoundingClientRect();
       near.x = e.clientX - r.left;
       near.target = Math.abs(e.clientY - (r.top + r.height / 2)) < r.height * 1.2 ? 1 : 0;
     };
     const onLeave = () => {
+      lean.tx = lean.ty = 0;
       near.target = 0;
       overMail = false;
     };
@@ -111,7 +108,7 @@ export function Contact() {
         selection?.addRange(range);
         say("Selected: press Ctrl+C", "sent");
       }
-      copy.textContent = "Copied";
+      copy.textContent = "✓ Copied";
       const b = copy.getBoundingClientRect();
       burst(xOf(b.left + b.width / 2), 34);
       sentUntil = now() + 2.4;
@@ -133,6 +130,12 @@ export function Contact() {
       const t = now();
       const still = motion.matches;
       near.on += (near.target - near.on) * 0.08;
+      if (print && !still) {
+        lean.x += (lean.tx - lean.x) * 0.06;
+        lean.y += (lean.ty - lean.y) * 0.06;
+        print.style.setProperty("--lx", lean.x.toFixed(4));
+        print.style.setProperty("--ly", lean.y.toFixed(4));
+      }
       if (!still && t > ambient) {
         pulses.push({ x: -40, t, dir: 1, a: 7 });
         ambient = t + 3.4;
@@ -201,7 +204,6 @@ export function Contact() {
 
     return () => {
       cancelAnimationFrame(raf);
-      window.clearInterval(clockTimer);
       window.clearTimeout(resetLabel);
       seen.disconnect();
       resize.disconnect();
@@ -218,7 +220,6 @@ export function Contact() {
     <section id="contact" ref={ref} className="ct" data-ground="black" aria-labelledby="contact-title">
       <div className="ct-top t-meta">
         <span>Contact</span>
-        <span data-clock>Davao City · UTC+8</span>
       </div>
 
       {/* Word by word, each out of its own mask (base.css, .rise-words). */}
@@ -257,6 +258,15 @@ export function Contact() {
           </div>
         </div>
       )}
+
+      {/* The white-suit print, beside the title on wide screens, after the address on phones. */}
+      <figure className="ct-print" data-print aria-hidden="true">
+        <div className="ct-print-frame" data-wipe>
+          <ContentImage image={prints.light} sizes="(max-width: 900px) 78vw, 24vw" />
+        </div>
+        <i />
+        <i />
+      </figure>
 
       {links.length > 0 && (
         <nav className="ct-idx" aria-label="Elsewhere">

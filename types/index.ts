@@ -152,6 +152,10 @@ export type ExperienceContent = {
   /** What I bring to a project: each line is something built, with its tools and the proof. */
   lines: Array<{
     title: string;
+    /** The title as the big line shows it, either side of its picture. */
+    display: [string, string];
+    /** The real picture set into the big line: a screenshot, a logo or a photograph. */
+    chip: { src: string; fit?: "cover" | "contain"; position?: string };
     text: string;
     /** Only what the projects use. */
     tools: string[];

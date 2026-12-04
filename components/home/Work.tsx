@@ -13,6 +13,16 @@ const INTRO = 0.12;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+// Overshoots a touch, then settles: the phone standing up.
+const backOut = (t: number) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+// The angle each project is shown at (yaw and pitch added in degrees, and a scale), so
+// every project gets a view of its own; the laptop turns to the next as its screen arrives.
+const POSES: readonly (readonly [number, number, number])[] = [
+  [0, 0, 1],
+  [24, 3, 0.97],
+  [6, -2, 1.02],
+  [16, 2, 0.99],
+];
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** The screens a project shows on the laptop: its landscape screenshots. */
@@ -73,30 +83,47 @@ export function Work() {
     const phone = q(".wk-phone"), phoneShadow = q(".wk-pshadow"), rail = q(".wk-rail i"), viewing = q(".wk-viewing");
     const layers = qa(".wk-layer"), wipes = qa(".wk-wipe"), pageStrips = layers.map((layer) => layer.querySelector<HTMLElement>(".wk-pages")), articles = qa("article");
     const indexButtons = qa<HTMLButtonElement>(".wk-index button");
+    const indexFills = qa(".wk-index-fill");
     if (!lap || !floor || !lid || !power || !wrap) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = window.matchMedia("(pointer: fine)").matches;
     const n = projects.length;
     let goal = 0, P = 0, tx = 0, ty = 0, gx = 0, gy = 0, raf = 0, last = 0, shown = -1, viewKey = "";
 
+    // Below 0 while the section is still rising into view (-1 with its top at the bottom of
+    // the window), so the laptop can start turning in during the hand-over from the stage.
     const progress = () => {
       const box = section.getBoundingClientRect();
+      if (box.top > 0) return -clamp(box.top / window.innerHeight);
       return clamp(-box.top / Math.max(1, box.height - window.innerHeight));
     };
 
     const render = () => {
-      if (rail) rail.style.transform = `scaleX(${P.toFixed(4)})`;
-      // Arrival: the closed laptop turns in, the lid opens, the screen comes on.
-      const e = reduce ? 1 : easeOut(clamp(P / INTRO));
+      if (rail) rail.style.transform = `scaleX(${clamp(P).toFixed(4)})`;
+      // Arrival: the closed laptop turns in while the page rises, then the lid opens and the
+      // screen comes on.
+      const e = reduce ? 1 : easeOut(clamp((P + 0.75) / (0.75 + INTRO)));
       const open = reduce ? 108 : 108 * ease(clamp((P - 0.02) / (INTRO - 0.02)));
       const on = reduce ? 1 : clamp((P - 0.08) / 0.06);
       const f = clamp((P - INTRO) / (1 - INTRO)) * n;
       const k = Math.min(n - 1, Math.floor(f));
-      const swing = reduce ? 0.5 : 0.5 - 0.5 * Math.cos(Math.PI * f);
-      const yaw = -34 + e * 16 + swing * 30 + tx * 7;
-      const pitch = -(40 - e * 22) + ty * 5;
-      const s = 0.78 + 0.22 * e;
-      const stand = phone && PHONE >= 0 ? ease(clamp((f - PHONE + 0.1) / 0.25)) * (1 - ease(clamp((f - PHONE - 0.82) / 0.18))) : 0;
+      let py = POSES[0][0], pp = POSES[0][1], ps = POSES[0][2];
+      for (let j = 1; j < n; j++) {
+        const w = reduce ? (f >= j ? 1 : 0) : ease(clamp((f - j + 0.16) / 0.32));
+        const a = POSES[j % POSES.length], b = POSES[(j - 1) % POSES.length];
+        py += (a[0] - b[0]) * w;
+        pp += (a[1] - b[1]) * w;
+        ps += (a[2] - b[2]) * w;
+      }
+      // A slow drift while a project is on, back to its pose at either end.
+      const drift = reduce ? 0 : Math.sin(Math.PI * (f % 1)) * 3;
+      const yaw = -34 + e * (16 + py + drift) + tx * 7;
+      const pitch = -(40 - e * 22) - e * pp + ty * 5;
+      const s = (0.78 + 0.22 * e) * ps;
+      const standIn = clamp((f - PHONE + 0.1) / 0.25), standOut = ease(clamp((f - PHONE - 0.82) / 0.18));
+      const stand = phone && PHONE >= 0 ? ease(standIn) * (1 - standOut) : 0;
+      const lean = phone && PHONE >= 0 ? (reduce ? stand : backOut(standIn) * (1 - standOut)) : 0;
       const base = `translateX(calc(var(--W) * var(--shift) * ${stand.toFixed(4)})) translateY(${((1 - e) * 2).toFixed(2)}cqi) rotateX(${pitch.toFixed(2)}deg) rotateY(${yaw.toFixed(2)}deg) scale(${s.toFixed(4)})`;
       lap.style.transform = base;
       floor.style.transform = `${base} translateY(var(--H)) rotateX(90deg)`;
@@ -108,7 +135,7 @@ export function Work() {
       // The phone stands up beside the laptop for the project without screenshots, leaning back
       // a little, and the laptop slides over to make room (--px, --pz, --pyaw, --shift in work.css).
       if (phone && PHONE >= 0) {
-        phone.style.transform = `translate3d(calc(var(--W) * var(--px)), var(--H), calc(var(--D) * var(--pz))) rotateY(var(--pyaw)) rotateX(${((1 - stand) * 84 + 6).toFixed(2)}deg)`;
+        phone.style.transform = `translate3d(calc(var(--W) * var(--px)), var(--H), calc(var(--D) * var(--pz))) rotateY(var(--pyaw)) rotateX(${((1 - lean) * 84 + 6).toFixed(2)}deg)`;
         phone.style.opacity = clamp(stand * 3).toFixed(3);
         if (phoneShadow) phoneShadow.style.opacity = stand.toFixed(3);
       }
@@ -125,6 +152,13 @@ export function Work() {
         if (strip) strip.style.transform = `translateY(${(-page * 100).toFixed(3)}%)`;
         const w = j === 0 ? 1 : reduce ? (f >= j - 0.02 ? 1 : 0) : ease(clamp((f - j + 0.06) / 0.14));
         layers[j].style.clipPath = j === 0 ? "none" : `inset(${((1 - w) * 100).toFixed(2)}% 0 0 0)`;
+        // The screen it covers steps back and dims under it (work.css, .wk-layer::after).
+        if (j > 0) {
+          layers[j - 1].style.transform = w > 0 ? `scale(${(1 - 0.07 * w).toFixed(4)})` : "";
+          layers[j - 1].style.setProperty("--out", w.toFixed(3));
+        }
+        // The index: how far through each project the scroll is.
+        if (indexFills[j]) indexFills[j].style.transform = `scaleX(${clamp(f - j).toFixed(4)})`;
         if (j > 0 && wipes[j]) {
           wipes[j].style.top = `${(1 - w) * 100}%`;
           wipes[j].style.opacity = w > 0 && w < 1 ? "1" : "0";
@@ -171,7 +205,10 @@ export function Work() {
     const loop = (time: number) => {
       const dt = last ? Math.min(0.05, (time - last) / 1000) : 0.016;
       last = time;
-      const k = reduce ? 1 : 1 - Math.pow(0.004, dt), kt = reduce ? 1 : 1 - Math.pow(0.02, dt);
+      // Smooth scrolling (a wheel with Lenis) already glides, so follow it closely; a touch
+      // scroll arrives raw, so it is eased here.
+      const smooth = Boolean((window as unknown as { __lenis?: LenisLike }).__lenis) && fine;
+      const k = reduce ? 1 : 1 - Math.pow(smooth ? 1e-6 : 0.004, dt), kt = reduce ? 1 : 1 - Math.pow(0.02, dt);
       P += (goal - P) * k;
       tx += (gx - tx) * kt;
       ty += (gy - ty) * kt;
@@ -246,6 +283,7 @@ export function Work() {
               <button key={project.id} type="button" aria-current={j === 0 ? "true" : "false"}>
                 {pad(j + 1)}
                 <span className="wk-index-name"> {project.title}</span>
+                <i className="wk-index-fill" aria-hidden="true" />
               </button>
             ))}
           </div>
