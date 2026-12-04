@@ -5,14 +5,14 @@ import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// Where a section link lands: just below the recording overlay's bar.
+// Where a section link lands: just below the top bar.
 const ANCHOR_OFFSET = -64;
 
 /**
  * Smooth scrolling for the whole site, driven by GSAP's clock so the pinned scenes
  * and the scroll stay in step. The mouse wheel glides; touch screens keep their own
  * native scrolling. With reduced motion asked for, the page scrolls normally and the
- * scenes still read correctly. Also wipes in case-study section titles once. Renders nothing.
+ * scenes still read correctly. Renders nothing.
  */
 export function SmoothScroll() {
   useEffect(() => {
@@ -57,23 +57,6 @@ export function SmoothScroll() {
     });
     lockWatch.observe(root, { attributes: true, attributeFilter: ["style"] });
 
-    // Case-study section titles below the first screen wipe in once.
-    const titles = reduce
-      ? []
-      : [...document.querySelectorAll<HTMLElement>(".spread-title")].filter((title) => title.getBoundingClientRect().top > window.innerHeight);
-    titles.forEach((title) => title.classList.add("wipe-wait"));
-    const reveal = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.replace("wipe-wait", "wipe-in");
-          reveal.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -15% 0px" },
-    );
-    titles.forEach((title) => reveal.observe(title));
-
     // Pinned scenes measure after fonts and images settle. Arriving with a section in the
     // address (from the menu on another page), land on it once the measuring is done.
     // The landing holds through every re-measure until the visitor scrolls on their own.
@@ -107,8 +90,6 @@ export function SmoothScroll() {
       window.clearTimeout(stopTimer);
       for (const type of ["wheel", "touchstart", "keydown"]) window.removeEventListener(type, release);
       lockWatch.disconnect();
-      reveal.disconnect();
-      titles.forEach((title) => title.classList.remove("wipe-wait", "wipe-in"));
       lenis?.destroy();
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };

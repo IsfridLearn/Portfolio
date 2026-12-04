@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { CaseStudy } from "@/components/case-study/CaseStudy";
-import { rentdavaoCase } from "@/data/case-studies";
+import { CaseStory } from "@/components/case-study/CaseStory";
 import { pageMetadata } from "@/data/site";
 
 export const metadata: Metadata = pageMetadata(
@@ -10,5 +9,5 @@ export const metadata: Metadata = pageMetadata(
 );
 
 export default function RentDavaoCasePage() {
-  return <CaseStudy content={rentdavaoCase} />;
+  return <CaseStory id="rentdavao" />;
 }

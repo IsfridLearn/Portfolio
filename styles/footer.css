@@ -1,24 +1,4 @@
-/* ----------------------------------------------------------------- Footer */
-.foot {
-  display: grid;
-  gap: 40px;
-  padding: clamp(40px, 5vw, 72px) var(--gutter) 28px;
-  background: #0d0c0c;
-}
-/* The homepage footer is only the red tab back to the top, centered. */
-.foot-home { justify-items: center; padding-block: clamp(40px, 5vw, 64px); }
-.to-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 18px;
-  background: var(--red);
-  color: var(--white);
-  font-weight: 600;
-  text-decoration: none;
-  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-.to-top:hover { background: var(--white); color: var(--black); }
-.to-top:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+/* ----------------------------------------------------------------- Footer
+   A black strip: the copyright, and the way back. */
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 20px var(--gut) max(20px, env(safe-area-inset-bottom)); }
+.foot-copy { margin: 0; color: var(--mute); }

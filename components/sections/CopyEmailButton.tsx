@@ -18,10 +18,10 @@ export function CopyEmailButton({ email }: { email: string }) {
     window.setTimeout(() => setState("idle"), FEEDBACK_MS);
   };
 
-  const label = state === "copied" ? "Copied ✓" : state === "failed" ? "Couldn't copy, select it instead" : "Copy email";
+  const label = state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy, select it instead" : "Copy email";
 
   return (
-    <button type="button" className="file print-btn copy-email" data-state={state} onClick={copyEmail}>
+    <button type="button" className="btn copy-email" data-state={state} onClick={copyEmail}>
       <span aria-live="polite">{label}</span>
     </button>
   );

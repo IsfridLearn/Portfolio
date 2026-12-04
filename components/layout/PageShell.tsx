@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { Hud } from "@/components/onair/Hud";
+import { CursorLabel } from "@/components/layout/CursorLabel";
+import { Header } from "@/components/layout/Header";
+import { Motion } from "@/components/layout/Motion";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 
 type PageShellProps = {
@@ -8,24 +10,23 @@ type PageShellProps = {
   mainClassName?: string;
   activeSection?: string;
   navBase?: string;
-  /** A full-screen opening shown before the page, kept outside <main> so the page can blur behind it. */
-  intro?: ReactNode;
 };
 
-/** The frame shared by every page: skip link, navigation, main content and footer. */
-export function PageShell({ children, footer, mainClassName, activeSection, navBase, intro }: PageShellProps) {
+/** The frame shared by every page: skip link, header, main content and footer. */
+export function PageShell({ children, footer, mainClassName, activeSection, navBase }: PageShellProps) {
   return (
     <div className="site">
-      {intro}
+      <Motion />
       <a className="skip" href="#main">
         Skip to content
       </a>
       <SmoothScroll />
-      <Hud active={activeSection} base={navBase} />
+      <Header active={activeSection} base={navBase} />
       <main id="main" className={mainClassName}>
         {children}
       </main>
       {footer}
+      <CursorLabel />
     </div>
   );
 }

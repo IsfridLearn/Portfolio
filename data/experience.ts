@@ -1,62 +1,33 @@
 import type { ExperienceContent } from "@/types";
 
-const shot = (name: string, alt: string, width = 1600, height = 1000) => ({
-  src: `/photos/${name}.webp`,
-  alt,
-  width,
-  height,
-});
-
-// Each role's tags repeat only what its text says. Previews are real screenshots
-// of the work the role describes, and each one opens that project's case study.
+// What I bring to a project. Each line is something I have built, with the tools that
+// project really uses and a link to the proof. The last line is the camera side.
 export const experience: ExperienceContent = {
   note: "Practiced through school and personal projects.",
-  roles: [
+  lines: [
     {
-      title: "Web Developer",
-      text: "I build sites with HTML, CSS and JavaScript. This portfolio runs on Next.js and deploys through Vercel.",
-      tags: ["HTML", "CSS", "JavaScript", "Next.js", "Vercel"],
-      shots: [
-        shot(
-          "work-portfolio",
-          "The opening screen of this portfolio: the portrait cut into shards, the middle ones turned into code by the cursor",
-        ),
-      ],
-      link: { label: "This portfolio", href: "/work/portfolio" },
+      title: "Web apps, end to end",
+      text: "Accounts, a database, image storage and an admin dashboard, built in Next.js and TypeScript.",
+      tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
+      proof: { label: "Isfridia", href: "/work/isfridia" },
     },
     {
-      title: "Frontend Developer",
-      text: "I work on interfaces in React, Next.js and Tailwind CSS. DabaShare's screens, filtering and navigation are written in plain JavaScript.",
-      tags: ["React", "Next.js", "Tailwind CSS", "JavaScript"],
-      shots: [
-        shot(
-          "work-isfridia-home",
-          "Isfridia's homepage, with genre buttons and a Trending This Week row of manhwa covers",
-          1802,
-          917,
-        ),
-        shot(
-          "work-daba-courses",
-          "DabaShare's course page, with a search bar, price filters and a grid of student-run courses",
-        ),
-      ],
-      link: { label: "Isfridia", href: "/work/isfridia" },
+      title: "Android apps",
+      text: "Java on Android, with Firebase sign-in and a live database.",
+      tools: ["Java", "Android", "Firebase"],
+      proof: { label: "RentDavao", href: "/work/rentdavao" },
     },
     {
-      title: "UI/UX Designer",
-      text: "DabaShare began as my final project for a Human-Computer Interaction class, including its screens and user flows.",
-      tags: ["Human-Computer Interaction", "Screens", "User flows"],
-      shots: [
-        shot(
-          "work-daba-login",
-          "DabaShare's sign-in screen, with a product explanation beside the form",
-        ),
-        shot(
-          "work-daba-match",
-          "DabaShare's profile page, listing what a student can teach and wants to learn beside suggested matches",
-        ),
-      ],
-      link: { label: "DabaShare case study", href: "/work/dabashare" },
+      title: "Interfaces and user flows",
+      text: "Screens and flows for a Human-Computer Interaction class, built in plain HTML, CSS and JavaScript.",
+      tools: ["HTML", "CSS", "JavaScript"],
+      proof: { label: "DabaShare", href: "/work/dabashare" },
+    },
+    {
+      title: "On camera",
+      text: "Model, brand ambassador and pageant titleholder.",
+      tools: ["Holy Cross of Davao College", "Avi Glow", "Casino Ethyl Alcohol"],
+      // Beyond the screen is off the page for now; put back { label: "Beyond the screen", href: "/#beyond" } with it.
     },
   ],
 };

@@ -15,47 +15,51 @@ const portfolioShot = (name: string, alt: string, caption: string): CaseShot => 
 export const portfolioCase: CaseStudyContent = {
   id: "portfolio",
   lead: portfolioShot(
-    "",
-    "The opening screen of this portfolio: the portrait cut into shards, the middle ones turned into code by the cursor",
-    "The front page: the shattered portrait, part camera and part code",
+    "-machines",
+    "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and model, with the task to stack three blocks on a red pad",
+    "The first screen: the robot arm, the first of three machines to play with",
   ),
   intro: [
-    { label: "What it is", text: "My personal site, built as a live broadcast of one person: some of the time on camera, some of it in code." },
+    { label: "What it is", text: "My personal site: one person and two sides, the code and the camera, introduced on one page." },
     {
       label: "The idea",
       text: "My first version leaned on template content and didn't say who I am. I wanted a site that introduces me, what I do and what I'm learning.",
     },
-    { label: "Who it's for", todo: "Who you want to reach with it: schools, recruiters, clients, brands." },
+    {
+      label: "Who it's for",
+      text: "People hiring a developer, and brands, agencies and event organisers looking for a model.",
+    },
   ],
   status: "live, deployed on Vercel.",
   timeline: "Started in October 2026, with the first commit on 3 October, and still being updated.",
-  tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-  techNote: "Built on the Next.js App Router. Fonts load through next/font and images through next/image.",
+  tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Lenis", "WebGL"],
+  techNote:
+    "Built on the Next.js App Router. Fonts load through next/font and images through next/image. The machines on the first screen are drawn in plain WebGL, without a 3D library, and Lenis smooths the scrolling.",
   direction: [
-    "The whole site is framed as a live broadcast: a recording light, a real timecode and the name of the current scene.",
-    "Black, white and one red, and the red only marks what is live, chosen or moving.",
-    "Geist carries the reading and the interface, Geist Mono the broadcast readouts, and League Gothic the name and the big statements.",
-    "Projects are clips in an edit bay, and photographs are prints in a darkroom under a red safelight.",
+    "Black, off-white and one red, and the red marks the one action that matters on each screen.",
+    "Archivo for headlines, Geist for reading and Geist Mono for the small facts and numbers.",
+    "Each section sets its own ground, black or off-white, and the header changes with it.",
+    "Motion has a job: titles rise once, the laptop opens as you arrive, and everything holds still under reduced motion.",
   ],
   shots: [
     portfolioShot(
-      "-bay",
-      "Selected work as an edit bay: a monitor showing Isfridia, a lower third with its name, and a timeline of every project",
-      "Selected work, scrubbed like footage in an edit bay",
+      "-laptop",
+      "Selected work: a laptop on off-white, open on Isfridia's home screen, beside the project's name, summary and facts",
+      "Selected work: one laptop carries every project",
     ),
     portfolioShot(
-      "-dark",
-      "Beyond the screen as a darkroom: a pageant photograph as a red print, developed into black and white around the cursor",
-      "Beyond the screen, developed by hand in the darkroom",
+      "-line",
+      "Contact on black: Write to me, the email address on a thin signal line with a red pulse, and buttons to copy it or open a mail app",
+      "Contact: the address on a live line that pulses when it is copied",
     ),
   ],
   features: [
-    "A shattered hero portrait whose shards turn into code under the cursor",
-    "Selected work as an edit bay, scrubbed by scrolling, dragging the playhead or the arrow keys",
-    "Beyond the screen as a darkroom, where the cursor develops each red print into black and white",
-    "A case-study page for every project",
-    "A recording overlay that names the current scene, and a full-height scene menu with number keys",
-    "Smooth scrolling with Lenis and pinned scenes with GSAP, all off under reduced motion",
+    "A first screen that opens on my portrait, then three machines to play with: stack blocks with a robot arm, take sharp frames with a camera rig and fly a drone through gates",
+    "Selected work on one laptop built in CSS 3D: it opens as you arrive, scrolls each project's real screens and swaps projects with a red wipe, and a phone stands up beside it for the Android app",
+    "What I bring: each thing I build, with its tools and a link to the proof",
+    "A contact section where the address sits on a live signal line, beside a clock on Davao City time",
+    "A case study for every project, told as the problem, the approach, the decisions and the outcome",
+    "Smooth scrolling with Lenis, with every animation off under reduced motion",
   ],
   implementation: [
     {
@@ -64,15 +68,19 @@ export const portfolioCase: CaseStudyContent = {
     },
     {
       label: "Components",
-      text: "The homepage is built from scene components, such as the shattered hero, the edit bay and the darkroom, inside a shared shell with the recording overlay and footer.",
+      text: "The homepage is built from section components, the first screen, the work, about and contact, inside a shared shell with the header and footer.",
     },
     {
       label: "Styles",
-      text: "Plain CSS split by section in the styles folder, with shared colors, fonts and spacing set once in base.css.",
+      text: "Plain CSS split by part in the styles folder, with shared colors, fonts and spacing set once.",
     },
     {
-      label: "Drawn in the browser",
-      text: "The code side of the hero portrait is drawn on a canvas in the browser, from the photograph and the site’s own source code.",
+      label: "The machines",
+      text: "The arm, the camera rig and the drone come from a small WebGL engine written for the site. The pointer becomes a ray into the scene, so each machine works at the cursor itself. Where a device has no WebGL, or drops it, the portrait shows instead.",
+    },
+    {
+      label: "The laptop",
+      text: "The laptop is HTML and CSS, not a 3D model: each face is an element turned into place, and its screen shows the projects' real screenshots.",
     },
   ],
 };

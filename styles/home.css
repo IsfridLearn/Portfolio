@@ -1,0 +1,76 @@
+/* ================================================================== About
+   On black: headline, the statement filling in as it is read, the profile photo. */
+.about { padding: clamp(96px, 11vw, 170px) var(--gut) clamp(80px, 9vw, 140px); }
+.about-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 120px); align-items: start; }
+.about-title { margin: 14px 0 clamp(40px, 5vw, 72px); font-size: clamp(36px, 4.4vw, 76px); }
+.about-title > span + span { color: var(--mute); }
+.statement { margin: 0 0 clamp(40px, 5vw, 64px); max-width: 32ch; }
+.js .statement .fw { color: var(--dim); transition: color .35s ease; }
+.js .statement .fw.on, .js .statement.filled .fw { color: var(--fg); }
+/* The phrase the page is built on gets the red underline once it has been read. */
+.fu { background: linear-gradient(var(--red), var(--red)) 0 92% / 100% .09em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .9s var(--o); }
+.js .fu { background-size: 0 .09em; }
+.js .fu:has(.fw.on:last-child), .js .statement.filled .fu { background-size: 100% .09em; }
+.about-more p { margin: 0 0 1em; color: var(--mute); }
+.about-photo { position: sticky; top: calc(var(--bar) + 32px); aspect-ratio: 4 / 5; overflow: hidden; background: #151515; }
+.about-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+
+.bring { margin-top: clamp(96px, 10vw, 160px); }
+.bring-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-bottom: 20px; }
+.bring-head h3, .bring-head p { margin: 0; }
+.bring-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.bring-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr); gap: 12px 32px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.bring-title { margin: 0; font: 600 clamp(22px, 2vw, 30px)/1.1 var(--display); letter-spacing: -.02em; }
+.bring-title::after { content: ""; display: inline-block; width: .14em; height: .8em; margin-left: .14em; background: var(--red); vertical-align: -.04em; transform: scaleY(0); transform-origin: 50% 100%; transition: transform .25s var(--o); }
+.bring-row:hover .bring-title::after { transform: scaleY(1); }
+.bring-text, .bring-tools { margin: 0; color: var(--mute); }
+.bring-proof { justify-self: end; min-height: 0; }
+.workflow { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px 32px; margin-top: 48px; }
+.workflow h4 { margin: 0; }
+.workflow-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 32px; margin: 0; }
+.workflow-list dt { color: var(--mute); }
+.workflow-list dd { margin: 4px 0 0; }
+
+@media (max-width: 899px) {
+  .about-top { grid-template-columns: minmax(0, 1fr); }
+  .about-photo { position: relative; top: auto; order: -1; aspect-ratio: 4 / 3; }
+  .bring-row, .workflow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .bring-proof { justify-self: start; }
+}
+
+/* ===================================================== Beyond the screen
+   On paper: the titles as an index that wipes their photographs into the frame. */
+.beyond {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  grid-template-areas: "frame copy" "prints prints";
+  gap: clamp(56px, 7vw, 110px) clamp(40px, 6vw, 110px);
+  padding: clamp(96px, 11vw, 170px) var(--gut);
+}
+.bey-frame { grid-area: frame; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink); }
+.bey-shot { position: absolute; inset: 0; z-index: 0; padding: 0; border: 0; background: none; cursor: zoom-in; clip-path: inset(100% 0 0 0); transition: clip-path 0s .8s; }
+.bey-shot[data-on] { z-index: 1; clip-path: inset(0 0 0 0); transition: clip-path .8s var(--io); }
+.bey-shot img, .bey-print img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .7s var(--o); }
+.bey-shot:hover img, .bey-print:hover img { scale: 1.025; }
+.bey-copy { grid-area: copy; align-self: center; }
+.bey-copy h2 { margin: 14px 0 20px; }
+.bey-lead { margin: 0 0 clamp(32px, 4vw, 56px); color: var(--mute); }
+.bey-titles { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.bey-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; padding: 18px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--dim); font: 600 clamp(28px, 3.2vw, 52px)/1.04 var(--display); letter-spacing: -.03em; text-align: left; }
+button.bey-title { cursor: pointer; transition: color .3s var(--ui); }
+button.bey-title:hover, .bey-title[aria-current="true"] { color: var(--fg); }
+.bey-year { flex: none; color: var(--mute); letter-spacing: 0; }
+.bey-brands { margin-top: clamp(32px, 4vw, 48px); }
+.bey-brands h3 { margin: 0 0 10px; }
+.bey-brands ul { margin: 0; padding: 0; list-style: none; }
+.bey-brands li { padding: 4px 0; font-weight: 500; }
+.bey-brands .t-meta { color: var(--mute); }
+.bey-prints { grid-area: prints; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 4fr); gap: clamp(12px, 2vw, 32px); align-items: end; margin: 0; padding: 0; list-style: none; }
+.bey-print { display: block; width: 100%; padding: 0; border: 0; background: var(--ink); overflow: hidden; cursor: zoom-in; }
+.bey-print img { height: auto; }
+.bey-prints li:nth-child(2) { margin-bottom: clamp(40px, 8vw, 140px); }
+
+@media (max-width: 899px) {
+  .beyond { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "frame" "prints"; gap: 40px; }
+  .bey-prints li:nth-child(2) { margin-bottom: 32px; }
+}

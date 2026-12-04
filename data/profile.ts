@@ -1,4 +1,4 @@
-import type { AboutContent, HeroContent, Profile } from "@/types";
+import type { AboutContent, HeroContent, Profile, StageContent } from "@/types";
 
 // Only facts you have told me are used. Anything not filled in yet is left
 // empty, and the matching part of the page simply does not appear.
@@ -7,6 +7,12 @@ export const profile: Profile = {
   first: "Andrei",
   last: "Sanchez",
   location: "Davao City",
+};
+
+export const stage: StageContent = {
+  headline: ["Developer", "and model."],
+  sentence:
+    "Second-year BSIT student in Davao City. I build web and Android apps, and I work in front of the camera as a model and pageant titleholder.",
 };
 
 export const hero: HeroContent = {
@@ -25,10 +31,10 @@ export const hero: HeroContent = {
       href: "#work",
     },
     {
-      title: "Stack",
-      text: "Languages, frontend, tools and AI assistants, kept in separate lists.",
-      link: "See the stack",
-      href: "#stack",
+      title: "What I bring",
+      text: "What I build, the tools I use for it, and the work that shows it.",
+      link: "See what I bring",
+      href: "#bring",
     },
     {
       title: "Elsewhere",

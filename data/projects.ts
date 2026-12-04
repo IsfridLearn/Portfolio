@@ -1,9 +1,5 @@
 import type { Project } from "@/types";
 
-/** The archive label for a project, such as CODE·01. */
-export function projectFileNumber(index: number): string {
-  return `CODE·${String(index + 1).padStart(2, "0")}`;
-}
 
 /** The project's case-study page. */
 export function caseStudyHref(project: Project): string {
@@ -43,23 +39,28 @@ export const projects: Project[] = [
     },
     href: "https://isfridia.vercel.app",
     source: "https://github.com/IsfridLearn/Isfridia",
-    tone: "red",
-    spec: "Next.js App Router · Supabase auth and storage · row-level security · cached public pages · official chapters only",
+    pitch: {
+      call: "Supabase row-level security decides what each visitor, reader and admin can see and change.",
+      now: "Live on Vercel, and still being improved.",
+    },
     shots: [
       {
         src: "/photos/work-isfridia-home.webp",
+        label: "Home",
         alt: "Isfridia's homepage, with genre buttons and a Trending This Week row of manhwa covers",
         width: 1802,
         height: 917,
       },
       {
         src: "/photos/work-isfridia-comic.webp",
+        label: "Comic",
         alt: "A comic's page on Isfridia, with the cover, genres, synopsis and Start reading button",
         width: 1790,
         height: 895,
       },
       {
         src: "/photos/work-isfridia-comics.webp",
+        label: "Comics",
         alt: "Isfridia's Comics page, with filters above a grid of manhwa covers",
         width: 1843,
         height: 890,
@@ -97,8 +98,11 @@ export const projects: Project[] = [
       height: 705,
       caption: "Rent anything in Davao",
     },
-    tone: "poster",
-    spec: "Java on Android · Firebase accounts and Realtime Database · listings update live on every phone",
+    pitch: {
+      call: "Firebase Realtime Database, so new and edited listings reach every phone without a refresh.",
+      now: "Version 1.0. The code is in a private repository.",
+      list: { label: "Rent it in Davao", items: ["Properties", "Vehicles", "Gadgets", "Events", "Equipment", "Fashion"] },
+    },
     shots: [],
   },
   {
@@ -127,26 +131,31 @@ export const projects: Project[] = [
       height: 512,
     },
     source: "https://github.com/IsfridLearn/DabaShare-FinalProject",
-    tone: "black",
-    spec: "Plain HTML, CSS and JavaScript modules · one state module · cards rendered from data · simulated sign-in and sample data",
+    pitch: {
+      call: "JavaScript split into ES modules by feature, with one state module for the active user and filters.",
+      now: "A front-end prototype: sign-in is simulated and the data is sample data.",
+    },
     shots: [
       {
         src: "/photos/work-daba-courses.webp",
+        label: "Courses",
         alt: "DabaShare's course page, with a search bar, price filters and a grid of student-run courses",
         width: 1600,
         height: 1000,
       },
       {
         src: "/photos/work-daba-match.webp",
+        label: "Matches",
         alt: "DabaShare's profile page, listing what a student can teach and wants to learn beside suggested matches",
         width: 1600,
         height: 1000,
       },
       {
-        src: "/photos/work-daba-messages.webp",
-        alt: "DabaShare's messages screen, with a conversation list beside an open chat",
-        width: 1600,
-        height: 1000,
+        src: "/photos/work-daba-phone.webp",
+        label: "Messages",
+        alt: "DabaShare's messages screen on a phone, zoomed out because the layout is wider than the screen",
+        width: 780,
+        height: 1688,
       },
     ],
   },
@@ -156,44 +165,50 @@ export const projects: Project[] = [
     category: "Personal site",
     label: "Live",
     blurb:
-      "My personal site, built as a live broadcast of one person: some of the time on camera, some of it in code.",
+      "My personal site: the code and the camera, introduced on one page and built in Next.js.",
     why: "My first version leaned on template content and didn't say who I am. I wanted a site that introduces me, what I do and what I'm learning.",
     role: "I set the creative direction, chose the photos, supplied the facts and reviewed every change in the browser.",
     choices: [
-      "Black, white and one red, and the red only marks what is live, chosen or moving.",
-      "Geist carries the reading and the interface, Geist Mono the broadcast readouts, and League Gothic the name and the big statements.",
-      "The hero portrait is cut into shards, and each one turns into the same portrait drawn from the site’s own code as the cursor passes.",
+      "Black, off-white and one red, and the red marks the one action that matters on each screen.",
+      "The first screen opens on my portrait, then hands the scroll to three small machines to play with: a robot arm, a camera rig and a drone, drawn in plain WebGL without a 3D library.",
+      "Selected work is one laptop built from CSS 3D faces: it opens as you arrive, scrolls each project's real screens and swaps projects with a red wipe.",
+      "Archivo for headlines, Geist for reading and Geist Mono for the small index marks.",
       "All the text lives in dedicated content files, so updating the site never means touching components.",
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"],
     cover: {
       kind: "screenshot",
-      src: "/photos/work-portfolio.webp",
-      alt: "The opening screen of this portfolio: the portrait cut into shards, the middle ones turned into code by the cursor",
+      src: "/photos/work-portfolio-machines.webp",
+      alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and model, with the task to stack three blocks on a red pad",
       width: 1600,
       height: 1000,
     },
     source: "https://github.com/IsfridLearn/my-app",
-    tone: "white",
-    spec: "Next.js App Router, every word in content files, Geist and League Gothic, one red",
+    pitch: {
+      call: "Three colours with three jobs: black for the work, off-white for reading, and red as the one signal.",
+      now: "Live on Vercel.",
+    },
     shots: [
       {
-        src: "/photos/work-portfolio.webp",
-        alt: "The opening screen of this portfolio: the portrait cut into shards, the middle ones turned into code by the cursor",
+        src: "/photos/work-portfolio-machines.webp",
+        alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and model, with the task to stack three blocks on a red pad",
         width: 1600,
         height: 1000,
+        label: "Opening",
       },
       {
-        src: "/photos/work-portfolio-bay.webp",
-        alt: "Selected work as an edit bay: a monitor showing Isfridia, a lower third with its name, and a timeline of every project",
+        src: "/photos/work-portfolio-laptop.webp",
+        alt: "Selected work: a laptop on off-white, open on Isfridia's home screen, beside the project's name, summary and facts",
         width: 1600,
         height: 1000,
+        label: "Selected work",
       },
       {
-        src: "/photos/work-portfolio-dark.webp",
-        alt: "Beyond the screen as a darkroom: a pageant photograph as a red print, developed into black and white around the cursor",
+        src: "/photos/work-portfolio-line.webp",
+        alt: "Contact on black: Write to me, the email address on a thin signal line with a red pulse, and buttons to copy it or open a mail app",
         width: 1600,
         height: 1000,
+        label: "Contact",
       },
     ],
   },

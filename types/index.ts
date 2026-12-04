@@ -5,6 +5,8 @@ export type Shot = {
   alt: string;
   width: number;
   height: number;
+  /** A short name for the page shown, read out on the laptop in Selected Work ("Home"). */
+  label?: string;
 };
 
 /** A portrait with its archive label. */
@@ -34,6 +36,12 @@ export type Profile = {
   first: string;
   last: string;
   location: string;
+};
+
+/** The first screen: the two-line headline and the one sentence under it. */
+export type StageContent = {
+  headline: [string, string];
+  sentence: string;
 };
 
 export type HeroContent = {
@@ -86,10 +94,15 @@ export type Project = {
   source?: string;
   /** Real screenshots for Selected Work, the main one first. Leave empty to show the cover logo as a poster. */
   shots: Shot[];
-  /** The colour of the project's spread in Selected Work. */
-  tone: "red" | "black" | "poster" | "white";
-  /** One line of technical notes for the spread's Spec column. Only what is true. */
-  spec: string;
+  /** What Selected Work says about the project, in three short lines. Only what is true. */
+  pitch: {
+    /** One decision worth naming. */
+    call: string;
+    /** Where it stands today. */
+    now: string;
+    /** An optional typeset list, shown on a project without screenshots (what can be rented). */
+    list?: { label: string; items: string[] };
+  };
 };
 
 /** A case-study screenshot, or a marked gap where one still needs to be added. */
@@ -136,15 +149,13 @@ export type SkillGroup = {
 
 export type ExperienceContent = {
   note: string;
-  roles: Array<{
+  /** What I bring to a project: each line is something built, with its tools and the proof. */
+  lines: Array<{
     title: string;
     text: string;
-    /** Only what the text says. */
-    tags: string[];
-    /** Real screenshots of the work the role describes, the main one first. */
-    shots: Shot[];
-    /** The case study the previews open. */
-    link: { label: string; href: string };
+    /** Only what the projects use. */
+    tools: string[];
+    proof?: { label: string; href: string };
   }>;
 };
 
@@ -180,3 +191,55 @@ export type SectionHeadingText = {
   script: string;
 };
 
+
+/* ----------------------------------------------------------- Case stories */
+
+/** A decision in a case study: what the problem was, and how it was handled. */
+export type StoryDecision = { title: string; problem: string; call: string; shot?: CaseShot };
+
+/**
+ * A case study told as a story, in four chapters: the problem, the approach,
+ * the decisions and the outcome. Built in data/stories.ts from the case-study files.
+ */
+export type CaseStory = {
+  /** The project's id in data/projects.ts. */
+  id: string;
+  tagline: string;
+  /** My part, in a few words, for the cover. */
+  part: string;
+  /** The cover picture. Without one, the cover is set as a type poster. */
+  lead?: CaseShot;
+  problem: {
+    lead: string;
+    notes: Array<{ label: string; text: string }>;
+    goals?: string[];
+    goalsLabel?: string;
+  };
+  approach: {
+    role: string[];
+    flow?: { steps: string[]; text: string; structure?: string };
+    tech: string[];
+    techNote?: string;
+    direction: string[];
+    features?: string[];
+    /** Features split into what really works and what is only shown. */
+    split?: Array<{ title: string; note: string; items: string[] }>;
+    shots: CaseShot[];
+  };
+  decisions: {
+    items: StoryDecision[];
+    choices?: string[];
+    build: Array<{ label: string; text: string }>;
+    code?: { caption: string; source: string };
+  };
+  outcome: {
+    status: string;
+    timeline?: string;
+    learnings: string[];
+    approach?: { title: string; paragraphs: string[] };
+    futureIntro?: string;
+    future?: string[];
+    closing?: string;
+    linkNote?: string;
+  };
+};

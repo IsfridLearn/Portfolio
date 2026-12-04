@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Dabashare } from "@/components/dabashare/Dabashare";
+import { CaseStory } from "@/components/case-study/CaseStory";
 import { pageMetadata } from "@/data/site";
 
 export const metadata: Metadata = pageMetadata(
@@ -9,5 +9,5 @@ export const metadata: Metadata = pageMetadata(
 );
 
 export default function DabaSharePage() {
-  return <Dabashare />;
+  return <CaseStory id="dabashare" />;
 }

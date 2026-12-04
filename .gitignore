@@ -45,3 +45,7 @@ next-env.d.ts
 
 # Uncropped photo originals. The site only uses the processed files in public/photos.
 /assets/photos/
+
+# design-tool working notes (not site code)
+/.impeccable/
+/PRODUCT.md

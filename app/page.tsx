@@ -1,25 +1,22 @@
+import { About } from "@/components/home/About";
+import { Contact } from "@/components/home/Contact";
+import { Stage } from "@/components/home/Stage";
+import { Work } from "@/components/home/Work";
 import { ArchiveFooter } from "@/components/layout/Footer";
 import { PageShell } from "@/components/layout/PageShell";
-import { AceIntro } from "@/components/onair/AceIntro";
-import { Darkroom } from "@/components/onair/Darkroom";
-import { EditBay } from "@/components/onair/EditBay";
-import { HeroShards } from "@/components/onair/HeroShards";
-import { Roles } from "@/components/onair/Roles";
-import { StackBoard } from "@/components/onair/StackBoard";
-import { Statement } from "@/components/onair/Statement";
-import { Contact } from "@/components/sections/Contact";
 import { hasContact } from "@/data/contact";
 
-/** The homepage: the Ace opening, the shattered portrait, the work, the stack, experience, photographs, about and contact. */
+/**
+ * The homepage: the portrait and three machines on black, the work on a laptop, about,
+ * and the close on a live line. Beyond the screen (components/home/Beyond.tsx) is off
+ * the page for now; add it back after About to show it again.
+ */
 export default function HomePage() {
   return (
-    <PageShell footer={<ArchiveFooter />} intro={<AceIntro />}>
-      <HeroShards />
-      <EditBay />
-      <StackBoard />
-      <Roles />
-      <Darkroom />
-      <Statement />
+    <PageShell footer={<ArchiveFooter />}>
+      <Stage />
+      <Work />
+      <About />
       {hasContact && <Contact />}
     </PageShell>
   );

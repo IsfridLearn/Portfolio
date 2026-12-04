@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CaseStudyFooter } from "@/components/layout/Footer";
 import { PageShell } from "@/components/layout/PageShell";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Arrow } from "@/components/ui/Sprite";
-import { caseStudyHref, projectFileNumber, projects } from "@/data/projects";
+import { caseStudyHref, projects } from "@/data/projects";
 import { pageMetadata } from "@/data/site";
 
 export const metadata: Metadata = pageMetadata(
@@ -13,22 +11,35 @@ export const metadata: Metadata = pageMetadata(
   "/work",
 );
 
+const pad = (value: number) => String(value).padStart(2, "0");
+
 export default function WorkIndexPage() {
   return (
-    <PageShell activeSection="work" navBase="/" mainClassName="work-index" footer={<CaseStudyFooter />}>
-      <SectionHeading as="h1" id="work-index-title" title="All projects" script="archive" />
-      <ul className="work-list">
-        {projects.map((project, index) => (
+    <PageShell activeSection="work" navBase="/" mainClassName="story-page" footer={<CaseStudyFooter />}>
+      <header className="index-head" data-ground="black">
+        <p className="index-ix t-meta">
+          <span>Work</span>
+          <span>{projects.length} projects</span>
+        </p>
+        <h1 className="index-title" data-rise>
+          <span>
+            <span>All projects</span>
+          </span>
+        </h1>
+      </header>
+      <ul className="index-list" data-ground="black">
+        {projects.map((project, i) => (
           <li key={project.id}>
-            <Link className="work-row" href={caseStudyHref(project)}>
-              <span className="file">{projectFileNumber(index)}</span>
-              <span className="work-row-title poster">{project.title}</span>
-              <span className="work-row-meta file">
-                <span>{project.category}</span>
-                <span>{project.label}</span>
+            <Link className="index-row" href={caseStudyHref(project)}>
+              <span className="index-n">{pad(i + 1)}</span>
+              <span className="index-name">{project.title}</span>
+              <span className="index-blurb">{project.blurb}</span>
+              <span className="index-meta t-meta">
+                {project.category} · <b>{project.label}</b>
               </span>
-              <Arrow unit="4px" />
-              <span className="work-row-blurb">{project.blurb}</span>
+              <span className="index-go" aria-hidden="true">
+                →
+              </span>
             </Link>
           </li>
         ))}

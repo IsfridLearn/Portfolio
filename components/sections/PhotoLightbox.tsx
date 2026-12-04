@@ -90,7 +90,7 @@ export function PhotoLightbox({ photos }: { photos: LightboxPhoto[] }) {
     >
       {photo && index !== null && (
         <>
-          <div className="lightbox-bar file">
+          <div className="lightbox-bar t-meta">
             <p>
               <b>{String(index + 1).padStart(2, "0")}</b> / {String(photos.length).padStart(2, "0")}
             </p>
@@ -112,17 +112,17 @@ export function PhotoLightbox({ photos }: { photos: LightboxPhoto[] }) {
                 className="lightbox-image"
                 sizes="(max-width: 760px) 100vw, 80vw"
               />
-              <figcaption className="file">
-                {photo.file} <span lang={photo.lang}>{photo.label}</span>
+              <figcaption className="t-meta">
+                <span lang={photo.lang}>{photo.label}</span>
               </figcaption>
             </figure>
           </div>
 
           <div className="lightbox-nav">
-            <button type="button" className="deck-button" aria-label="Previous photo" onClick={() => step(-1)}>
+            <button type="button" className="lb-btn" aria-label="Previous photo" onClick={() => step(-1)}>
               <span aria-hidden="true">⟵</span>
             </button>
-            <button type="button" className="deck-button" aria-label="Next photo" onClick={() => step(1)}>
+            <button type="button" className="lb-btn" aria-label="Next photo" onClick={() => step(1)}>
               <span aria-hidden="true">⟶</span>
             </button>
           </div>

@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CaseStudyFooter } from "@/components/layout/Footer";
 import { PageShell } from "@/components/layout/PageShell";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Arrow } from "@/components/ui/Sprite";
 
 export const metadata: Metadata = {
   title: "Page not found | Andrei Sanchez",
@@ -12,20 +10,23 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <PageShell navBase="/" mainClassName="missing" footer={<CaseStudyFooter />}>
-      <SectionHeading as="h1" id="missing-title" title="Not found" script="missing print" />
-      <div className="missing-body">
-        <p className="file">Error 404</p>
-        <p>There is no page at this address. It may have moved, or the link has a typo.</p>
-        <div className="missing-links file">
-          <Link className="go" href="/">
-            Front page <Arrow />
+    <PageShell navBase="/" mainClassName="story-page" footer={<CaseStudyFooter />}>
+      <header className="index-head missing" data-ground="black">
+        <p className="index-ix t-meta">
+          <span>404</span>
+          <span>Not found</span>
+        </p>
+        <h1 className="index-title">Nothing here.</h1>
+        <p className="missing-text">There is no page at this address. It may have moved, or the link has a typo.</p>
+        <div className="missing-actions">
+          <Link className="btn" href="/">
+            Front page <span className="arw" aria-hidden="true">→</span>
           </Link>
-          <Link className="go" href="/work">
-            All projects <Arrow />
+          <Link className="lnk" href="/work">
+            All projects
           </Link>
         </div>
-      </div>
+      </header>
     </PageShell>
   );
 }
