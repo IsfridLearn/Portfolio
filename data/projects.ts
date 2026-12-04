@@ -178,8 +178,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"],
     cover: {
       kind: "screenshot",
-      src: "/photos/work-portfolio-machines.webp",
-      alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and model, with the task to stack three blocks on a red pad",
+      src: "/photos/work-portfolio-opening.webp",
+      alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and creative technologist, with the task to stack three blocks on a red pad",
       width: 1600,
       height: 1000,
     },
@@ -190,8 +190,8 @@ export const projects: Project[] = [
     },
     shots: [
       {
-        src: "/photos/work-portfolio-machines.webp",
-        alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and model, with the task to stack three blocks on a red pad",
+        src: "/photos/work-portfolio-opening.webp",
+        alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and creative technologist, with the task to stack three blocks on a red pad",
         width: 1600,
         height: 1000,
         label: "Opening",

@@ -10,7 +10,7 @@ export const profile: Profile = {
 };
 
 export const stage: StageContent = {
-  headline: ["Developer", "and model."],
+  headline: ["Developer and", "creative", "technologist."],
   sentence:
     "Second-year BSIT student in Davao City. I build web and Android apps, and I work in front of the camera as a model and pageant titleholder.",
 };

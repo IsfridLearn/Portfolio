@@ -38,9 +38,9 @@ export type Profile = {
   location: string;
 };
 
-/** The first screen: the two-line headline and the one sentence under it. */
+/** The first screen: the headline, one line per entry, and the one sentence under it. */
 export type StageContent = {
-  headline: [string, string];
+  headline: string[];
   sentence: string;
 };
 

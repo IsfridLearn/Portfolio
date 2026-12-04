@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import { ContentImage } from "@/components/ui/ContentImage";
 import { prints } from "@/data/photos";
 import { profile, stage } from "@/data/profile";
@@ -57,13 +57,17 @@ export function Stage() {
       <div className="stage-flash" data-flash aria-hidden="true" />
 
       <div className="stage-copy">
-        <h1 id="stage-title" className="stage-title">
+        {/* --fit is the longest line, so the type is sized to fit it on every screen. */}
+        <h1 id="stage-title" className="stage-title" style={{ "--fit": Math.max(...stage.headline.map((line) => line.length)) } as CSSProperties}>
           <span className="sr-only">
             {profile.first} {profile.last}:{" "}
           </span>
-          {stage.headline[0]}
-          <br />
-          {stage.headline[1]}
+          {stage.headline.map((line, i) => (
+            <Fragment key={line}>
+              {i > 0 && <br />}
+              {line}
+            </Fragment>
+          ))}
         </h1>
         <p className="stage-lead">{stage.sentence}</p>
       </div>

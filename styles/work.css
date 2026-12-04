@@ -131,24 +131,27 @@
 @media (orientation: portrait), (max-width: 900px) {
   .wk-stick { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-items: start; padding-top: calc(var(--bar) + 64px); }
   .wk-index-name { display: none; }
-  .wk-text { height: max(300px, 74cqi); }
+  /* The projects share one grid cell, so the text is as tall as the longest one and the
+     laptop only gets the room under it: nothing it draws can reach the text. */
+  .wk-text { display: grid; height: auto; }
+  .wk-proj { position: relative; inset: auto; grid-area: 1 / 1; justify-content: flex-start; }
   .wk-title { font-size: max(30px, 10cqi); }
   .wk-blurb, .wk-facts { max-width: none; }
   .wk-blurb { font-size: 14px; }
-  .wk-scene { --W: 78cqi; --D: 51cqi; --H: 1.9cqi; --L: 50cqi; --T: .9cqi; --px: .4; --pz: .58; --pyaw: -12deg; --shift: -.1; perspective: 220cqi; }
-  .wk-pshadow { --PW: 19cqi; }
-  .wk-phone { --PW: 19cqi; --PH: 39cqi; --PT: 1.3cqi; --PR: 2.6cqi; }
-  .wk-lap, .wk-floor { left: 50%; top: 66%; }
+  /* The scene is a size container: its unit follows the width, or the height left over. */
+  .wk-scene { container-type: size; --u: min(1cqi, 1.05cqh); --W: calc(78 * var(--u)); --D: calc(51 * var(--u)); --H: calc(1.9 * var(--u)); --L: calc(50 * var(--u)); --T: calc(.9 * var(--u)); --px: .4; --pz: .58; --pyaw: -12deg; --shift: -.1; perspective: 220cqi; }
+  .wk-pshadow { --PW: calc(19 * var(--u)); }
+  .wk-phone { --PW: calc(19 * var(--u)); --PH: calc(39 * var(--u)); --PT: calc(1.3 * var(--u)); --PR: calc(2.6 * var(--u)); }
+  .wk-lap, .wk-floor { left: 50%; top: 70%; }
   .wk-viewing { left: var(--gut); right: auto; }
 }
 @media (orientation: landscape) and (max-height: 700px) {
   .wk-text { height: 62svh; }
   .wk-blurb { margin: 1.2cqi 0; }
 }
-/* Short portrait phones (360x640, 375x667): the facts stay in the case study. */
-@media (orientation: portrait) and (max-height: 720px) {
+/* Most phones once the browser's bars are counted: the facts stay in the case study. */
+@media (orientation: portrait) and (max-height: 860px) {
   .wk-facts { display: none; }
-  .wk-text { height: max(220px, 58cqi); }
 }
 /* Phones turned sideways: the laptop is sized by the height, the text keeps to its column. */
 @media (orientation: landscape) and (max-height: 560px) {
@@ -156,6 +159,7 @@
   .wk-lap, .wk-floor { left: 52%; top: 72%; }
   .wk-viewing { left: auto; right: var(--gut); }
   .wk-text { height: calc(100svh - var(--bar) - 96px); }
+  .wk-proj { justify-content: center; }
   .wk-title { font-size: max(24px, 3.6cqi); }
   .wk-blurb { max-width: none; margin: 10px 0; font-size: 13px; }
   .wk-facts { display: none; }

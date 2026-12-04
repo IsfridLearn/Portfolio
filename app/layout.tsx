@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   icons: { icon: "/favicon.svg" },
   ...pageMetadata(
-    "Andrei Sanchez | Developer and model",
+    "Andrei Sanchez | Developer and creative technologist",
     "Andrei Sanchez is a second-year BSIT student in Davao City who builds for the web and Android, with a creative background as a model, brand ambassador and pageant titleholder.",
   ),
 };

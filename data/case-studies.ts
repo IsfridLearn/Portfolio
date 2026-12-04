@@ -15,8 +15,8 @@ const portfolioShot = (name: string, alt: string, caption: string): CaseShot => 
 export const portfolioCase: CaseStudyContent = {
   id: "portfolio",
   lead: portfolioShot(
-    "-machines",
-    "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and model, with the task to stack three blocks on a red pad",
+    "-opening",
+    "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and creative technologist, with the task to stack three blocks on a red pad",
     "The first screen: the robot arm, the first of three machines to play with",
   ),
   intro: [

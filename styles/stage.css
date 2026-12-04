@@ -29,8 +29,9 @@
 .stage:is(.no-gl, .gl-lost) :is(.stage-out, .stage-idx, .stage-foot, .stage-side, .stage-label) { display: none; }
 .stage-flash { position: absolute; inset: 0; z-index: 3; background: var(--paper); opacity: 0; pointer-events: none; }
 
-.stage-copy { position: absolute; left: var(--gut); top: max(15cqi, calc(var(--bar) + 64px)); z-index: 2; width: 40cqi; pointer-events: none; }
-.stage-title { margin: 0; font: 800 max(30px, 5.4cqi)/.94 var(--display); font-stretch: 125%; letter-spacing: -.02em; text-transform: uppercase; }
+.stage-copy { position: absolute; left: var(--gut); top: max(15cqi, calc(var(--bar) + 64px)); z-index: 2; width: 48cqi; pointer-events: none; }
+/* Sized by the longest line (--fit, set in Stage.tsx) so any headline fits its column. */
+.stage-title { margin: 0; font: 800 max(24px, min(5.4cqi, calc(48cqi / (var(--fit, 9) * .95))))/.94 var(--display); font-stretch: 125%; letter-spacing: -.02em; text-transform: uppercase; }
 .stage-lead { margin: 2.4cqi 0 0; max-width: 34cqi; font: 400 max(14px, 1.4cqi)/1.5 var(--sans); color: rgb(244 242 237 / .8); }
 
 .stage-out { position: absolute; right: var(--gut); top: calc(var(--bar) + 12px); z-index: 4; display: flex; align-items: center; gap: 10px; }
@@ -94,7 +95,7 @@
 @media (orientation: portrait), (max-width: 700px) {
   .stage-print { left: 50%; height: 62%; }
   .stage-copy { top: calc(var(--bar) + 56px); right: var(--gut); width: auto; }
-  .stage-title { font-size: max(30px, 10cqi); }
+  .stage-title { font-size: max(22px, min(10cqi, calc(86cqi / (var(--fit, 9) * .95)))); }
   .stage-lead { max-width: none; font-size: 14px; }
   .stage-idx { bottom: max(64px, 15cqi); }
   .stage-idx b { font-size: max(20px, 6cqi); }
@@ -112,7 +113,7 @@
   .stage { min-height: 0; }
   .stage-print { left: 68%; height: 97%; }
   .stage-copy { top: calc(var(--bar) + 16px); right: auto; width: 44cqi; }
-  .stage-title { font-size: max(24px, 9svh); }
+  .stage-title { font-size: max(20px, min(9svh, calc(42cqi / (var(--fit, 9) * .95)))); }
   .stage-lead { max-width: 40cqi; margin-top: 10px; font-size: 13px; }
   .stage-idx { bottom: 40px; }
   .stage-idx b { font-size: 22px; }
