@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andrei Sanchez - Software Developer - Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 15mm 16mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #0A0A0A; --red: #E50920; --mute: #4a4a4a; --rule: #d6d6d6; }
+  body { font: 400 10pt/1.45 "Geist", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+
+  header { padding-bottom: 10px; border-bottom: 2px solid var(--red); }
+  .hrow { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 6px; }
+  h1 { font: 800 30pt/0.95 "Archivo", sans-serif; font-stretch: 62%; text-transform: uppercase; letter-spacing: .005em; }
+  .title { font-weight: 600; font-size: 12pt; white-space: nowrap; }
+  .contact { font: 400 8.6pt/1.6 "Geist Mono", monospace; text-align: right; white-space: nowrap; }
+
+  section { margin-top: 15px; }
+  h2 { display: flex; align-items: center; gap: 8px; font: 800 13pt/1 "Archivo", sans-serif; font-stretch: 62%; text-transform: uppercase; letter-spacing: .02em; padding-bottom: 5px; border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
+  h2::before { content: ""; width: 8px; height: 8px; background: var(--red); flex: none; }
+
+  .summary { font-size: 10pt; }
+
+  .entry { margin-top: 9px; }
+  h2, .row, .links { break-after: avoid; }
+  section { break-inside: auto; }
+  h2 + * { break-before: avoid; }
+  li { break-inside: avoid; }
+  .entry:first-of-type { margin-top: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h3 { font: 600 10.5pt/1.3 "Geist", sans-serif; }
+  h3 .kind { font-weight: 400; color: var(--mute); }
+  .meta { font: 400 8.6pt/1.4 "Geist Mono", monospace; white-space: nowrap; color: var(--ink); }
+  .sub { color: var(--mute); font-size: 9.6pt; }
+  .links { font: 400 8.6pt/1.5 "Geist Mono", monospace; color: var(--mute); }
+
+  ul { list-style: none; margin-top: 3px; }
+  li { position: relative; padding-left: 13px; margin-top: 2px; }
+  li::before { content: ""; position: absolute; left: 1px; top: .58em; width: 5px; height: 5px; background: var(--red); }
+  b { font-weight: 600; }
+
+  .skills p { padding: 2px 0; }
+  .skills b { margin-right: 4px; }
+  .skills .familiar { color: var(--mute); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Andrei Christopher Lee O. Sanchez</h1>
+  <div class="hrow">
+    <p class="title">Software Developer</p>
+    <div class="contact">
+      <div>Davao City, Philippines · +63 977 703 2836 · <a href="mailto:andreisanchez077@gmail.com">andreisanchez077@gmail.com</a></div>
+      <div><a href="https://andreisanchez.vercel.app">andreisanchez.vercel.app</a> · <a href="https://github.com/IsfridLearn">github.com/IsfridLearn</a> · <a href="https://www.linkedin.com/in/andrei-sanchez-96207b398/">linkedin.com/in/andrei-sanchez-96207b398</a></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>Professional Summary</h2>
+  <p class="summary">Second-year Information Technology student looking for an entry-level software development role. I have built and deployed a full-stack web app with Next.js, TypeScript and Supabase, built an Android app in Java with Firebase, and built a front-end prototype in plain JavaScript. Most of my work is the functional side of an app: sign-in, data storage, access rules, admin tools and the screens that use them. I use AI-assisted tools while I build, and I review and test what goes into the code.</p>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <p><b>Programming Languages:</b> TypeScript, JavaScript, Java, HTML, CSS</p>
+    <p><b>Frontend Development:</b> Next.js (App Router), React, Tailwind CSS, responsive layouts</p>
+    <p><b>Backend and Database:</b> Supabase (PostgreSQL, Auth, Storage, row-level security), Firebase (Authentication, Realtime Database)</p>
+    <p><b>Development Tools:</b> Git, GitHub, Visual Studio Code, Android Studio, Vercel</p>
+    <p><b>Other Technologies:</b> Android SDK, Zod, sharp, GSAP, WebGL</p>
+    <p class="familiar"><b>Familiar with:</b> C++, Figma, Canva</p>
+  </div>
+</section>
+
+<section>
+  <h2>Selected Projects</h2>
+
+  <div class="entry">
+    <div class="row"><h3>Isfridia <span class="kind">| Manhwa reading web app</span></h3><span class="meta">Live</span></div>
+    <div class="links"><a href="https://isfridia.vercel.app">isfridia.vercel.app</a> · <a href="https://github.com/IsfridLearn/Isfridia">github.com/IsfridLearn/Isfridia</a></div>
+    <ul>
+      <li>Built solo with Next.js, TypeScript, Tailwind CSS and Supabase, deployed on Vercel: a free site for discovering manhwa, reading in the browser and tracking what you read.</li>
+      <li>Reader accounts with sign-up, login, password reset, bookmarks, favorites, reading history and saved reading progress.</li>
+      <li>Supabase row-level security rules decide what visitors, signed-in readers and admins can read and change.</li>
+      <li>Admin dashboard for comics, chapters, page and cover uploads, genres and users, with chapters that stay hidden until their scheduled release time.</li>
+      <li>Covers are processed on the server with sharp and stored in Supabase Storage. Page sizes are saved, so the reader layout does not shift while images load.</li>
+      <li>MangaDex catalog that links only to official chapters on the publisher's site; fan translations are never imported.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3>RentDavao <span class="kind">| Android rental marketplace</span></h3><span class="meta">Version 1.0 · Ongoing development</span></div>
+    <div class="links">Private repository</div>
+    <ul>
+      <li>Built solo: an app where people in Davao City rent properties, vehicles, gadgets and other items, or list their own to earn from them.</li>
+      <li>Java on Android (8.0 and newer), Firebase Authentication with email and Google sign-in, Firebase Realtime Database and Material components.</li>
+      <li>Owners post listings with a photo, price, rental period, location and contact number, then edit or delete them from My Listings.</li>
+      <li>Home and My Listings listen to the Realtime Database, so new and edited listings appear without a refresh.</li>
+      <li>Keyword search and six category filters; matching runs on the phone because Realtime Database cannot search inside text.</li>
+      <li>Private account details are kept apart from public profiles, so other users never see an email address or phone number.</li>
+      <li>Developed with AI-assisted tools; I reviewed, integrated and tested the code.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3>DabaShare <span class="kind">| Skill-exchange web app for students</span></h3><span class="meta">Front-end prototype</span></div>
+    <div class="links"><a href="https://github.com/IsfridLearn/DabaShare-FinalProject">github.com/IsfridLearn/DabaShare-FinalProject</a></div>
+    <ul>
+      <li>Built solo as my final project for a Human-Computer Interaction course: a place for students across Davao City to find tutors, trade skills and join study sessions.</li>
+      <li>Plain HTML, CSS and JavaScript with no framework: nine ES modules split by feature, with one shared state module.</li>
+      <li>Working in the browser: course search with free and paid filters, profile and skill matching, messages, webinars, and forms to post a course or schedule a webinar.</li>
+      <li>Prototype limits: sign-in is simulated, the data is sample data, and there is no backend yet. A real backend for accounts and messages is planned.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3>Personal portfolio <span class="kind">| Website</span></h3><span class="meta">Live</span></div>
+    <div class="links"><a href="https://andreisanchez.vercel.app">andreisanchez.vercel.app</a> · <a href="https://github.com/IsfridLearn/my-app">github.com/IsfridLearn/my-app</a></div>
+    <ul>
+      <li>Next.js, React, TypeScript and GSAP, with an interactive first screen drawn in plain WebGL and all text kept in typed content files.</li>
+      <li>I directed the design and content and reviewed every change in the browser; the code was built with AI-assisted tools.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="row"><h3>Holy Cross of Davao College</h3><span class="meta">2025 – 2029 (expected)</span></div>
+    <div class="row"><span class="sub">Bachelor of Information Technology</span><span class="meta">Davao City, Philippines</span></div>
+    <ul>
+      <li>Relevant coursework: Human-Computer Interaction.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Professional and Extracurricular Experience</h2>
+
+  <div class="entry">
+    <div class="row"><h3>ICT Office Intern <span class="kind">| On-the-job training</span></h3><span class="meta">3-week placement</span></div>
+    <div class="row"><span class="sub">Jose Maria College, Inc.</span><span class="meta">Davao City, Philippines</span></div>
+    <ul>
+      <li>Gave day-to-day technical support: troubleshot computers, set up workstations and prepared equipment.</li>
+      <li>Helped maintain and organize the office's computer hardware.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3>Brand Champion <span class="kind">| Student brand ambassador</span></h3><span class="meta">Aug. 2025 – Present</span></div>
+    <div class="row"><span class="sub">Holy Cross of Davao College</span><span class="meta">Davao City, Philippines</span></div>
+    <ul>
+      <li>Represent and host for the college at school events; hosted the trivia game at its 75th Founding Anniversary in 2026.</li>
+      <li>Create day-in-the-life reels and other content for the college's official social media page.</li>
+      <li>Completed the college's Fresh Faces 2025 training before becoming a Brand Champion.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3>Pageant Judge</h3><span class="meta">2026</span></div>
+    <div class="row"><span class="sub">AVS Aeroviation School of Mindanao, Inc. and Barangay San Isidro</span><span class="meta">Davao City, Philippines</span></div>
+    <ul>
+      <li>Sat on the board of judges for two pageants, scoring contestants against the competition criteria.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3>Model and Pageant Titleholder</h3><span class="meta">2025 – Present</span></div>
+    <ul>
+      <li>Titles: Ginoo ng Ilang 2026, Patnubay ng Ilang 2025 and Mr MnD 2025.</li>
+      <li>Brand and promotional work for Avi Glow and Casino Ethyl Alcohol.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
