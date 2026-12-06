@@ -98,10 +98,10 @@ export function About() {
 
       {/* The rest of the stack: one line of large type per group, centred. */}
       <div className="stack">
-        <h3 className="pill">Also in my workflow</h3>
+        <h3 className="pill">My stack</h3>
         <dl className="stack-list">
           {skillGroups.map((group) => (
-            <div key={group.category} className="stack-row" data-fade>
+            <div key={group.category} className="stack-row" data-level={group.level} data-fade>
               <dt>{group.category}</dt>
               <dd>
                 <ul>

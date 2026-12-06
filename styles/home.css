@@ -60,7 +60,11 @@
 /* ---- The rest of the stack: one line of large type per group. */
 .stack { margin-top: clamp(110px, 11vw, 170px); padding-top: clamp(40px, 4vw, 56px); border-top: 1px solid var(--line); text-align: center; }
 .stack-list { display: grid; gap: clamp(28px, 3vw, 44px); margin: clamp(36px, 4vw, 56px) 0 0; }
-.stack-row dt { font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+/* Small labels in --mute for contrast; the red stays as the square marker. */
+.stack-row dt { font: 500 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.stack-row dt::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; vertical-align: .1em; background: var(--red); }
+/* Known but not used in a project here: one step smaller and quieter. */
+.stack-row[data-level="familiar"] ul { font-size: clamp(16px, 1.8vw, 26px); color: var(--mute); }
 .stack-row dd { margin: 12px 0 0; }
 .stack-row ul { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; font: 800 clamp(20px, 2.7vw, 40px)/1.12 var(--display); font-stretch: 125%; letter-spacing: -.015em; text-transform: uppercase; }
 .stack-row li { transition: color .25s var(--ui); }
@@ -74,6 +78,7 @@
 .stack-row:nth-child(3) { transition-delay: .12s; }
 .stack-row:nth-child(4) { transition-delay: .18s; }
 .stack-row:nth-child(5) { transition-delay: .24s; }
+.stack-row:nth-child(6) { transition-delay: .3s; }
 
 /* ===================================================== Beyond the screen
    On paper: the titles as an index that wipes their photographs into the frame. */

@@ -145,6 +145,8 @@ export type SkillGroup = {
   items: string[];
   /** How the group is laid out: a grid of tiles, wide tiles, large panels, or a compact strip. */
   layout: "tiles" | "wide" | "panels" | "compact";
+  /** "familiar": known but not used in a project here, shown smaller and quieter. */
+  level?: "familiar";
 };
 
 export type ExperienceContent = {

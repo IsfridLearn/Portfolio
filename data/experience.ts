@@ -22,11 +22,11 @@ export const experience: ExperienceContent = {
       proof: { label: "RentDavao", href: "/work/rentdavao" },
     },
     {
-      title: "Interfaces and user flows",
-      display: ["Interfaces", "& flows"],
-      chip: { src: "/photos/work-daba-courses.webp", position: "left top" },
-      text: "Screens and flows for a Human-Computer Interaction class, built in plain HTML, CSS and JavaScript.",
-      tools: ["HTML", "CSS", "JavaScript"],
+      title: "Data and realtime features",
+      display: ["Data", "& realtime"],
+      chip: { src: "/photos/work-daba-live-landing.webp", position: "left top" },
+      text: "Database design, access rules, matching and realtime chat, tested end to end. Rebuilt from my class prototype.",
+      tools: ["Next.js", "Supabase", "PostgreSQL", "Vitest"],
       proof: { label: "DabaShare", href: "/work/dabashare" },
     },
     {

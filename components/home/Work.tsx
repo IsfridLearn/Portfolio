@@ -318,9 +318,21 @@ export function Work() {
                   <dd>{project.pitch.now}</dd>
                 </div>
               </dl>
-              <Link className="wk-go lnk" href={caseStudyHref(project)} data-follow>
-                Read the case <span className="arw" aria-hidden="true">→</span>
-              </Link>
+              <div className="wk-links" data-follow>
+                <Link className="wk-go lnk" href={caseStudyHref(project)}>
+                  Read the case <span className="arw" aria-hidden="true">→</span>
+                </Link>
+                {project.href && (
+                  <a className="lnk" href={project.href} target="_blank" rel="noreferrer" aria-label={`${project.title} live site (opens in a new tab)`}>
+                    Live site <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {project.source && (
+                  <a className="lnk" href={project.source} target="_blank" rel="noreferrer" aria-label={`${project.title} source code on GitHub (opens in a new tab)`}>
+                    Source <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
             </article>
           ))}
         </div>

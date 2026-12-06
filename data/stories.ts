@@ -79,8 +79,8 @@ const d = dabashareCase;
 const dabashare: CaseStory = {
   id: "dabashare",
   tagline: d.tagline,
-  part: "Solo: the screens, the styling and the JavaScript",
-  lead: d.shots.courses,
+  part: "Solo: the database, the access rules, the screens and the tests",
+  lead: d.shots.landing,
   problem: { lead: d.intro[0].text, notes: d.intro.slice(1), goals: d.objectives, goalsLabel: "Objectives" },
   approach: {
     role: [d.role],
@@ -89,10 +89,10 @@ const dabashare: CaseStory = {
     techNote: d.techNote,
     direction: d.decisions,
     split: [d.features.works, d.features.simulated],
-    shots: [d.shots.login, d.shots.match, d.shots.messages, d.shots.post, d.shots.webinars],
+    shots: [d.shots.login],
   },
   decisions: {
-    items: d.learnings.map((item, i) => ({ title: item.title, problem: item.challenge, call: item.learned, shot: i === 2 ? d.shots.phone : undefined })),
+    items: d.learnings.map((item, i) => ({ title: item.title, problem: item.challenge, call: item.learned, shot: i === 0 ? d.shots.courses : undefined })),
     build: d.implementation,
     code: d.code,
   },

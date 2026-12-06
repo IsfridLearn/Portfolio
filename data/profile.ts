@@ -12,7 +12,7 @@ export const profile: Profile = {
 export const stage: StageContent = {
   headline: ["Software", "developer in", "Davao City."],
   sentence:
-    "Second-year BSIT student in Davao City. I build web and Android apps, and I work in front of the camera as a model and pageant titleholder.",
+    "I build full-stack web apps with Next.js and Supabase, and Android apps in Java. Second-year IT student in Davao City; on the side, I host and model.",
 };
 
 export const hero: HeroContent = {
@@ -46,11 +46,11 @@ export const hero: HeroContent = {
 };
 
 export const about: AboutContent = {
-  headline: ["Some of my time is on camera.", "Some of it is in code."],
+  headline: ["I build software.", "Some of my time is on camera."],
   paragraphs: [
     "I started coding because a finished web page felt like a magic trick, and I wanted to see how it was done. Modeling had already taught me that anything that looks effortless has hours of unseen work behind it. Code turned out to work the same way.",
-    "I study at Holy Cross of Davao College, the school I also represent as its brand ambassador. I built DabaShare in plain JavaScript to learn how an interface holds together. Since then I've built Isfridia in Next.js and RentDavao in Java for Android, and directed this portfolio.",
-    "Next, I want to give DabaShare a real backend, so its accounts and messages actually work.",
+    "I study IT at Holy Cross of Davao College. DabaShare started as a plain-JavaScript prototype for a class, and I later rebuilt it as a full app with Next.js and Supabase. I've also built Isfridia in Next.js and RentDavao in Java for Android, and directed this portfolio.",
+    "Away from code, I'm a Brand Champion for my college: I host its events and make its videos. I also judge pageants and model for local brands.",
   ],
   interview: [],
 };

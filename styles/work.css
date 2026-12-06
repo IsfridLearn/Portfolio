@@ -48,6 +48,8 @@
 .wk-facts dt { color: var(--mute); }
 .wk-facts dd { margin: 0; }
 .wk-go { align-self: flex-start; }
+.wk-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; align-self: flex-start; }
+.wk-links a { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; }
 
 .wk-viewing { position: absolute; right: var(--gut); bottom: 22px; z-index: 5; display: flex; align-items: center; gap: 12px; margin: 0; color: var(--mute); }
 .wk-viewing b { font-weight: 400; color: var(--ink); }

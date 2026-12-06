@@ -105,7 +105,7 @@ export const rentdavaoCase: CaseStudyContent = {
     },
     { label: "Who it's for", text: "Renters, and the people and businesses who own things to rent out, in the Davao community." },
   ],
-  status: "version 1.0 of an Android app, still in development. The code is in a private repository.",
+  status: "version 1.0 of an Android app, still in development. It runs on Android 8.0 and newer, with no store release yet.",
   goals: [
     "Put rentals across Davao City in one convenient app.",
     "Give people and businesses a way to list what they own and earn from it.",
@@ -189,7 +189,6 @@ export const rentdavaoCase: CaseStudyContent = {
     "AI was part of how I built RentDavao, but the goal was always an app that works.",
     "I use it to try ideas and fix problems faster. The decisions, and the bugs, are still mine.",
   ],
-  linkNote: "The code is in a private repository, so there is no public link yet.",
 };
 
 export const isfridiaCase: CaseStudyContent = {
@@ -205,7 +204,7 @@ export const isfridiaCase: CaseStudyContent = {
   intro: [
     {
       label: "What it is",
-      text: "A web-based manhwa reading platform where people can read for free: browse, read, bookmark and pick up where they left off.",
+      text: "A manhwa reading site: browse a catalog, bookmark titles, keep a reading history and pick up where you left off.",
     },
     {
       label: "The idea",
@@ -218,7 +217,7 @@ export const isfridiaCase: CaseStudyContent = {
   ],
   status: "live at isfridia.vercel.app, deployed on Vercel.",
   goals: [
-    "Let anyone browse and read without paying.",
+    "Let anyone browse the catalog without an account.",
     "Give readers accounts with bookmarks, favorites, reading history and saved progress.",
     "Run the whole catalog, from comics and chapters to covers and users, from an admin dashboard.",
     "Only show content the site is allowed to show.",
@@ -279,15 +278,19 @@ export const isfridiaCase: CaseStudyContent = {
     },
     {
       label: "Security",
-      text: "Supabase row-level security rules decide what visitors, readers and admins can read and change.",
+      text: "Supabase row-level security rules decide what visitors, readers and admins can read and change, and a test script checks those rules against the Supabase database.",
     },
     {
-      label: "Content rules",
-      text: "Chapters hosted on MangaDex are fan translations, so they are never imported or shown. Only official chapters appear, as links to the publisher.",
+      label: "Content sources",
+      text: "Titles, covers and descriptions come from MangaDex's public API, with MangaDex credited on the site. Chapters hosted on MangaDex are fan translations, so they are never imported; only official chapters appear, as links to the publisher. The built-in reader is for comics uploaded through the admin dashboard. Isfridia doesn't claim rights to any catalog title or cover.",
     },
     {
       label: "Images",
       text: "Covers are converted on the server with sharp and stored in Supabase Storage, with page sizes saved so the reader never shifts.",
+    },
+    {
+      label: "Testing",
+      text: "Scripts check sign-in, the access rules, the admin tools, the reader and the library against a running copy of the site, alongside unit tests for the cover and chapter helpers.",
     },
   ],
   challenges: [

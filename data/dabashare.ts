@@ -1,181 +1,162 @@
 import type { CaseShot } from "@/types";
 
-const dabaShot = (name: string, alt: string, caption: string): CaseShot => ({
-  src: `/photos/work-daba-${name}.webp`,
-  alt,
-  caption,
-  width: 1600,
-  height: 1000,
-});
+const shot = (src: string, alt: string, caption: string): CaseShot => ({ src, alt, caption, width: 1600, height: 1000 });
+const proto = (name: string, alt: string, caption: string) => shot(`/photos/work-daba-${name}.webp`, alt, caption);
 
-// Every statement here was checked against the DabaShare source code.
+// Checked against the DabaShare repository (github.com/IsfridLearn/DabaShare):
+// its code, migrations, tests and docs/FEATURES.md, and the live site's public pages.
+// The original class prototype is kept in the repo's prototype/ folder.
 export const dabashareCase = {
   title: "DabaShare",
   script: "case study",
-  tagline: "Making skill-sharing between students easier.",
+  tagline: "From a class prototype to a working app for students.",
   intro: [
     {
       label: "What it does",
-      text: "A skill-exchange site where students can browse peer-run courses, list what they can teach and want to learn, message each other and join study sessions.",
+      text: "A skill-exchange app for college students in Davao City. Students list what they can teach and want to learn, take each other's courses, get matched with study partners, message each other and join study sessions.",
     },
     {
       label: "The problem",
-      text: "Students who need help with a subject and students who can teach it have no shared place to find each other.",
+      text: "Students who need help with a subject and students who can teach it have no shared place to find each other, especially across different universities.",
     },
     {
       label: "Who it's for",
-      text: "College students across Davao City who want to learn something new or teach what they already know: getting help with a subject, teaching a skill or finding people to study with. I wanted it to connect students from different universities, not just match them with tutors.",
+      text: "College students across Davao City who want help with a subject, want to teach a skill, or want people to study with.",
     },
   ],
   status: {
     label: "Status:",
-    text: "front-end prototype. It runs on sample data with simulated sign-in and no backend, and nothing is saved after a refresh.",
+    text: "live at dabashare.vercel.app. Sign-up, profiles, courses, matching, messaging, study sessions, notifications and the home feed work end to end. Collecting payment for paid courses, email notifications and a moderator screen are not built yet.",
   },
   objectives: [
-    "Let students exchange skills and find tutors from other schools.",
-    "Offer student-run courses, both free and paid.",
-    "Show each student who can teach what they want to learn.",
-    "Give students one place for courses, messages and study sessions.",
+    "Let students find tutors and study partners from any school in the city.",
+    "Offer student-run courses, free or by request.",
+    "Explain every match, so students know why someone was suggested.",
+    "Keep each student's data, messages and blocks private.",
   ],
-  role: "A solo school project, built as my final project for a Human-Computer Interaction class. I built the screens, the styling and the JavaScript.",
-  tech: ["HTML", "CSS", "JavaScript (ES modules)"],
-  techNote: "It has no framework, build step or backend. It runs as static files from any web server.",
-  flow: ["Sign in", "Courses", "Profile & Match", "Messages", "Webinars"],
+  role: "Solo. It started in May 2026 as my final project for a Human-Computer Interaction class, built in plain HTML, CSS and JavaScript. In November I rebuilt it as a full app with Next.js, TypeScript and Supabase, using AI-assisted tools, and kept the original prototype in the repository.",
+  tech: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Zod", "Vitest"],
+  techNote:
+    "Next.js App Router on Vercel. Supabase provides the Postgres database, sign-in, file storage and realtime updates, with row-level security on the tables. Zod checks every form on the server.",
+  flow: ["Sign up", "Profile", "Courses", "Matches", "Messages", "Sessions"],
   flowText:
-    "Signing in opens Courses, and the navigation bar moves between the four main screens. The Chat button on a match jumps straight to that person's conversation.",
+    "New students confirm their email, then fill in what they can teach and want to learn. From there they can take a course, message a match or join a session, and the Home feed shows what classmates are sharing.",
   structure:
-    "One HTML file holds six screens: sign-in, sign-up, courses, profile, webinars and messages, plus two dialogs for posting a course and scheduling a webinar. A single active class decides which screen is showing.",
+    "Each area (courses, matching, messages, sessions, notifications, the feed) has its own routes in the app and its own module in src/lib. The database schema is built from 19 migrations, each with its own access rules.",
   decisions: [
-    "Sign-in sits beside a short explanation of the product, so a new visitor learns what it is first.",
-    "Search, price and university filters share one bar above the course grid.",
-    "Profile & Match keeps what you teach, what you want to learn and your matches on one screen.",
-    "Messages pairs a fixed conversation list with the open chat.",
-    "Colours and greys are defined once as CSS variables.",
+    "Course search, filters and pages live in the URL, so a filtered list can be shared or bookmarked.",
+    "Free courses enroll instantly; paid courses send a request the tutor accepts or declines.",
+    "Every match card says why the two of you were matched.",
+    "A meeting link is only shown to the host and accepted participants, and only while the session is upcoming or live.",
+    "The message form still works without JavaScript.",
   ],
   shots: {
-    courses: dabaShot("courses", "DabaShare's course page, with a search bar, price filters and a grid of student-run courses", "Courses: search, filters and the card grid"),
-    login: dabaShot("login", "DabaShare's sign-in screen, with a product explanation beside the form", "Sign-in, beside the product explanation"),
-    match: dabaShot("match", "DabaShare's profile page, listing what a student can teach and wants to learn beside suggested matches", "Profile & Match, with sample people"),
-    messages: dabaShot("messages", "DabaShare's messages screen, with a conversation list beside an open chat", "Messages, with sample conversations"),
-    post: dabaShot("post", "DabaShare's dialog for posting a new course", "The post-a-course dialog"),
-    webinars: dabaShot("webinars", "DabaShare's webinars page, with cards for upcoming study groups and sessions", "Webinars and study groups"),
-    phone: {
-      src: "/photos/work-daba-phone.webp",
-      alt: "DabaShare's messages screen on a phone, zoomed out because the layout is wider than the screen",
-      caption: "On a phone: the two-column layout doesn't stack yet",
-      width: 780,
-      height: 1688,
-    } satisfies CaseShot,
+    landing: shot(
+      "/photos/work-daba-live-landing.webp",
+      "DabaShare's live landing page: Learn from the student next to you, with buttons to create an account or sign in and a row of Davao City universities",
+      "The live landing page",
+    ),
+    login: shot(
+      "/photos/work-daba-live-login.webp",
+      "DabaShare's live sign-in page, with how it works on the left and the email and password form on the right",
+      "Sign-in on the live app",
+    ),
+    courses: proto("courses", "The original DabaShare prototype's course page, with a search bar, price filters and a grid of sample courses", "The May 2026 prototype: courses from sample data"),
   },
   features: {
     works: {
-      title: "Works in the browser",
-      note: "Real logic that runs when you use it. Changes last until the page is refreshed.",
+      title: "Works on the live app",
+      note: "Tested end to end on a production build.",
       items: [
-        "Course search by title or level",
-        "Price and university filters, combined with search",
-        "Posting a new course, with required-field checks",
-        "Adding and removing skill tags",
-        "Sending chat messages in a conversation",
-        "Opening a conversation from a match",
-        "Switching screens and webinar tabs",
+        "Sign-up with email confirmation, login, password change and account deletion",
+        "Profiles with teach and learn skills, interests and a public page",
+        "Courses: create, edit, publish or archive; search and filter by university, price, category and level",
+        "Free enrollment, paid-course requests and a tutor's request queue",
+        "Ranked matches with the reasons shown, and a Message button on every card",
+        "One-to-one messaging with realtime delivery and unread counts",
+        "Study sessions and webinars with capacity, approval and invitations",
+        "Notifications, a home feed with posts, follows and likes, and report and block",
       ],
     },
     simulated: {
-      title: "Simulated",
-      note: "Present in the interface, with nothing real behind it yet.",
+      title: "Not built yet",
+      note: "Planned, with nothing behind it today.",
       items: [
-        "Sign-in accepts any email and password",
-        "Sign-up only shows a confirmation",
-        "Enroll and Join Session only show a confirmation",
-        "Scheduling a webinar only shows a confirmation",
-        "Chat replies are picked from five canned lines",
-        "Matches are the same four sample people for everyone",
-        "Course ratings are sample numbers",
+        "Collecting payment for paid courses",
+        "Email or push notifications",
+        "A moderator screen for reports (admins use the Supabase dashboard)",
+        "Editing posts, comments and images in posts",
       ],
     },
   },
   implementation: [
     {
       label: "Architecture",
-      text: "There are no components in the framework sense. Nine JavaScript files, about 650 lines: App.js wires up events, auth, courses, profile, messages and webinars hold the features, and data, dom and state are shared.",
+      text: "Next.js App Router with server components and server actions. Each feature keeps its queries, actions and validation together in src/lib.",
     },
     {
-      label: "State management",
-      text: "state.js exports one appState object for the active user, the price filter and the open conversation, plus cached references to common elements.",
+      label: "Data and access",
+      text: "Postgres on Supabase, built from 19 migrations. Row-level security decides who can read and change each row, and blocked students can't see each other.",
     },
     {
-      label: "Reusable pieces",
-      text: "buildCourseCard, buildMatchCard, buildWebinarCard and buildConvItem each turn a data object into HTML. dom.js holds the shared helpers for selecting elements, switching screens, toasts and closing dialogs.",
+      label: "Realtime",
+      text: "Chats and the inbox subscribe to Supabase Realtime, so new messages arrive without a refresh.",
     },
     {
-      label: "Data handling",
-      text: "data.js holds sample arrays: 9 courses, 4 matches, 3 conversations and 6 webinars. A posted course or sent message is pushed into those arrays in memory, then the screen is rendered again.",
+      label: "Validation and limits",
+      text: "Zod checks form input on the server. Messages are limited to 20 a minute and reports to 20 a day.",
     },
     {
-      label: "Events",
-      text: "Lists use event delegation. The listener sits on the parent grid, so buttons on cards rendered later still work.",
-    },
-    {
-      label: "Responsive behavior",
-      text: "Card grids use auto-fill columns and tag rows wrap, so they reflow. There are no media queries, and fixed two-column layouts such as Profile and Messages don't stack on a phone.",
+      label: "Testing",
+      text: "Unit tests with Vitest, an SQL smoke test for the access rules and an end-to-end script that runs against a production build.",
     },
   ],
   code: {
-    caption: "courses.js, getFilteredCourses: search, price and university in one pass",
-    source: `return courseList.filter(course => {
-  const matchesQuery = !query
-    || course.title.toLowerCase().includes(query)
-    || course.level.toLowerCase().includes(query);
-
-  const matchesPrice = appState.priceFilter === 'all'
-    || (appState.priceFilter === 'free' && course.price === 0)
-    || (appState.priceFilter === 'paid' && course.price > 0);
-
-  const matchesUni = uniVal === 'all' || course.uni === uniVal;
-
-  return matchesQuery && matchesPrice && matchesUni;
-});`,
+    caption: "student_matching.sql: how suggest_matches() scores a match",
+    source: `-- Score:
+--   3 per skill they teach that you want to learn
+--   3 per skill they want to learn that you teach
+--   2 bonus when both directions match (a real skill swap)
+--   1 per shared learning interest
+--   1 per category of their published courses that you're interested in
+--   1 for the same university
+-- A suggestion needs at least one skill, interest or course-category overlap;
+-- the same university alone is not a match.`,
   },
   learnings: [
     {
-      title: "Building interactions without a framework",
+      title: "Turning a prototype into a real app",
       challenge:
-        "Keeping several screens, cards rendered from data and lots of buttons working together in plain JavaScript meant paying close attention to event listeners.",
+        "The first DabaShare only looked like it worked. Sign-in accepted any password, matches were the same four sample people for everyone, and chat replies were picked from five canned lines.",
       learned:
-        "I split the features into ES modules and used event delegation for cards added after the page loads. It wasn't always tidy, but now I know what frameworks do for you.",
+        "Rebuilding it meant designing a real database, real accounts and rules for who can see what. The screens were the easy part.",
     },
     {
-      title: "Making the interface feel like a working platform",
-      challenge:
-        "With no backend yet, every course, profile, match and conversation is sample data.",
+      title: "Matches that explain themselves",
+      challenge: "A list of suggested people isn't useful if students can't tell why someone was suggested.",
       learned:
-        "It showed me the gap between an interface that looks finished and a system that actually stores people's data. Some parts work in the browser; others are only a demonstration.",
+        "Matching runs in the database and scores teach and learn overlaps, skill swaps, shared interests and university, then returns the reasons with each match.",
     },
     {
-      title: "Learning where the design falls short",
-      challenge:
-        "Building every screen showed me problems I hadn't planned for. Some layouts work on a desktop but not on a phone, especially Profile and Messages.",
-      learned: "It reminded me that a design isn't finished just because it looks right on one screen size.",
+      title: "Keeping students safe",
+      challenge: "An app where strangers message each other needs more than a login.",
+      learned:
+        "Students can report and block each other, blocks hide them both ways, and rate limits stop spam. Meeting links stay hidden from anyone not accepted.",
     },
   ],
   keyLearnings: [
-    "Even without a framework, an interactive web app has a lot of moving parts.",
-    "I practiced organizing ES modules, keeping shared state in one place, rendering content from data, filtering it and handling user input.",
-    "Most of all, I learned to think about the whole app, not one screen at a time. Courses, profiles and messages should feel like one product.",
+    "Building the same idea twice showed me the difference between an interface that looks finished and an app that actually stores people's data.",
+    "I learned to design the database and its access rules first, then build the screens on top.",
+    "Testing against a production build caught problems that never showed up in development.",
   ],
-  futureIntro: "Next, I want to take DabaShare past the prototype stage:",
+  futureIntro: "What I want to work on next:",
   future: [
-    "Implement a proper backend and database.",
-    "Add real user registration and authentication.",
-    "Allow students to create and manage their own profiles.",
-    "Store courses, conversations, and study sessions.",
-    "Develop a more meaningful student matching system.",
-    "Improve the mobile layouts, especially Profile and Messages.",
-    "Add proper input handling and validation throughout the application.",
+    "Collect payment for paid courses, once the legal and age questions are answered.",
+    "Email notifications.",
+    "A moderator screen for reports.",
+    "Editing posts, and comments on posts.",
   ],
-  closing:
-    "For now, DabaShare is a working front-end prototype, and the project where I learned how interactive web apps fit together.",
-  repository: "https://github.com/IsfridLearn/DabaShare-FinalProject",
-  linkNote: "No live demo is published yet.",
+  closing: "DabaShare is live and still growing. The class prototype it started from is still in the repository.",
+  repository: "https://github.com/IsfridLearn/DabaShare",
+  linkNote: "",
 };
