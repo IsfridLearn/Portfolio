@@ -56,7 +56,7 @@
 
 .blk { margin-top: clamp(44px, 6vw, 72px); }
 .blk-h { margin: 0 0 14px; padding-top: 14px; border-top: 1px solid var(--fg); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
-.prose p { margin: 0; max-width: 64ch; color: var(--body); font-size: 16px; line-height: 1.65; }
+.prose p { margin: 0; max-width: 56ch; color: var(--body); font-size: 16px; line-height: 1.65; }
 .prose p + p, .prose .ledger + p, .prose p + .ledger, .prose .flow + p { margin-top: 14px; }
 .ledger { margin: 0; padding: 0; list-style: none; counter-reset: led; }
 .ledger li { position: relative; max-width: 72ch; padding: 12px 0 12px 36px; border-bottom: 1px solid var(--line); color: var(--body); font-size: 16px; line-height: 1.5; counter-increment: led; }
