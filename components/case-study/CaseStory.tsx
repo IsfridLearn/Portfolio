@@ -314,7 +314,7 @@ export function CaseStory({ id }: { id: string }) {
           )}
           {project.source && (
             <a className={project.href ? "lnk" : "btn"} href={project.source} target="_blank" rel="noreferrer">
-              View the code <span aria-hidden="true">↗</span>
+              Source <span aria-hidden="true">↗</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}

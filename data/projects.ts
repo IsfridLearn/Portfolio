@@ -159,7 +159,7 @@ export const projects: Project[] = [
     blurb:
       "My personal site: the code and the camera, introduced on one page and built in Next.js.",
     why: "My first version leaned on template content and didn't say who I am. I wanted a site that introduces me, what I do and what I'm learning.",
-    role: "I set the creative direction, chose the photos, supplied the facts and reviewed every change in the browser.",
+    role: "I set the creative direction, chose the photos, supplied the facts and reviewed every change in the browser. The code was built with AI assistance.",
     choices: [
       "Black, off-white and one red, and the red marks the one action that matters on each screen.",
       "The first screen opens on my portrait, then hands the scroll to three small machines to play with: a robot arm, a camera rig and a drone, drawn in plain WebGL without a 3D library.",
@@ -167,14 +167,15 @@ export const projects: Project[] = [
       "Archivo for headlines, Geist for reading and Geist Mono for the small index marks.",
       "All the text lives in dedicated content files, so updating the site never means touching components.",
     ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"],
+    stack: ["Next.js", "React", "TypeScript", "CSS", "GSAP"],
     cover: {
       kind: "screenshot",
       src: "/photos/work-portfolio-opening.webp",
-      alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and creative technologist, with the task to stack three blocks on a red pad",
+      alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Software developer in Davao City, with the task to stack three blocks on a red pad",
       width: 1600,
       height: 1000,
     },
+    href: "https://andreisanchez.vercel.app",
     source: "https://github.com/IsfridLearn/Portfolio",
     pitch: {
       call: "Three colours with three jobs: black for the work, off-white for reading, and red as the one signal.",
@@ -183,7 +184,7 @@ export const projects: Project[] = [
     shots: [
       {
         src: "/photos/work-portfolio-opening.webp",
-        alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and creative technologist, with the task to stack three blocks on a red pad",
+        alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Software developer in Davao City, with the task to stack three blocks on a red pad",
         width: 1600,
         height: 1000,
         label: "Opening",

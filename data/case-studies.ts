@@ -1,8 +1,9 @@
 import type { CaseShot, CaseStudyContent } from "@/types";
 
 // Case studies built from data. Every statement was checked against the project's code
-// or its own notes. Anything left out shows on the page as a marked placeholder, so fill
-// those in yourself rather than letting anything be made up.
+// or its own notes. A missing optional section (goals, challenges, learnings, future) is
+// simply not shown; only a missing screenshot shows as a marked placeholder. Never fill a
+// gap with anything made up.
 
 const portfolioShot = (name: string, alt: string, caption: string): CaseShot => ({
   src: `/photos/work-portfolio${name}.webp`,
@@ -16,7 +17,7 @@ export const portfolioCase: CaseStudyContent = {
   id: "portfolio",
   lead: portfolioShot(
     "-opening",
-    "The opening screen of this portfolio: a robot arm in red and grey beside the headline Developer and creative technologist, with the task to stack three blocks on a red pad",
+    "The opening screen of this portfolio: a robot arm in red and grey beside the headline Software developer in Davao City, with the task to stack three blocks on a red pad",
     "The first screen: the robot arm, the first of three machines to play with",
   ),
   intro: [
@@ -32,9 +33,15 @@ export const portfolioCase: CaseStudyContent = {
   ],
   status: "live, deployed on Vercel.",
   timeline: "Started in October 2026, with the first commit on 3 October, and still being updated.",
-  tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Lenis", "WebGL"],
+  goals: [
+    "Say who I am and what I build within the first screen.",
+    "Show every project with its real screens, its stack and an honest status.",
+    "Keep one look, black, off-white and red, across the whole site.",
+    "Work on a small phone and with reduced motion, not only on a laptop.",
+  ],
+  tech: ["Next.js", "React", "TypeScript", "CSS", "GSAP", "Lenis", "WebGL"],
   techNote:
-    "Built on the Next.js App Router. Fonts load through next/font and images through next/image. The machines on the first screen are drawn in plain WebGL, without a 3D library, and Lenis smooths the scrolling.",
+    "Built on the Next.js App Router and styled with plain CSS. Fonts load through next/font, and the portrait and case-study images through next/image. The machines on the first screen are drawn in plain WebGL, without a 3D library. GSAP drives the scroll transitions and Lenis smooths the scrolling.",
   direction: [
     "Black, off-white and one red, and the red marks the one action that matters on each screen.",
     "Archivo for headlines, Geist for reading and Geist Mono for the small facts and numbers.",
@@ -64,7 +71,7 @@ export const portfolioCase: CaseStudyContent = {
   implementation: [
     {
       label: "Content files",
-      text: "All text lives in data files such as profile.ts and projects.ts, so updating the site never means touching components.",
+      text: "Almost all text lives in data files such as profile.ts and projects.ts, so updating the content rarely means touching components. A few interface labels, such as the machines' tasks, are still written in the components.",
     },
     {
       label: "Components",
@@ -83,6 +90,46 @@ export const portfolioCase: CaseStudyContent = {
       text: "The laptop is HTML and CSS, not a 3D model: each face is an element turned into place, and its screen shows the projects' real screenshots.",
     },
   ],
+  challenges: [
+    {
+      title: "Finding the right first screen",
+      challenge:
+        "The first version opened on a 3D playing card. It looked striking, but it didn't fit the look I wanted or say anything about me.",
+      solution:
+        "It was replaced with my portrait and three small machines to play with. A first screen should say who you are, not just look impressive.",
+    },
+    {
+      title: "A stack section that looked messy",
+      challenge: "The first skills section was a grid of columns and boxes, and it was hard to look at.",
+      solution:
+        "It was redesigned as a few big lines of type, one per group. Fewer, larger elements read better than many small boxes.",
+    },
+    {
+      title: "Small phones broke the layout",
+      challenge: "On 360-pixel phones, long words crowded the edges and a case-study title was cut off.",
+      solution:
+        "Type was sized to fit the screen and the longest word, and every page is now checked down to 360 pixels. Testing on the smallest phone matters, not just on a laptop.",
+    },
+    {
+      title: "Keeping every claim true",
+      challenge:
+        "An audit found text that no longer matched the code: DabaShare was still called a prototype after it went live, and Tailwind CSS was listed although the styles are plain CSS.",
+      solution:
+        "Every claim on the site was checked against the real repositories and corrected. A portfolio only convinces if every claim can be checked.",
+    },
+  ],
+  learnings: [
+    "Directing a site is its own skill: deciding what it should say, choosing what to cut and judging every change in the browser.",
+    "Working with AI assistance, the code came quickly. The hard part was knowing what I wanted and noticing when something was wrong.",
+    "Accessibility and small screens have to be checked from the start; fixing them at the end takes longer.",
+  ],
+  futureIntro: "What I plan for the site next:",
+  future: [
+    "Easier-to-read controls on the first screen and larger tap targets on phones.",
+    "Faster loading, by loading the project screenshots only when they're needed.",
+    "Screenshots from inside DabaShare and RentDavao.",
+  ],
+  closing: "The site is live, and I keep it updated as my projects change.",
 };
 
 export const rentdavaoCase: CaseStudyContent = {
