@@ -1,7 +1,7 @@
 import type { ContactDetails } from "@/types";
 
 export const contact: ContactDetails = {
-  lead: "A brand collaboration, a modeling inquiry or a web project: write to me.",
+  lead: "A developer role, a web or Android project, or a brand or modeling inquiry: write to me.",
   email: "andreisanchez077@gmail.com",
   resume: "/andrei-sanchez-resume.pdf",
   links: [

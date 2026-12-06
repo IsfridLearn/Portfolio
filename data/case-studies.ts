@@ -57,7 +57,7 @@ export const portfolioCase: CaseStudyContent = {
     "A first screen that opens on my portrait, then three machines to play with: stack blocks with a robot arm, take sharp frames with a camera rig and fly a drone through gates",
     "Selected work on one laptop built in CSS 3D: it opens as you arrive, scrolls each project's real screens and swaps projects with a red wipe, and a phone stands up beside it for the Android app",
     "What I bring: each thing I build, with its tools and a link to the proof",
-    "A contact section where the address sits on a live signal line, beside a clock on Davao City time",
+    "A contact section where the address sits on a live signal line, beside my portrait",
     "A case study for every project, told as the problem, the approach, the decisions and the outcome",
     "Smooth scrolling with Lenis, with every animation off under reduced motion",
   ],
@@ -105,7 +105,7 @@ export const rentdavaoCase: CaseStudyContent = {
     },
     { label: "Who it's for", text: "Renters, and the people and businesses who own things to rent out, in the Davao community." },
   ],
-  status: "version 1.0 of an Android app. The code is in a private repository.",
+  status: "version 1.0 of an Android app, still in development. The code is in a private repository.",
   goals: [
     "Put rentals across Davao City in one convenient app.",
     "Give people and businesses a way to list what they own and earn from it.",
@@ -166,28 +166,28 @@ export const rentdavaoCase: CaseStudyContent = {
   ],
   challenges: [
     {
-      title: "Developing with AI as part of the workflow",
+      title: "Building with AI in the loop",
       challenge:
-        "Working with AI assistance changed how I approached development. Instead of treating every problem as something I had to solve from scratch, I could use AI to explore possible approaches, understand unfamiliar code, and work through implementation issues.",
+        "AI tools changed how I worked. Instead of starting every problem from zero, I could ask for a few approaches, get unfamiliar code explained and work through errors faster.",
       solution:
-        "However, generated code still needed to be reviewed and tested. I learned that getting an answer from an AI tool isn't the same as knowing whether that answer actually works within an application.",
+        "But code that compiles isn't code that works. Every piece still had to be read, tested in the app and often fixed before it stayed.",
     },
     {
-      title: "Connecting the different parts of the application",
+      title: "Getting the parts to work together",
       challenge:
-        "RentDavao also helped me understand how an Android application depends on several systems working together. Authentication, database operations, listing management, and user information all needed to communicate properly.",
+        "Sign-in, the database, listings and profiles all depend on each other. A listing needs an owner, and an owner needs an account.",
       solution:
-        "Working through these integrations helped me become more familiar with Firebase and the structure of an application that handles real user data.",
+        "Working through those connections is how I really learned Firebase, and how an app that stores real people's details has to be put together.",
     },
   ],
   learnings: [
-    "This project helped me become more comfortable developing an application with AI-assisted tools while still taking responsibility for the implementation.",
-    "I learned to treat AI-generated code as something to understand, review, and improve rather than something to accept without question.",
-    "It also strengthened my understanding of Android development, Firebase integration, application structure, and the importance of handling user information carefully.",
+    "I got comfortable building with AI tools without handing over responsibility for the code.",
+    "I treat generated code as a draft: something to read, test and fix, not something to paste in and trust.",
+    "I learned how an Android app is structured, how Firebase sign-in and the Realtime Database work, and why emails and phone numbers have to stay out of public data.",
   ],
   approach: [
-    "AI-assisted development was part of my workflow, but the goal was always to produce an application that worked as intended.",
-    "I see AI as a development partner for exploring ideas and solving technical problems, while the developer remains responsible for the decisions, implementation, and quality of the final product.",
+    "AI was part of how I built RentDavao, but the goal was always an app that works.",
+    "I use it to try ideas and fix problems faster. The decisions, and the bugs, are still mine.",
   ],
   linkNote: "The code is in a private repository, so there is no public link yet.",
 };
@@ -209,11 +209,11 @@ export const isfridiaCase: CaseStudyContent = {
     },
     {
       label: "The idea",
-      text: "A dark, focused reading site for original manhwa, published and managed from its own admin dashboard.",
+      text: "A dark, focused reading site, with its comics published and managed from its own admin dashboard.",
     },
     {
       label: "Who it's for",
-      text: "Isfridia is for people who enjoy reading manhwa and want a straightforward place to discover titles, follow updates, and keep track of what they're reading. I wanted the experience to feel simple and focused. Readers should be able to browse, find something interesting, save titles they like, and continue where they left off without having to figure out how the platform works. It's also built with content management in mind, giving administrators a dedicated space to organize comics, chapters, and releases.",
+      text: "People who read manhwa and want one simple place to find titles, follow updates and pick up where they left off, without having to learn how the site works. Admins get their own dashboard for comics, chapters and releases.",
     },
   ],
   status: "live at isfridia.vercel.app, deployed on Vercel.",
@@ -279,7 +279,7 @@ export const isfridiaCase: CaseStudyContent = {
     },
     {
       label: "Security",
-      text: "Supabase row-level security rules decide what visitors, readers and admins can read and change, checked by an automated test suite.",
+      text: "Supabase row-level security rules decide what visitors, readers and admins can read and change.",
     },
     {
       label: "Content rules",
@@ -289,49 +289,45 @@ export const isfridiaCase: CaseStudyContent = {
       label: "Images",
       text: "Covers are converted on the server with sharp and stored in Supabase Storage, with page sizes saved so the reader never shifts.",
     },
-    {
-      label: "Testing",
-      text: "Scripts check sign-in, the admin tools, the reader and the library against a running copy of the site.",
-    },
   ],
   challenges: [
     {
       title: "Keeping reader data separate from public content",
       challenge:
-        "One thing I had to think carefully about was how to handle information that should only belong to a specific reader. Public comic information can be shared with everyone, but things like bookmarks, reading history, and reading progress should belong to the account that created them.",
+        "Comic pages are public, but bookmarks, reading history and reading progress belong to one reader. Getting that split right mattered more than any single screen.",
       solution:
-        "I used Supabase Row Level Security to control which records visitors, signed-in readers, and administrators can access or modify. This helped me understand that having authentication isn't enough. An application also needs proper rules for what each account is allowed to do.",
+        "Supabase row-level security decides what visitors, readers and admins can see and change. Signing in only proves who you are; the rules decide what you're allowed to do.",
     },
     {
       title: "Building a reader that feels comfortable to use",
       challenge:
-        "The reading experience needed more attention than simply displaying comic pages. I worked on different reader widths, image sizing, and reserving space for page images so the layout wouldn't constantly shift while images load. I also considered smaller screens, where the reading controls need to remain accessible without getting in the way.",
+        "Showing comic pages is easy. Making them comfortable to read for an hour is harder. I added three reader widths, saved each page's size so nothing jumps while images load, and moved the controls to the bottom on phones.",
       solution:
-        "It made me realize how much small interface decisions can affect the overall experience, especially in applications where people spend a lot of time viewing content.",
+        "Small choices like these decide whether a reading site feels good or annoying, because people stay on it for a long time.",
     },
     {
       title: "Managing content and scheduled releases",
       challenge:
-        "Another part of Isfridia that required careful planning was its admin dashboard. Managing comics involves more than uploading a cover. There are chapters, individual pages, genres, users, and release schedules to consider.",
+        "Running a comic site is more than uploading a cover. There are chapters, pages, genres, users and release dates to manage.",
       solution:
-        "I built administrative tools to organize these parts, including scheduled chapters that remain hidden until their release time. Working on this helped me understand how the administrative side of an application is just as important as the interface regular users see.",
+        "I built admin tools for all of it, including chapters that stay hidden until their release time. The admin side turned out to be as much work as the part readers see.",
     },
     {
       title: "Handling external content responsibly",
       challenge:
-        "I also worked on a MangaDex catalog that helps readers discover titles while respecting content availability and publishing rules. Rather than importing fan-translated chapters, Isfridia only links to official chapters available through publishers. Its own reading experience is used for content managed and published through Isfridia.",
+        "The MangaDex catalog helps readers find titles, but many chapters hosted there are fan translations.",
       solution:
-        "This made me consider not just how to implement a feature, but also what content the application should and shouldn't serve.",
+        "So Isfridia never imports them. It only links to official chapters on the publisher's site, and its own reader is used only for comics published through Isfridia. Deciding what not to show was part of the job.",
     },
   ],
   learnings: [
-    "Isfridia pushed me to think beyond building individual pages and start thinking about an entire application.",
-    "I gained experience working with Next.js, TypeScript, Supabase, authentication, database permissions, storage, image processing, and application deployment.",
-    "I also learned that features are connected in ways that aren't always obvious at first. A bookmark, for example, involves authentication, database access, user-specific state, and the interface that displays it.",
-    "Building Isfridia gave me a better understanding of how frontend and backend systems work together, and why security and data organization need to be considered from the beginning.",
+    "Isfridia was the first time I built a whole application rather than a set of pages.",
+    "I worked with Next.js, TypeScript, Supabase sign-in, database permissions, storage, image processing and deployment.",
+    "Features are more connected than they look. One bookmark touches sign-in, the database, per-reader state and the screen that shows it.",
+    "I learned to plan security and data structure at the start, not bolt them on at the end.",
   ],
   futureIntro:
-    "I want to keep improving Isfridia as the project grows. Some areas I'd like to focus on include:",
+    "What I want to work on next:",
   future: [
     "Improving the overall reading experience, especially on mobile.",
     "Refining the discovery and trending sections.",
@@ -341,5 +337,5 @@ export const isfridiaCase: CaseStudyContent = {
     "Improving the experience for readers who return to the platform regularly.",
   ],
   closing:
-    "Isfridia is already live, but I see it as an ongoing project rather than something that's finished just because it's deployed.",
+    "Isfridia is live, but I don't consider it finished. I'm still improving it.",
 };

@@ -17,11 +17,10 @@ export const projects: Project[] = [
     label: "Live",
     blurb:
       "A web-based manhwa reading platform where people can read for free, with accounts, bookmarks and an admin dashboard for publishing comics.",
-    why: "I wanted a reading site for original manhwa, run from my own dashboard, where readers don't have to pay to read.",
+    why: "I wanted a free manhwa reading site that I run myself, from my own admin dashboard, where nobody has to pay to read.",
     role: [
-      "I developed Isfridia, working across the frontend, backend integration, database structure, authentication, and administrative tools.",
-      "I handled the interface and reading experience, connected the application to Supabase, and worked on the systems that manage accounts, bookmarks, reading progress, and comic content.",
-      "I also worked on the deployment and the overall structure of the application using Next.js.",
+      "I built Isfridia on my own, front to back: the reading screens, the Supabase database and sign-in, and the admin tools.",
+      "That covers accounts, bookmarks, reading progress and the comic catalog, and deploying the whole thing on Vercel.",
     ].join("\n\n"),
     choices: [
       "Public pages are cached, and personal details such as bookmarks and reading progress load separately for each reader.",
@@ -71,16 +70,15 @@ export const projects: Project[] = [
     id: "rentdavao",
     title: "RentDavao",
     category: "Android app",
-    label: "Version 1.0",
+    label: "In development",
     blurb:
       "A rental marketplace app for Davao City, where people can rent properties, vehicles, gadgets and more, or list their own things to earn from.",
     why: "Renting and lending in Davao City should be easier. RentDavao puts things to rent in one place and gives people and businesses a way to earn from what they already own.",
     role: [
       "Overall Developer · AI-Assisted Development",
-      "I was responsible for developing RentDavao as an Android application, working across its interface, application logic, Firebase integration, and overall functionality.",
-      "AI tools were part of my development workflow. I used AI assistance to help explore implementation approaches, draft and refine code, work through errors, and speed up parts of the development process.",
-      "But building the application still required me to understand how its different parts worked together, review the generated code, make implementation decisions, and test the resulting functionality.",
-      "This experience helped me see AI as more than just a tool for generating code. Used properly, it can become part of the development process, helping me work through problems and turn ideas into functioning software.",
+      "I built RentDavao on my own: the screens, the app logic and the Firebase connection.",
+      "I used AI tools while building it, to try out approaches, draft code and work through errors. I still had to read what came back, decide what to keep, wire it into the rest of the app and test it.",
+      "That's how I use AI: it gets me unstuck faster, but the app is still mine to understand and fix.",
     ].join("\n\n"),
     choices: [
       "Activities and fragments are grouped by feature: sign-in, listings, the main tabs and the profile.",
@@ -89,7 +87,7 @@ export const projects: Project[] = [
     ],
     stack: ["Java", "Android", "Firebase"],
     status:
-      "Version 1.0 of an Android app. The code is in a private repository.",
+      "Version 1.0 of an Android app, still in development. The code is in a private repository.",
     cover: {
       kind: "logo",
       src: "/logos/rentdavao.svg",
@@ -100,7 +98,7 @@ export const projects: Project[] = [
     },
     pitch: {
       call: "Firebase Realtime Database, so new and edited listings reach every phone without a refresh.",
-      now: "Version 1.0. The code is in a private repository.",
+      now: "Version 1.0, still in development. The code is in a private repository.",
       list: { label: "Rent it in Davao", items: ["Properties", "Vehicles", "Gadgets", "Events", "Equipment", "Fashion"] },
     },
     shots: [],
@@ -183,7 +181,7 @@ export const projects: Project[] = [
       width: 1600,
       height: 1000,
     },
-    source: "https://github.com/IsfridLearn/my-app",
+    source: "https://github.com/IsfridLearn/Portfolio",
     pitch: {
       call: "Three colours with three jobs: black for the work, off-white for reading, and red as the one signal.",
       now: "Live on Vercel.",

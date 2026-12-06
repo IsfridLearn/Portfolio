@@ -24,7 +24,7 @@ export const dabashareCase = {
     },
     {
       label: "Who it's for",
-      text: "DabaShare is intended for college students across Davao City, especially those who want to learn something new or share what they already know. Whether someone needs help with a subject, wants to teach a skill, or is simply looking for people to study with, the idea is to give them one place to connect. I wanted the platform to feel useful beyond just finding a tutor. It should also make it easier for students from different universities to discover opportunities to learn from each other.",
+      text: "College students across Davao City who want to learn something new or teach what they already know: getting help with a subject, teaching a skill or finding people to study with. I wanted it to connect students from different universities, not just match them with tutors.",
     },
   ],
   status: {
@@ -141,30 +141,30 @@ export const dabashareCase = {
     {
       title: "Building interactions without a framework",
       challenge:
-        "One of the things I had to figure out was how to keep the different parts of the application working together using plain JavaScript. With multiple screens, dynamically generated cards, and interactive elements, managing event listeners became something I had to pay attention to.",
+        "Keeping several screens, cards rendered from data and lots of buttons working together in plain JavaScript meant paying close attention to event listeners.",
       learned:
-        "I used JavaScript modules to separate the different features and event delegation to handle interactions on dynamically generated elements. It wasn't always the cleanest process, but it helped me understand what happens behind the scenes when working with frontend frameworks.",
+        "I split the features into ES modules and used event delegation for cards added after the page loads. It wasn't always tidy, but now I know what frameworks do for you.",
     },
     {
       title: "Making the interface feel like a working platform",
       challenge:
-        "Since DabaShare doesn't have a backend yet, I had to work with sample data to demonstrate how its features would behave. This includes course listings, student profiles, matches, and conversations.",
+        "With no backend yet, every course, profile, match and conversation is sample data.",
       learned:
-        "This taught me the difference between making an interface look functional and actually building a system that stores and manages real user data. Some interactions work locally, while others are still demonstrations.",
+        "It showed me the gap between an interface that looks finished and a system that actually stores people's data. Some parts work in the browser; others are only a demonstration.",
     },
     {
       title: "Learning where the design falls short",
       challenge:
-        "Building the different screens also made me notice things I wouldn't have considered at the beginning. Some layouts work on desktop but still need adjustments on smaller screens, particularly the Profile and Messages sections.",
+        "Building every screen showed me problems I hadn't planned for. Some layouts work on a desktop but not on a phone, especially Profile and Messages.",
       learned: "It reminded me that a design isn't finished just because it looks right on one screen size.",
     },
   ],
   keyLearnings: [
-    "DabaShare helped me understand how much goes into building an interactive web application, even without using a framework.",
-    "I became more familiar with organizing JavaScript modules, managing application state, rendering dynamic content, filtering data, and handling user interactions.",
-    "More importantly, I learned to look beyond individual screens and think about how the entire application connects. A course listing, a student profile, and a conversation shouldn't feel like separate features. They should work together as one experience.",
+    "Even without a framework, an interactive web app has a lot of moving parts.",
+    "I practiced organizing ES modules, keeping shared state in one place, rendering content from data, filtering it and handling user input.",
+    "Most of all, I learned to think about the whole app, not one screen at a time. Courses, profiles and messages should feel like one product.",
   ],
-  futureIntro: "I'd like to take DabaShare beyond its current frontend prototype. Some things I'd like to work on:",
+  futureIntro: "Next, I want to take DabaShare past the prototype stage:",
   future: [
     "Implement a proper backend and database.",
     "Add real user registration and authentication.",
@@ -175,7 +175,7 @@ export const dabashareCase = {
     "Add proper input handling and validation throughout the application.",
   ],
   closing:
-    "For now, DabaShare is a working frontend prototype and a project that helped me understand the foundations of building interactive web applications.",
+    "For now, DabaShare is a working front-end prototype, and the project where I learned how interactive web apps fit together.",
   repository: "https://github.com/IsfridLearn/DabaShare-FinalProject",
   linkNote: "No live demo is published yet.",
 };
