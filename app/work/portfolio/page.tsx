@@ -4,7 +4,7 @@ import { pageMetadata } from "@/data/site";
 
 export const metadata: Metadata = pageMetadata(
   "Portfolio case study | Andrei Sanchez",
-  "How Andrei Sanchez designed and built this portfolio in Next.js: one person and two sides, the code and the camera, in black, white and one red.",
+  "How Andrei Sanchez designed and built this developer portfolio in Next.js, TypeScript and plain CSS in black, white and one restrained red.",
   "/work/portfolio",
 );
 

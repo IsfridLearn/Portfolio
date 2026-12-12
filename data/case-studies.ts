@@ -1,133 +1,99 @@
-import type { CaseShot, CaseStudyContent } from "@/types";
+import type { CaseStudyContent } from "@/types";
 
 // Case studies built from data. Every statement was checked against the project's code
 // or its own notes. A missing optional section (goals, challenges, learnings, future) is
 // simply not shown; only a missing screenshot shows as a marked placeholder. Never fill a
 // gap with anything made up.
 
-const portfolioShot = (name: string, alt: string, caption: string): CaseShot => ({
-  src: `/photos/work-portfolio${name}.webp`,
-  alt,
-  caption,
-  width: 1600,
-  height: 1000,
-});
-
 export const portfolioCase: CaseStudyContent = {
   id: "portfolio",
-  lead: portfolioShot(
-    "-opening",
-    "The opening screen of this portfolio: a robot arm in red and grey beside the headline Software developer in Davao City, with the task to stack three blocks on a red pad",
-    "The first screen: the robot arm, the first of three machines to play with",
-  ),
+  lead: { todo: "Current portfolio screenshots" },
   intro: [
-    { label: "What it is", text: "My personal site: one person and two sides, the code and the camera, introduced on one page." },
+    { label: "What it is", text: "My personal software developer portfolio, built in Next.js, TypeScript and plain CSS." },
     {
       label: "The idea",
-      text: "My first version leaned on template content and didn't say who I am. I wanted a site that introduces me, what I do and what I'm learning.",
+      text: "My first version leaned on template content and didn't show what I actually build. I wanted a calm, fast site built around real apps, real code snippets and direct contact.",
     },
     {
       label: "Who it's for",
-      text: "People hiring a developer, and brands, agencies and event organisers looking for a model.",
+      text: "Clients, recruiters, and internship or job leads reviewing my web and Android software development work.",
     },
   ],
   status: "live, deployed on Vercel.",
-  timeline: "Started in October 2026, with the first commit on 3 October, and still being updated.",
+  timeline: "Started in October 2026 and kept current as new projects ship.",
   goals: [
-    "Say who I am and what I build within the first screen.",
-    "Show every project with its real screens, its stack and an honest status.",
-    "Keep one look, black, off-white and red, across the whole site.",
-    "Work on a small phone and with reduced motion, not only on a laptop.",
+    "Show who I am, what stack I build with and my live apps within the first screen.",
+    "Back every project claim with real screens, real repository code snippets and honest status.",
+    "Keep one unified dark look — black #090909, white #FFFFFF and restrained red #E50920 — across the homepage and every case study.",
+    "Work reliably on small phones, keyboard-only navigation and reduced motion.",
   ],
-  tech: ["Next.js", "React", "TypeScript", "CSS", "GSAP", "Lenis", "WebGL"],
+  tech: ["Next.js", "React", "TypeScript", "CSS"],
   techNote:
-    "Built on the Next.js App Router and styled with plain CSS. Fonts load through next/font, and the portrait and case-study images through next/image. The machines on the first screen are drawn in plain WebGL, without a 3D library. GSAP drives the scroll transitions and Lenis smooths the scrolling.",
+    "Built on the Next.js App Router and styled with plain CSS. Fonts (Host Grotesk and Martian Mono) load once through next/font, images use next/image, and all motion runs in lightweight CSS without external animation libraries.",
   direction: [
-    "Black, off-white and one red, and the red marks the one action that matters on each screen.",
-    "Archivo for headlines, Geist for reading and Geist Mono for the small facts and numbers.",
-    "Each section sets its own ground, black or off-white, and the header changes with it.",
-    "Motion has a job: titles rise once, the laptop opens as you arrive, and everything holds still under reduced motion.",
+    "Strict monochrome palette: black #090909 ground, #121212 raised cards, white text and #E50920 reserved for active states, hover underlines and focus rings.",
+    "Host Grotesk for headings and body copy; Martian Mono for small metadata and repository code snippets.",
+    "One centered column with a fanned project deck that flips over to real code from each repository.",
+    "Pure CSS motion concentrated on the project deck and state feedback, with full prefers-reduced-motion support.",
   ],
-  shots: [
-    portfolioShot(
-      "-laptop",
-      "Selected work: a laptop on off-white, open on Isfridia's home screen, beside the project's name, summary and facts",
-      "Selected work: one laptop carries every project",
-    ),
-    portfolioShot(
-      "-line",
-      "Contact on black: Write to me, the email address on a thin signal line with a red pulse, and buttons to copy it or open a mail app",
-      "Contact: the address on a live line that pulses when it is copied",
-    ),
-  ],
+  shots: [],
   features: [
-    "A first screen that opens on my portrait, then three machines to play with: stack blocks with a robot arm, take sharp frames with a camera rig and fly a drone through gates",
-    "Selected work on one laptop built in CSS 3D: it opens as you arrive, scrolls each project's real screens and swaps projects with a red wipe, and a phone stands up beside it for the Android app",
-    "What I bring: each thing I build, with its tools and a link to the proof",
-    "A contact section where the address sits on a live signal line, beside my portrait",
-    "A case study for every project, told as the problem, the approach, the decisions and the outcome",
-    "Smooth scrolling with Lenis, with every animation off under reduced motion",
+    "A focused first screen with portrait, bio, interactive app previews and direct links to email, GitHub, LinkedIn and resume",
+    "A fanned project deck with keyboard, arrow-button and swipe navigation plus a 3D flip revealing real repository snippets",
+    "Experience, grouped stack, verifiable certifications and a server-rendered GitHub contribution calendar",
+    "Unified dark case studies covering the problem, approach, technical decisions and outcome for every project",
+    "One-click email copy with accessible status announcements on both the homepage and every case study",
   ],
   implementation: [
     {
       label: "Content files",
-      text: "Almost all text lives in data files such as profile.ts and projects.ts, so updating the content rarely means touching components. A few interface labels, such as the machines' tasks, are still written in the components.",
+      text: "Project facts, code snippets and case studies live in typed data files (data/home.ts, data/projects.ts, data/case-studies.ts, data/dabashare.ts) so updates stay isolated from UI components.",
     },
     {
       label: "Components",
-      text: "The homepage is built from section components, the first screen, the work, about and contact, inside a shared shell with the header and footer.",
+      text: "Server components handle static content and the daily-revalidated GitHub calendar; small client islands handle interactive previews, deck navigation, email copying and the local Davao clock.",
     },
     {
-      label: "Styles",
-      text: "Plain CSS split by part in the styles folder, with shared colors, fonts and spacing set once.",
+      label: "Styles & motion",
+      text: "Plain CSS split cleanly by concern (base, header, footer, homepage, story) with compositor-friendly transitions and native smooth scrolling.",
     },
     {
-      label: "The machines",
-      text: "The arm, the camera rig and the drone come from a small WebGL engine written for the site. The pointer becomes a ray into the scene, so each machine works at the cursor itself. Where a device has no WebGL, or drops it, the portrait shows instead.",
-    },
-    {
-      label: "The laptop",
-      text: "The laptop is HTML and CSS, not a 3D model: each face is an element turned into place, and its screen shows the projects' real screenshots.",
+      label: "Accessibility",
+      text: "Keyboard navigation across popovers, deck cards and mobile drawers, WCAG AA contrast, 44px minimum tap targets and intentional reduced-motion fallbacks.",
     },
   ],
   challenges: [
     {
-      title: "Finding the right first screen",
+      title: "Unifying the homepage and case studies",
       challenge:
-        "The first version opened on a 3D playing card. It looked striking, but it didn't fit the look I wanted or say anything about me.",
+        "Earlier iterations left the homepage and the /work case studies on two different typography and color systems, creating visual whiplash and loading five font families.",
       solution:
-        "It was replaced with my portrait and three small machines to play with. A first screen should say who you are, not just look impressive.",
+        "Consolidated both onto Host Grotesk, Martian Mono and the #090909 dark surface system with a shared header, shared footer and a direct email bar at the end of every case study.",
     },
     {
-      title: "A stack section that looked messy",
-      challenge: "The first skills section was a grid of columns and boxes, and it was hard to look at.",
+      title: "Making interactive controls clear on touch and keyboard",
+      challenge:
+        "Hover-only cues, focus-trapped popovers and clipped side cards on narrow phones made projects and previews harder to discover without a mouse.",
       solution:
-        "It was redesigned as a few big lines of type, one per group. Fewer, larger elements read better than many small boxes.",
-    },
-    {
-      title: "Small phones broke the layout",
-      challenge: "On 360-pixel phones, long words crowded the edges and a case-study title was cut off.",
-      solution:
-        "Type was sized to fit the screen and the longest word, and every page is now checked down to 360 pixels. Testing on the smallest phone matters, not just on a laptop.",
+        "Separated interactive app chips from static stack badges, added explicit prev/next and swipe deck controls, fixed focus transitions on card flips and kept all tap targets at 44px or above.",
     },
     {
       title: "Keeping every claim true",
       challenge:
-        "An audit found text that no longer matched the code: DabaShare was still called a prototype after it went live, and Tailwind CSS was listed although the styles are plain CSS.",
+        "As the site evolved from earlier experiments, stale descriptions and outdated architecture notes stayed behind in metadata and case studies.",
       solution:
-        "Every claim on the site was checked against the real repositories and corrected. A portfolio only convinces if every claim can be checked.",
+        "Audited every page against the live repositories and removed obsolete descriptions so every statement matches the code.",
     },
   ],
   learnings: [
-    "Directing a site is its own skill: deciding what it should say, choosing what to cut and judging every change in the browser.",
-    "Working with AI assistance, the code came quickly. The hard part was knowing what I wanted and noticing when something was wrong.",
-    "Accessibility and small screens have to be checked from the start; fixing them at the end takes longer.",
+    "Consistency across every route matters as much as the hero screen — a strong homepage loses trust if case studies look like a different site.",
+    "Purposeful, minimal CSS motion feels sharper and loads faster than heavy scroll libraries wired across static pages.",
+    "Testing keyboard flows, 390px viewports and reduced motion early prevents subtle interaction bugs from compounding.",
   ],
   futureIntro: "What I plan for the site next:",
   future: [
-    "Easier-to-read controls on the first screen and larger tap targets on phones.",
-    "Faster loading, by loading the project screenshots only when they're needed.",
-    "Screenshots from inside DabaShare and RentDavao.",
+    "Add RentDavao Android screenshots once the first build screens are finalized.",
+    "Capture updated screenshots of the unified portfolio for this case study.",
   ],
   closing: "The site is live, and I keep it updated as my projects change.",
 };
@@ -213,11 +179,11 @@ export const rentdavaoCase: CaseStudyContent = {
   ],
   challenges: [
     {
-      title: "Building with AI in the loop",
+      title: "Keeping private account data separate from listings",
       challenge:
-        "AI tools changed how I worked. Instead of starting every problem from zero, I could ask for a few approaches, get unfamiliar code explained and work through errors faster.",
+        "Every listing needs an owner, and renters need a way to see who posted it without exposing private account credentials or contact details.",
       solution:
-        "But code that compiles isn't code that works. Every piece still had to be read, tested in the app and often fixed before it stayed.",
+        "Split user records in Firebase between private users/{uid} nodes and minimal publicProfiles/{uid} entries so private data stays out of public reads.",
     },
     {
       title: "Getting the parts to work together",
@@ -228,13 +194,9 @@ export const rentdavaoCase: CaseStudyContent = {
     },
   ],
   learnings: [
-    "I got comfortable building with AI tools without handing over responsibility for the code.",
-    "I treat generated code as a draft: something to read, test and fix, not something to paste in and trust.",
-    "I learned how an Android app is structured, how Firebase sign-in and the Realtime Database work, and why emails and phone numbers have to stay out of public data.",
-  ],
-  approach: [
-    "AI was part of how I built RentDavao, but the goal was always an app that works.",
-    "I use it to try ideas and fix problems faster. The decisions, and the bugs, are still mine.",
+    "Code that compiles isn't code that works — every screen and listener has to be tested end to end on real Android flows.",
+    "I learned how an Android app is structured by feature package, how Firebase sign-in and the Realtime Database work, and why emails and phone numbers have to stay out of public data.",
+    "Handling image resizing on-device keeps Realtime Database entries compact and fast on mobile connections.",
   ],
 };
 

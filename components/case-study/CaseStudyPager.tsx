@@ -20,7 +20,7 @@ export function CaseStudyPager({ id }: { id: string }) {
         </Link>
       )}
       <div className="pager-foot">
-        <Link className="lnk" href="/#work">
+        <Link className="lnk" href="/#projects">
           <span aria-hidden="true">←</span> Back to the work
         </Link>
         <Link className="lnk" href="/work">

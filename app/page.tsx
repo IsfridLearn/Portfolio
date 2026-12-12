@@ -1,25 +1,35 @@
-import { About } from "@/components/home/About";
-import { Contact } from "@/components/home/Contact";
-import { Stage } from "@/components/home/Stage";
-import { Transitions } from "@/components/home/Transitions";
-import { Work } from "@/components/home/Work";
-import { ArchiveFooter } from "@/components/layout/Footer";
-import { PageShell } from "@/components/layout/PageShell";
-import { hasContact } from "@/data/contact";
+import type { Metadata } from "next";
+import { HomeHeader } from "@/components/hp/HomeHeader";
+import { Hero } from "@/components/hp/Hero";
+import { Certifications, Experience, GetInTouch, Github, HomeFooter, Projects, Stack } from "@/components/hp/Sections";
+import { pageMetadata } from "@/data/site";
+
+export const metadata: Metadata = pageMetadata(
+  "Andrei Sanchez | Software developer",
+  "Andrei Sanchez is a software developer in Davao City who builds full-stack web apps with Next.js and Supabase, and Android apps in Java.",
+);
 
 /**
- * The homepage: the portrait and three machines on black, the work on a laptop, about,
- * and the close on a live line. Beyond the screen (components/home/Beyond.tsx) is off
- * the page for now; add it back after About to show it again.
+ * The homepage, one centered column on black: the portrait and bio, the project deck,
+ * experience, stack, certifications, GitHub and the close.
  */
 export default function HomePage() {
   return (
-    <PageShell footer={<ArchiveFooter />}>
-      <Stage />
-      <Work />
-      <About />
-      {hasContact && <Contact />}
-      <Transitions />
-    </PageShell>
+    <div className="hp">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <HomeHeader />
+      <main id="main" className="hp-col">
+        <Hero />
+        <Projects />
+        <Experience />
+        <Stack />
+        <Certifications />
+        <Github />
+        <GetInTouch />
+      </main>
+      <HomeFooter />
+    </div>
   );
 }

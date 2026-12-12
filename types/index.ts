@@ -9,25 +9,8 @@ export type Shot = {
   label?: string;
 };
 
-/** A portrait with its archive label. */
-export type Print = Shot & {
-  file: string;
-  label: string;
-};
-
-/** A labelled picture that the footer index can link to. */
-export type Photo = Print & {
-  id: string;
-};
-
 export type CaseShot = Shot & {
   caption: string;
-};
-
-export type FrameImages = {
-  frame: number;
-  dither: Shot;
-  photo: Shot;
 };
 
 /* ------------------------------------------------------------- Content */
@@ -36,37 +19,6 @@ export type Profile = {
   first: string;
   last: string;
   location: string;
-};
-
-/** The first screen: the headline, one line per entry, and the one sentence under it. */
-export type StageContent = {
-  headline: string[];
-  sentence: string;
-};
-
-export type HeroContent = {
-  role: [string, string];
-  lede: string[];
-  /** The statement under the first name, then a small technical descriptor. */
-  statement: { lines: [string, string]; descriptor: string };
-  body: string;
-  notes: Array<{ title: string; text: string; link: string; href: string }>;
-};
-
-export type AboutContent = {
-  headline: [string, string];
-  paragraphs: string[];
-  /**
-   * Your own answers, in your own words. Only entries listed here appear.
-   * Questions to start from:
-   *   Which came first, the code or the camera?
-   *   What is the first thing you built that actually worked?
-   *   What does a shoot teach you that a classroom doesn't?
-   *   What did winning your title take?
-   *   What do you do when you are doing neither?
-   *   What do you want to be making in five years?
-   */
-  interview: Array<{ question: string; answer: string }>;
 };
 
 export type Project = {
@@ -139,45 +91,7 @@ export type CaseStudyContent = {
   linkNote?: string;
 };
 
-export type SkillGroup = {
-  category: string;
-  note?: string;
-  items: string[];
-  /** How the group is laid out: a grid of tiles, wide tiles, large panels, or a compact strip. */
-  layout: "tiles" | "wide" | "panels" | "compact";
-  /** "familiar": known but not used in a project here, shown smaller and quieter. */
-  level?: "familiar";
-};
-
-export type ExperienceContent = {
-  note: string;
-  /** What I bring to a project: each line is something built, with its tools and the proof. */
-  lines: Array<{
-    title: string;
-    /** The title as the big line shows it, either side of its picture. */
-    display: [string, string];
-    /** The real picture set into the big line: a screenshot, a logo or a photograph. */
-    chip: { src: string; fit?: "cover" | "contain"; position?: string };
-    text: string;
-    /** Only what the projects use. */
-    tools: string[];
-    proof?: { label: string; href: string };
-  }>;
-};
-
-export type PageantTitle = {
-  name: string;
-  year: string;
-  lang?: string;
-};
-
-export type Brand = {
-  name: string;
-  note?: string;
-};
-
 export type ContactDetails = {
-  lead: string;
   email: string;
   links: Array<{ label: string; handle: string; href: string }>;
   /** The resume PDF in public/, linked from the navigation. Leave empty to hide the link. */
@@ -189,12 +103,6 @@ export type ContactDetails = {
 export type NavSection = {
   id: string;
   label: string;
-};
-
-export type SectionHeadingText = {
-  title: string;
-  /** The script word set across the poster title: "the projects", and so on. */
-  script: string;
 };
 
 

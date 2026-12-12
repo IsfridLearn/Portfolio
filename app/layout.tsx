@@ -1,26 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist, Geist_Mono } from "next/font/google";
+import { Host_Grotesk, Martian_Mono } from "next/font/google";
 import { pageMetadata, siteUrl } from "@/data/site";
 import "./globals.css";
 
-// Archivo carries the name and the titles, at two widths from its width axis;
-// Geist carries reading and the interface; Geist Mono only the small facts.
-const display = Archivo({
-  variable: "--font-display",
+// One text face and one mono across the whole site, keeping Martian Mono's width axis for code.
+const sans = Host_Grotesk({
+  variable: "--hp-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const mono = Martian_Mono({
+  variable: "--hp-mono",
   subsets: ["latin"],
   axes: ["wdth"],
-});
-
-const sans = Geist({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const mono = Geist_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400"],
 });
 
 export const metadata: Metadata = {
@@ -28,17 +21,17 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
   ...pageMetadata(
     "Andrei Sanchez | Software developer",
-    "Andrei Sanchez is a software developer and second-year BSIT student in Davao City who builds web and Android apps. Also a model, brand ambassador and pageant titleholder.",
+    "Andrei Sanchez is a software developer and second-year BSIT student in Davao City who builds full-stack web apps with Next.js and Supabase, and Android apps in Java.",
   ),
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
+  themeColor: "#090909",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

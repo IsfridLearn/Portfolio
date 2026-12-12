@@ -11,28 +11,23 @@ export const metadata: Metadata = pageMetadata(
   "/work",
 );
 
-const pad = (value: number) => String(value).padStart(2, "0");
-
 export default function WorkIndexPage() {
   return (
-    <PageShell activeSection="work" navBase="/" mainClassName="story-page" footer={<CaseStudyFooter />}>
-      <header className="index-head" data-ground="black">
+    <PageShell activeSection="projects" navBase="/" mainClassName="story-page" footer={<CaseStudyFooter />}>
+      <header className="index-head">
         <p className="index-ix t-meta">
           <span>Work</span>
           <span>{projects.length} projects</span>
         </p>
-        <h1 className="index-title" data-rise>
-          <span>
-            <span>All projects</span>
-          </span>
-        </h1>
+        <h1 className="index-title">All projects</h1>
       </header>
-      <ul className="index-list" data-ground="black">
-        {projects.map((project, i) => (
+      <ul className="index-list">
+        {projects.map((project) => (
           <li key={project.id}>
             <Link className="index-row" href={caseStudyHref(project)}>
-              <span className="index-n">{pad(i + 1)}</span>
-              <span className="index-name">{project.title}</span>
+              <span className="index-name" translate="no">
+                {project.title}
+              </span>
               <span className="index-blurb">{project.blurb}</span>
               <span className="index-meta t-meta">
                 {project.category} · <b>{project.label}</b>

@@ -1,97 +1,71 @@
 /* ------------------------------------------------------------------
-   Effortless on the surface, exact underneath.
-   Three colours with three jobs: ink for the work and the night, paper
-   for reading and photographs, red as the one signal (where you are,
-   what to press). Sections set their ground; everything inside reads
-   --bg, --fg, --mute, --line and --dim from it.
-   Archivo for the name and titles, Geist for reading, Geist Mono for facts.
+   Unified site foundation: black #090909, white #FFFFFF, and restrained
+   red #E50920 for active states, hover underlines, live dots and focus rings.
+   Host Grotesk for headings & body, Martian Mono for metadata & code.
    ------------------------------------------------------------------ */
 :root {
-  --ink: #0A0A0A;
-  --paper: #F4F2ED;
+  --ink: #090909;
+  --ink-2: #121212;
+  --paper: #FFFFFF;
   --red: #E50920;
   --white: #FFFFFF;
-  /* Motion, three verbs and three speeds:
-       --o  arriving (things enter and settle)       .9–1.15s, staggered 60–90ms
-       --io changing (a curtain, a wipe, a scene)    .5–.9s
-       --ui answering a hand (hover, press, focus)   .2–.45s
-     Entrances play once. Section handovers follow the scroll and never hold it
-     (components/home/Transitions.tsx). Cursor effects are for a mouse only. With reduced
-     motion asked for, everything is simply there. */
-  --o: cubic-bezier(.16, 1, .3, 1);
-  --io: cubic-bezier(.65, 0, .35, 1);
-  --ui: cubic-bezier(.2, 0, 0, 1);
-  --gut: clamp(20px, 4vw, 64px);
-  --bar: 64px;
-  --display: var(--font-display), "Arial", sans-serif;
-  --sans: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
-  --mono: var(--font-mono), ui-monospace, Consolas, monospace;
-}
 
-/* --------------------------------------------------------------- grounds */
-:root, [data-ground="black"] {
   --bg: var(--ink);
-  --fg: var(--paper);
-  --mute: #A8A6A0;
-  --line: rgb(244 242 237 / .16);
-  --dim: rgb(244 242 237 / .45);
-}
-[data-ground="paper"] {
-  --bg: var(--paper);
-  --fg: var(--ink);
-  --mute: #5B5A56;
-  --line: rgb(10 10 10 / .14);
-  --dim: rgb(10 10 10 / .5);
-}
-[data-ground="red"] {
-  --bg: var(--red);
   --fg: var(--white);
-  --mute: rgb(255 255 255 / .88);
-  --line: rgb(255 255 255 / .45);
-  --dim: rgb(255 255 255 / .6);
+  --mute: rgb(255 255 255 / .70);
+  --line: rgb(255 255 255 / .12);
+  --dim: rgb(255 255 255 / .46);
+
+  --frame: 820px;
+  --bar: 56px;
+  --gut: clamp(20px, 4vw, 32px);
+
+  --o: cubic-bezier(.16, 1, .3, 1);
+  --ui: cubic-bezier(.2, 0, 0, 1);
+
+  --sans: var(--hp-sans), "Helvetica Neue", Arial, sans-serif;
+  --display: var(--hp-sans), "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--hp-mono), ui-monospace, Consolas, monospace;
 }
-[data-ground] { background: var(--bg); color: var(--fg); }
 
 html {
   background: var(--ink);
   color-scheme: dark;
-  scroll-padding-top: var(--bar);
+  scroll-padding-top: calc(var(--bar) + 16px);
 }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (pointer: fine) {
+  html { overscroll-behavior: none; }
+}
+html.menu-open {
+  overflow: hidden;
+}
+
 body {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
   margin: 0;
   background: var(--ink);
-  color: var(--paper);
-  font: 400 16px/1.6 var(--sans);
+  color: var(--fg);
+  font: 400 15.5px/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 .site { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-x: clip; }
 main { flex: 1; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 b, strong { font-weight: 600; }
 ::selection { background: var(--red); color: var(--white); }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-[data-ground="red"] :focus-visible { outline-color: var(--white); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
 
-.skip { position: absolute; top: 12px; left: -9999px; z-index: 200; padding: 10px 16px; background: var(--paper); color: var(--ink); font-weight: 600; }
+.skip { position: absolute; top: 12px; left: -9999px; z-index: 200; padding: 10px 16px; border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 600; text-decoration: none; }
 .skip:focus { left: 16px; outline-color: var(--red); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.nowrap { white-space: nowrap; }
 
 /* ------------------------------------------------------------------ type */
-.t-name { font: 800 1em/.82 var(--display); font-stretch: 125%; letter-spacing: -.02em; text-transform: uppercase; }
-.t-title { font: 600 clamp(40px, 5.4vw, 96px)/.95 var(--display); letter-spacing: -.035em; text-wrap: balance; }
-.t-head { font: 600 clamp(26px, 2.4vw, 36px)/1.05 var(--display); letter-spacing: -.025em; text-wrap: balance; }
-.t-state { font: 400 clamp(24px, 2.6vw, 40px)/1.2 var(--display); letter-spacing: -.015em; }
-.t-body { font-size: 17px; line-height: 1.6; max-width: 62ch; }
-.t-meta { font: 400 13px/1.5 var(--mono); }
-.t-label { font: 500 14px/1.4 var(--sans); color: var(--mute); }
-
-/* The mark: a red caret. It shows where you are and what is live. */
-.mark { display: inline-block; width: .14em; height: .92em; margin-left: .1em; background: var(--red); vertical-align: -.1em; }
-.mark.blink { animation: mark-blink 1s steps(1) 3; }
-@keyframes mark-blink { 50% { opacity: 0; } }
+.t-meta { font: 500 12px/1.45 var(--mono); letter-spacing: .01em; }
 
 /* ----------------------------------------------------------- links, buttons */
 .lnk {
@@ -102,77 +76,34 @@ b, strong { font-weight: 600; }
   color: inherit;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .32em;
-  transition: text-decoration-color .2s ease, text-decoration-thickness .2s ease;
+  text-decoration-color: var(--dim);
+  text-underline-offset: .3em;
+  transition: text-decoration-color .18s ease, color .18s ease;
 }
-.lnk:hover { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
-[data-ground="red"] .lnk:hover { text-decoration-color: var(--ink); }
-.lnk .arw { display: inline-block; transition: translate .25s var(--ui); }
-.lnk:hover .arw { translate: 3px 0; }
-.lnk:hover .arw-ne { translate: 2px -2px; }
+.lnk:hover { text-decoration-color: var(--red); color: #fff; }
+.lnk .arw { display: inline-block; transition: transform .22s var(--ui); }
+.lnk:hover .arw { transform: translateX(3px); }
 
 .btn {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: .5em;
-  min-height: 48px;
-  padding: 0 22px;
+  min-height: 44px;
+  padding: 0 20px;
   border: 1px solid var(--fg);
+  border-radius: 8px;
   background: var(--fg);
   color: var(--bg);
-  font: 600 15px/1 var(--sans);
+  font: 600 14px/1 var(--sans);
   text-decoration: none;
   cursor: pointer;
-  transition: color .3s var(--ui), border-color .3s var(--ui);
+  transition: background-color .18s var(--ui), color .18s var(--ui), border-color .18s var(--ui), transform .15s var(--ui);
 }
-.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--o); }
-.btn:hover { color: var(--white); border-color: var(--red); }
-.btn:hover::before { transform: scaleX(1); }
-.btn:active { translate: 0 1px; }
-.btn-ghost { background: transparent; color: var(--fg); }
-[data-ground="red"] .btn::before { background: var(--ink); }
-[data-ground="red"] .btn:hover { border-color: var(--ink); }
-
-/* ---------------------------------------------------------------- motion */
-/* Rise: display lines come up out of a mask, once. */
-[data-rise] > span { display: block; overflow: hidden; padding-bottom: .04em; margin-bottom: -.04em; }
-[data-rise] > span > span { display: block; }
-.js [data-rise] > span > span { transform: translateY(104%); transition: transform .9s var(--o); }
-.js [data-rise].in > span > span { transform: none; }
-.js [data-rise] > span:nth-child(2) > span { transition-delay: .08s; }
-.js [data-rise] > span:nth-child(3) > span { transition-delay: .16s; }
-/* Rise by word: a short title comes up a word at a time. */
-.rise-words > span { display: inline-block; vertical-align: top; }
-/* Wipe: a picture uncovers from its bottom edge, like a print being lifted. */
-.js [data-wipe] { clip-path: inset(100% 0 0 0); transition: clip-path .9s var(--io); }
-.js [data-wipe].in { clip-path: inset(0 0 0 0); }
-/* Fade: supporting copy follows the headline. */
-.js [data-fade] { opacity: 0; translate: 0 10px; transition: opacity .6s var(--o), translate .6s var(--o); }
-.js [data-fade].in { opacity: 1; translate: 0 0; }
-
-/* The cursor label: says what a click will do. Mouse only. */
-.cursor-label { position: fixed; left: 0; top: 0; z-index: 150; padding: 8px 14px; border-radius: 99px; background: var(--paper); color: var(--ink); font: 500 13px/1 var(--sans); white-space: nowrap; pointer-events: none; opacity: 0; scale: .8; transition: opacity .2s ease, scale .25s var(--o); }
-.cursor-label.on { opacity: 1; scale: 1; }
-[data-ground="paper"] .cursor-label, .cursor-label.dark { background: var(--ink); color: var(--paper); }
-
-/* Lenis drives the glide when it runs. */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: clip; }
-
-/* Page transitions: the shared project picture morphs; the header stays put. */
-::view-transition-group(.morph) { animation-duration: .5s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-::view-transition-group(site-header) { animation: none; z-index: 10; }
+.btn:hover { background: transparent; color: var(--fg); }
+.btn:active { transform: translateY(1px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-rise] > span > span { transform: none; transition: none; }
-  .js [data-wipe] { clip-path: none; transition: none; }
-  .js [data-fade] { opacity: 1; translate: none; transition: none; }
-  .mark.blink { animation: none; }
-  .btn::before, .lnk, .lnk .arw { transition: none; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .lnk .arw, .btn { transition-property: color, background-color, border-color, text-decoration-color; transition-duration: .15s; }
+  .lnk:hover .arw, .btn:active { transform: none; }
 }

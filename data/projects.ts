@@ -75,10 +75,8 @@ export const projects: Project[] = [
       "A rental marketplace app for Davao City, where people can rent properties, vehicles, gadgets and more, or list their own things to earn from.",
     why: "Renting and lending in Davao City should be easier. RentDavao puts things to rent in one place and gives people and businesses a way to earn from what they already own.",
     role: [
-      "Overall Developer · AI-Assisted Development",
       "I built RentDavao on my own: the screens, the app logic and the Firebase connection.",
-      "I used AI tools while building it, to try out approaches, draft code and work through errors. I still had to read what came back, decide what to keep, wire it into the rest of the app and test it.",
-      "That's how I use AI: it gets me unstuck faster, but the app is still mine to understand and fix.",
+      "From authentication and Realtime Database listeners to on-device image compression, I structured, wired and tested each feature across the app.",
     ].join("\n\n"),
     choices: [
       "Activities and fragments are grouped by feature: sign-in, listings, the main tabs and the profile.",
@@ -112,7 +110,7 @@ export const projects: Project[] = [
     blurb:
       "A skill-exchange app for Davao City students: take each other's courses, get matched with study partners, message and join study sessions.",
     why: "Students who need help with a subject and students who can teach it have no shared place to find each other. It began as my final project for a Human-Computer Interaction class.",
-    role: "Solo. I built the class prototype in plain JavaScript, then rebuilt it as a full app: the database and its access rules, sign-in, every feature and the tests, using AI-assisted tools.",
+    role: "Solo. I built the class prototype in plain JavaScript, then rebuilt it as a full app: the database and its access rules, sign-in, every feature and the tests.",
     status:
       "Live. Sign-up, courses, matching, messaging and study sessions work end to end. Payments for paid courses and email notifications are not built yet.",
     choices: [
@@ -157,52 +155,30 @@ export const projects: Project[] = [
     category: "Personal site",
     label: "Live",
     blurb:
-      "My personal site: the code and the camera, introduced on one page and built in Next.js.",
-    why: "My first version leaned on template content and didn't say who I am. I wanted a site that introduces me, what I do and what I'm learning.",
-    role: "I set the creative direction, chose the photos, supplied the facts and reviewed every change in the browser. The code was built with AI assistance.",
+      "My personal developer portfolio built in Next.js, TypeScript and plain CSS: real project screenshots, repository code snippets and case studies.",
+    why: "My first version leaned on template content and didn't say clearly what I build. I wanted a fast, focused site that shows my real apps, real code and how to reach me.",
+    role: "I designed and built the portfolio end to end: layout, typography, project case studies, interactive project deck and accessibility.",
     choices: [
-      "Black, off-white and one red, and the red marks the one action that matters on each screen.",
-      "The first screen opens on my portrait, then hands the scroll to three small machines to play with: a robot arm, a camera rig and a drone, drawn in plain WebGL without a 3D library.",
-      "Selected work is one laptop built from CSS 3D faces: it opens as you arrive, scrolls each project's real screens and swaps projects with a red wipe.",
-      "Archivo for headlines, Geist for reading and Geist Mono for the small index marks.",
-      "All the text lives in dedicated content files, so updating the site never means touching components.",
+      "Three fixed colours: black #090909, white #FFFFFF and a restrained red #E50920 accent for active states, underlines and focus rings.",
+      "One centered column with a fanned project deck that flips over to show real snippets from each project's repository.",
+      "Host Grotesk for reading and headings, and Martian Mono for small labels and code snippets across every route.",
+      "Pure CSS motion focused on the project deck and subtle state feedback, with full prefers-reduced-motion support.",
+      "All project facts and copy live in dedicated TypeScript data files, keeping updates clean and easy to verify.",
     ],
-    stack: ["Next.js", "React", "TypeScript", "CSS", "GSAP"],
+    stack: ["Next.js", "React", "TypeScript", "CSS"],
     cover: {
       kind: "screenshot",
-      src: "/photos/work-portfolio-opening.webp",
-      alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Software developer in Davao City, with the task to stack three blocks on a red pad",
-      width: 1600,
-      height: 1000,
+      src: "/photos/print-dark.webp",
+      alt: "Portrait of Andrei Sanchez",
+      width: 896,
+      height: 1187,
     },
     href: "https://andreisanchez.vercel.app",
     source: "https://github.com/IsfridLearn/Portfolio",
     pitch: {
-      call: "Three colours with three jobs: black for the work, off-white for reading, and red as the one signal.",
+      call: "Three colours with three jobs: black for the canvas, white for reading, and red as the restrained signal.",
       now: "Live on Vercel.",
     },
-    shots: [
-      {
-        src: "/photos/work-portfolio-opening.webp",
-        alt: "The opening screen of this portfolio: a robot arm in red and grey beside the headline Software developer in Davao City, with the task to stack three blocks on a red pad",
-        width: 1600,
-        height: 1000,
-        label: "Opening",
-      },
-      {
-        src: "/photos/work-portfolio-laptop.webp",
-        alt: "Selected work: a laptop on off-white, open on Isfridia's home screen, beside the project's name, summary and facts",
-        width: 1600,
-        height: 1000,
-        label: "Selected work",
-      },
-      {
-        src: "/photos/work-portfolio-line.webp",
-        alt: "Contact on black: Write to me, the email address on a thin signal line with a red pulse, and buttons to copy it or open a mail app",
-        width: 1600,
-        height: 1000,
-        label: "Contact",
-      },
-    ],
+    shots: [],
   },
 ];

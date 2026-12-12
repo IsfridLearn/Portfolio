@@ -34,7 +34,7 @@ export const dabashareCase = {
     "Explain every match, so students know why someone was suggested.",
     "Keep each student's data, messages and blocks private.",
   ],
-  role: "Solo. It started in May 2026 as my final project for a Human-Computer Interaction class, built in plain HTML, CSS and JavaScript. In November I rebuilt it as a full app with Next.js, TypeScript and Supabase, using AI-assisted tools, and kept the original prototype in the repository.",
+  role: "Solo. It started in May 2026 as my final project for a Human-Computer Interaction class, built in plain HTML, CSS and JavaScript. In November I rebuilt it as a full app with Next.js, TypeScript and Supabase, and kept the original prototype in the repository.",
   tech: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Zod", "Vitest"],
   techNote:
     "Next.js App Router on Vercel. Supabase provides the Postgres database, sign-in, file storage and realtime updates, with row-level security on the tables. Zod checks every form on the server.",

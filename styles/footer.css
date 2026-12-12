@@ -1,29 +1,16 @@
 /* ----------------------------------------------------------------- Footer
-   It waits under the page: main is lifted above it (z-index 1, an opaque ground) and the
-   footer sticks to the bottom of the screen, so the last section lifts off to uncover it.
-   A row with the copyright and the way back, then the name across the full width. */
-main { position: relative; z-index: 1; background: var(--ink); }
-.foot {
-  position: sticky;
-  bottom: 0;
-  z-index: 0;
+   One hairline row matching the homepage's calm dark bar. */
+.foot { padding: 0 0 max(20px, env(safe-area-inset-bottom)); }
+.foot-row {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: clamp(40px, 7vw, 120px);
-  padding: clamp(28px, 3vw, 44px) var(--gut) max(14px, env(safe-area-inset-bottom));
-  overflow: hidden;
-  container-type: inline-size;
+  align-items: center;
+  gap: 8px 24px;
+  width: min(var(--frame), 100%);
+  margin-inline: auto;
+  padding: 18px max(var(--gut), env(safe-area-inset-left)) 0 max(var(--gut), env(safe-area-inset-right));
+  border-top: 1px solid var(--line);
 }
-.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
 .foot-copy { margin: 0; color: var(--mute); }
-.foot-mark { overflow: hidden; }
-/* Sized so the name, with its caret, spans the width exactly. */
-.foot-name { margin: 0; font: 800 calc(100cqi / 11.8)/.8 var(--display); font-stretch: 125%; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; color: var(--paper); will-change: transform; }
-.foot-caret { display: inline-block; width: .1em; height: .7em; margin-left: .08em; background: var(--red); }
-@media (min-width: 701px) {
-  .foot { min-height: min(54svh, 520px); }
-}
-@media (max-width: 700px) {
-  .foot-name { white-space: normal; font-size: calc(100cqi / 6.4); }
-}
+.foot .lnk { min-height: 44px; font-size: 13.5px; }

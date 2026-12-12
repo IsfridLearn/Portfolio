@@ -13,7 +13,7 @@ const project = (id: string) => {
 };
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const realShots = (slots: CaseShotSlot[]) => slots.filter((slot): slot is CaseShot => !("todo" in slot));
-// Role paragraphs, without a bare label line such as "Overall Developer · AI-Assisted Development".
+// Role paragraphs, filtering out any bare non-sentence heading lines.
 const paragraphs = (text = "") => text.split("\n\n").filter((part) => /[.!?]$/.test(part.trim()));
 const notes = (content: CaseStudyContent) =>
   content.intro.slice(1).flatMap((fact) => (fact.text ? [{ label: fact.label, text: fact.text }] : []));
@@ -69,8 +69,8 @@ const rentdavao = fromContent(rentdavaoCase, {
 });
 
 const portfolio = fromContent(portfolioCase, {
-  tagline: "One person, two sides: the code and the camera.",
-  part: "Creative direction, the photographs, the facts and the review",
+  tagline: "Real apps, real repository code, and zero decorative bloat.",
+  part: "Design, frontend architecture, case studies and accessibility",
   lead: "todo" in portfolioCase.lead ? undefined : portfolioCase.lead,
   approachShots: realShots(portfolioCase.shots),
 });
