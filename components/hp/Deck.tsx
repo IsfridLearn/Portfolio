@@ -47,6 +47,7 @@ export function Deck({ cards }: { cards: DeckCardProps[] }) {
   const [order, setOrder] = useState(() => cards.map((_, i) => i));
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
   const [shotIdx, setShotIdx] = useState<Record<string, number>>({});
+  const [shotSwitched, setShotSwitched] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const lastFlip = useRef<{ id: string; to: boolean } | null>(null);
   const backButtons = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -210,7 +211,7 @@ export function Deck({ cards }: { cards: DeckCardProps[] }) {
                         <Link className="hp-shot" href={`/work/${card.id}`} aria-label={`Open ${card.title} case study`}>
                           <Image
                             key={currentShot.src}
-                            className="hp-shot-img"
+                            className={shotSwitched[card.id] ? "hp-shot-img is-switched" : "hp-shot-img"}
                             src={currentShot.src}
                             alt={currentShot.alt}
                             width={currentShot.width}
@@ -238,7 +239,11 @@ export function Deck({ cards }: { cards: DeckCardProps[] }) {
                                 type="button"
                                 className="hp-shot-tab"
                                 aria-pressed={activeShotIndex === sIdx}
-                                onClick={() => setShotIdx((prev) => ({ ...prev, [card.id]: sIdx }))}
+                                onClick={() => {
+                                  if (activeShotIndex === sIdx) return;
+                                  setShotSwitched((prev) => ({ ...prev, [card.id]: true }));
+                                  setShotIdx((prev) => ({ ...prev, [card.id]: sIdx }));
+                                }}
                               >
                                 {s.label ?? `Screen ${sIdx + 1}`}
                               </button>
@@ -252,11 +257,24 @@ export function Deck({ cards }: { cards: DeckCardProps[] }) {
                           <span>Android · Native Java</span>
                           <span className="hp-arch-tag">In build</span>
                         </span>
-                        <span className="hp-arch-mid">
-                          {/* eslint-disable-next-line @next/next/no-img-element -- small SVG logo */}
-                          <img src={card.logo} alt="" width={40} height={40} loading="lazy" />
-                          <span>Davao City rental marketplace</span>
-                        </span>
+                        {/* Self-drawing SVG architecture schematic for RentDavao */}
+                        <svg className="hp-arch-svg" viewBox="0 0 264 114" fill="none" aria-hidden="true">
+                          <rect x="10" y="14" width="76" height="32" rx="4" className="hp-arch-node" />
+                          <text x="48" y="34" textAnchor="middle" className="hp-arch-txt">Java UI</text>
+
+                          <rect x="94" y="68" width="76" height="32" rx="4" className="hp-arch-node is-accent" />
+                          <text x="132" y="88" textAnchor="middle" className="hp-arch-txt">Compressor</text>
+
+                          <rect x="178" y="14" width="76" height="32" rx="4" className="hp-arch-node" />
+                          <text x="216" y="34" textAnchor="middle" className="hp-arch-txt">Firebase DB</text>
+
+                          <path d="M86 30 H178" className="hp-arch-wire" />
+                          <path d="M48 46 V84 H94" className="hp-arch-wire is-red" />
+                          <path d="M170 84 H216 V46" className="hp-arch-wire is-red" />
+                          <circle cx="132" cy="30" r="2.5" className="hp-arch-dot" />
+                          <circle cx="94" cy="84" r="2.5" className="hp-arch-dot" />
+                          <circle cx="170" cy="84" r="2.5" className="hp-arch-dot" />
+                        </svg>
                         <span className="hp-arch-chips" translate="no">
                           {(card.categories ?? ["Firebase Auth", "Realtime DB", "ImageCompressor"]).slice(0, 4).map((item) => (
                             <span key={item}>{item}</span>
@@ -413,6 +431,21 @@ export function Deck({ cards }: { cards: DeckCardProps[] }) {
               <p className="hp-brief-v">{activeCard.decision}</p>
             </div>
           </div>
+          <details className="hp-exp">
+            <summary className="hp-lbl">
+              <span>Engineering notes · {activeCard.code.file}</span>
+              <span className="hp-exp-ic" aria-hidden="true">+</span>
+            </summary>
+            <div className="hp-exp-body">
+              <p>
+                Core excerpt from <code translate="no">{activeCard.code.file}</code> ({activeCard.code.lines}) — click{" "}
+                <b>&lt;/&gt; Snippet</b> on the card above to inspect or copy the live repository code.
+              </p>
+              <a className="hp-u hp-lbl" href={activeCard.code.href} target="_blank" rel="noreferrer">
+                View source on GitHub <span className="arw-ne" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </details>
           <div className="hp-brief-foot">
             <span className="hp-lbl hp-brief-stack" translate="no">
               {activeCard.stack.join(" · ")}

@@ -22,15 +22,17 @@ export default function HomePage() {
       </a>
       <HomeHeader />
       <RevealObserver />
-      <main id="main" className="hp-col">
+      <main id="main">
         <Hero />
-        <Projects />
-        <About />
-        <Experience />
-        <Stack />
-        <Certifications />
-        <Github />
-        <GetInTouch />
+        <div className="hp-col">
+          <Projects />
+          <About />
+          <Experience />
+          <Stack />
+          <Certifications />
+          <Github />
+          <GetInTouch />
+        </div>
       </main>
       <HomeFooter />
     </div>

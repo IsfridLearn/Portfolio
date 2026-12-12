@@ -158,7 +158,33 @@ ol.ledger li::before { content: counter(led, decimal-leading-zero); top: 14px; l
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); margin-top: 40px; }
 .shots .fig:nth-child(3n + 1) { grid-column: 1 / -1; }
 .fig { margin: 0; }
-.fig img { display: block; width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); }
+.fig-frame {
+  overflow: hidden;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 640ms var(--o);
+}
+.fig[data-reveal="wait"] .fig-frame {
+  clip-path: inset(0 0 12% 0);
+  opacity: 0;
+}
+.fig[data-reveal="wait"] img {
+  transform: scale(1.035);
+}
+.fig[data-reveal="in"] .fig-frame {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transition: clip-path 620ms var(--o), opacity 520ms var(--o);
+}
+.fig[data-reveal="in"] img {
+  transform: scale(1);
+}
 .fig figcaption { margin-top: 10px; color: var(--fg-3); }
 .fig.tall { max-width: 320px; }
 
@@ -222,10 +248,21 @@ ol.ledger li::before { content: counter(led, decimal-leading-zero); top: 14px; l
 .pager-next:hover { border-color: var(--line-hover); background: var(--surface-raised); }
 .pager-ix { display: flex; flex-wrap: wrap; gap: 6px var(--sp-4); color: var(--fg-3); }
 .pager-ix span:first-child { color: var(--fg); }
-.pager-title { font: 600 clamp(22px, 3.6vw, 32px)/1.12 var(--sans); letter-spacing: -.025em; text-wrap: balance; }
+.pager-title { font: 600 clamp(22px, 3.6vw, 32px)/1.12 var(--sans); letter-spacing: -.025em; text-wrap: balance; transition: color var(--t-ui) var(--ui); }
 .pager-arw { display: inline-block; color: var(--red); transition: transform var(--t-sweep) var(--o); }
 @media (hover: hover) {
   .pager-next:hover .pager-arw { transform: translateX(5px); }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .pager-title {
+      background: linear-gradient(90deg, var(--red) 50%, var(--fg-strong) 50%) 100% 0 / 200% 100% no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: background-position 360ms steps(8, end);
+    }
+    .pager-next:hover .pager-title,
+    .pager-next:focus-visible .pager-title { background-position: 0 0; }
+  }
 }
 .pager-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3) var(--sp-5); margin-top: var(--sp-4); }
 
@@ -281,7 +318,7 @@ ol.ledger li::before { content: counter(led, decimal-leading-zero); top: 14px; l
 .index-thumb-mark img { width: 44px; height: 44px; object-fit: contain; }
 .index-body { min-width: 0; }
 .index-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--sp-3); }
-.index-name { font: 600 clamp(20px, 2.6vw, 25px)/1.2 var(--sans); letter-spacing: -.02em; color: var(--fg-strong); }
+.index-name { font: 600 clamp(20px, 2.6vw, 25px)/1.2 var(--sans); letter-spacing: -.02em; color: var(--fg-strong); transition: color var(--t-ui) var(--ui), transform var(--t-sweep) var(--o); }
 .index-meta { color: var(--fg-3); }
 .index-meta b { color: var(--fg); font-weight: 500; }
 .index-blurb { margin: 8px 0 0; max-width: 60ch; color: var(--body); font-size: 14.5px; line-height: 1.55; }
@@ -291,6 +328,18 @@ ol.ledger li::before { content: counter(led, decimal-leading-zero); top: 14px; l
 .index-go { align-self: center; color: var(--red); font-size: 20px; transition: transform var(--t-sweep) var(--o); }
 .index-row:hover { border-bottom-color: var(--line-strong); }
 @media (hover: hover) {
+  .index-row:hover .index-name { color: var(--red); transform: translateX(4px); }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .index-name {
+      background: linear-gradient(90deg, var(--red) 50%, var(--fg-strong) 50%) 100% 0 / 200% 100% no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: background-position 360ms steps(8, end), transform var(--t-sweep) var(--o);
+    }
+    .index-row:hover .index-name,
+    .index-row:focus-visible .index-name { background-position: 0 0; transform: translateX(4px); }
+  }
   .index-row:hover .index-thumb img { transform: scale(1.03); }
   .index-row:hover .index-go { transform: translateX(5px); }
 }
@@ -310,6 +359,10 @@ ol.ledger li::before { content: counter(led, decimal-leading-zero); top: 14px; l
 }
 @media (prefers-reduced-motion: reduce) {
   .cv, .index-head, .index-list > li { animation: none !important; }
+  .fig[data-reveal="wait"] .fig-frame, .fig[data-reveal="in"] .fig-frame { clip-path: none !important; opacity: 1 !important; transition: none !important; }
+  .fig[data-reveal="wait"] img, .fig[data-reveal="in"] img { transform: none !important; transition: none !important; }
+  .index-name, .pager-title { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: var(--fg-strong) !important; transition: color var(--t-fast) var(--ui) !important; }
+  .index-row:hover .index-name, .pager-next:hover .pager-title { color: var(--red) !important; transform: none !important; }
   .pager-arw, .index-go, .index-thumb img, .cv-links a, .cv-chapters a {
     transition: color var(--t-fast), border-color var(--t-fast), background-color var(--t-fast), text-decoration-color var(--t-fast);
   }

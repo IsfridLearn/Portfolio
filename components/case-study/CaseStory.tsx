@@ -18,8 +18,10 @@ const CHAPTERS = [
 
 function Figure({ shot, sizes, className }: { shot: CaseShot; sizes: string; className?: string }) {
   return (
-    <figure className={`fig${className ? ` ${className}` : ""}`}>
-      <ContentImage image={shot} sizes={sizes} />
+    <figure className={`fig${className ? ` ${className}` : ""}`} data-reveal="">
+      <div className="fig-frame">
+        <ContentImage image={shot} sizes={sizes} />
+      </div>
       <figcaption className="t-meta">{shot.caption}</figcaption>
     </figure>
   );

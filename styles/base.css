@@ -177,16 +177,20 @@ b, strong { font-weight: 600; color: var(--fg-strong); }
   a:hover .arw-ne, a:hover .hp-arw-ne, button:hover .arw-ne, button:hover .hp-arw-ne { transform: translate(2px, -2px); }
 }
 
-/* Progressive scroll-triggered reveal (visible by default; waits only below fold via RevealObserver). */
-[data-reveal="wait"] {
+/* Progressive child-level cascading scroll reveal (visible by default; waits only below fold via RevealObserver).
+   Keeping transform on children rather than the section itself preserves rock-solid hairline dividers & stacking contexts. */
+[data-reveal="wait"] > * {
   opacity: 0;
-  transform: translate3d(0, 12px, 0);
+  transform: translate3d(0, 14px, 0);
 }
-[data-reveal="in"] {
+[data-reveal="in"] > * {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition: opacity var(--t-enter) var(--o), transform var(--t-enter) var(--o);
 }
+[data-reveal="in"] > :nth-child(2) { transition-delay: 70ms; }
+[data-reveal="in"] > :nth-child(3) { transition-delay: 140ms; }
+[data-reveal="in"] > :nth-child(4) { transition-delay: 200ms; }
 
 /* Sweep underline link (used in headers, hero links, section right-side actions). */
 .hp-u {
@@ -286,8 +290,8 @@ b, strong { font-weight: 600; color: var(--fg-strong); }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none !important; }
-  [data-reveal="wait"],
-  [data-reveal="in"] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  [data-reveal="wait"] > *,
+  [data-reveal="in"] > * { opacity: 1 !important; transform: none !important; transition: none !important; }
   .arw, .arw-l, .arw-u, .arw-d, .arw-ne, .hp-arw, .hp-arw-ne,
   .btn, .hp-btn, .hp-u::after, .hp-mail::after {
     transition-property: color, background-color, border-color, text-decoration-color, opacity;
