@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 
 type PageShellProps = {
   children: ReactNode;
@@ -17,6 +18,7 @@ export function PageShell({ children, footer, mainClassName, activeSection, navB
         Skip to content
       </a>
       <Header active={activeSection} base={navBase} />
+      <RevealObserver />
       <main id="main" className={mainClassName}>
         {children}
       </main>

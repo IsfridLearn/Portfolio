@@ -136,11 +136,66 @@ export const timeline: TimelineRow[] = [
   { when: "3 weeks", title: "ICT Office Intern", state: "on-the-job training", detail: "Jose Maria College" },
 ];
 
-export const stackRows: { label: string; items: string[] }[] = [
-  { label: "Languages", items: ["TypeScript", "JavaScript", "Java", "HTML", "CSS"] },
-  { label: "Frontend", items: ["Next.js", "React", "Tailwind CSS"] },
-  { label: "Backend & data", items: ["Supabase", "PostgreSQL", "Firebase", "Zod"] },
-  { label: "Tools", items: ["Git", "GitHub", "VS Code", "Android Studio", "Vercel", "Vitest"] },
+export type AboutFacts = {
+  summary: string[];
+  facts: Array<{ label: string; value: string }>;
+};
+
+export const about: AboutFacts = {
+  summary: [
+    "I'm Andrei Sanchez, a second-year BS Information Technology student at Holy Cross of Davao College in Davao City. Most of what I know comes from building full applications end to end—shipping Isfridia and DabaShare live on the web, and currently building RentDavao for Android.",
+    "I care about both how software works underneath and how it feels to use. A strong interest in visual design keeps me focused on typography, spacing and restraint, while working through databases, sign-in and row-level security taught me to plan structure and access rules before styling the screens.",
+    "Right now I'm focused on finishing RentDavao's core Android and Firebase flows, sharpening my backend and testing fundamentals in Next.js and PostgreSQL, and looking for an internship or client project where I can contribute to real production software.",
+  ],
+  facts: [
+    { label: "Based in", value: "Davao City, PH (UTC+8)" },
+    { label: "Degree", value: "BS Information Technology, 2nd year" },
+    { label: "Focus", value: "Full-stack web & Android apps" },
+  ],
+};
+
+export type StackItem = { name: string; primary?: boolean };
+export type StackGroup = { label: string; items: StackItem[] };
+
+export const stackRows: StackGroup[] = [
+  {
+    label: "Programming Languages",
+    items: [
+      { name: "TypeScript", primary: true },
+      { name: "JavaScript", primary: true },
+      { name: "Java", primary: true },
+      { name: "HTML" },
+      { name: "CSS" },
+    ],
+  },
+  {
+    label: "Frontend",
+    items: [
+      { name: "Next.js", primary: true },
+      { name: "React", primary: true },
+      { name: "Tailwind CSS" },
+    ],
+  },
+  {
+    label: "Backend & Databases",
+    items: [
+      { name: "Supabase", primary: true },
+      { name: "PostgreSQL", primary: true },
+      { name: "Firebase", primary: true },
+      { name: "Zod" },
+    ],
+  },
+  {
+    label: "Tools & Workflow",
+    items: [
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "VS Code" },
+      { name: "Android Studio" },
+      { name: "Vercel" },
+      { name: "Vitest" },
+    ],
+  },
 ];
 
 export type Certificate = { issuer: string; title: string; date: string; verify?: string };

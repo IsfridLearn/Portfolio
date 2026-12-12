@@ -33,7 +33,7 @@ export function HomeContact({ email }: { email: string }) {
           {state === "copied" ? "Copied" : state === "failed" ? "Select address above to copy" : "Copy email"}
         </button>
         <a className="hp-btn hp-btn-o" href={`mailto:${email}`}>
-          Open mail app <span aria-hidden="true">↗</span>
+          Open mail app <span className="hp-arw-ne" aria-hidden="true">↗</span>
         </a>
         <span className="sr-only" aria-live="polite">
           {state === "copied"

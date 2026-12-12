@@ -7,7 +7,7 @@ export function CaseStudyPager({ id }: { id: string }) {
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <nav className="pager" data-ground="black" aria-label="Projects">
+    <nav className="pager" aria-label="Projects">
       {next.id !== id && (
         <Link className="pager-next" href={caseStudyHref(next)}>
           <span className="pager-ix t-meta">
@@ -21,10 +21,10 @@ export function CaseStudyPager({ id }: { id: string }) {
       )}
       <div className="pager-foot">
         <Link className="lnk" href="/#projects">
-          <span aria-hidden="true">←</span> Back to the work
+          <span className="arw-l" aria-hidden="true">←</span> Back to the work
         </Link>
         <Link className="lnk" href="/work">
-          All projects
+          All projects <span className="arw" aria-hidden="true">→</span>
         </Link>
       </div>
     </nav>

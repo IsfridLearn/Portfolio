@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { contact } from "@/data/contact";
 import { navSections } from "@/data/navigation";
+import { useScrolled } from "@/hooks/useActiveSection";
 
-const SHUT_MS = 220;
+const SHUT_MS = 190;
 
 type HeaderProps = {
   /** Marks this section in the navigation bar (e.g. "projects" on /work pages). */
@@ -21,6 +22,7 @@ type HeaderProps = {
 export function Header({ active, base = "/" }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
+  const scrolled = useScrolled(16);
   const shutTimer = useRef(0);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -80,7 +82,7 @@ export function Header({ active, base = "/" }: HeaderProps) {
   };
 
   return (
-    <header className="hdr">
+    <header className="hdr" data-scrolled={scrolled || undefined}>
       <div className="hdr-in">
         <Link className="hdr-name" href={base} translate="no">
           Andrei<span className="hdr-name-last"> Sanchez</span>

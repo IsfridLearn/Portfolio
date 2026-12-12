@@ -39,7 +39,7 @@ export async function GithubGraph() {
       <p className="hp-gh-fallback">
         Contribution calendar unavailable right now — view full activity on{" "}
         <a className="hp-u" href={`https://github.com/${githubUser}`} target="_blank" rel="noreferrer">
-          GitHub <span aria-hidden="true">↗</span>
+          GitHub <span className="arw-ne" aria-hidden="true">↗</span>
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
         .

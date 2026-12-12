@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { HomeHeader } from "@/components/hp/HomeHeader";
 import { Hero } from "@/components/hp/Hero";
-import { Certifications, Experience, GetInTouch, Github, HomeFooter, Projects, Stack } from "@/components/hp/Sections";
+import { About, Certifications, Experience, GetInTouch, Github, HomeFooter, Projects, Stack } from "@/components/hp/Sections";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 import { pageMetadata } from "@/data/site";
 
 export const metadata: Metadata = pageMetadata(
@@ -20,9 +21,11 @@ export default function HomePage() {
         Skip to content
       </a>
       <HomeHeader />
+      <RevealObserver />
       <main id="main" className="hp-col">
         <Hero />
         <Projects />
+        <About />
         <Experience />
         <Stack />
         <Certifications />

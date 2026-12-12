@@ -31,7 +31,7 @@ export const portfolioCase: CaseStudyContent = {
   techNote:
     "Built on the Next.js App Router and styled with plain CSS. Fonts (Host Grotesk and Martian Mono) load once through next/font, images use next/image, and all motion runs in lightweight CSS without external animation libraries.",
   direction: [
-    "Strict monochrome palette: black #090909 ground, #121212 raised cards, white text and #E50920 reserved for active states, hover underlines and focus rings.",
+    "Strict monochrome palette: black #090909 ground, #111111 / #171717 layered surfaces, #F2F2F2 off-white ink and #E50920 reserved for active states, hover underlines and focus rings.",
     "Host Grotesk for headings and body copy; Martian Mono for small metadata and repository code snippets.",
     "One centered column with a fanned project deck that flips over to real code from each repository.",
     "Pure CSS motion concentrated on the project deck and state feedback, with full prefers-reduced-motion support.",

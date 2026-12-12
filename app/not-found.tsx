@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <PageShell navBase="/" mainClassName="story-page" footer={<CaseStudyFooter />}>
-      <header className="index-head missing" data-ground="black">
+      <header className="index-head missing">
         <p className="index-ix t-meta">
           <span>404</span>
           <span>Not found</span>
@@ -23,7 +23,7 @@ export default function NotFound() {
             Front page <span className="arw" aria-hidden="true">→</span>
           </Link>
           <Link className="lnk" href="/work">
-            All projects
+            All projects <span className="arw" aria-hidden="true">→</span>
           </Link>
         </div>
       </header>

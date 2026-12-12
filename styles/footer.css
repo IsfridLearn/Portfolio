@@ -1,16 +1,16 @@
 /* ----------------------------------------------------------------- Footer
-   One hairline row matching the homepage's calm dark bar. */
+   One hairline row aligned to the content column. */
 .foot { padding: 0 0 max(20px, env(safe-area-inset-bottom)); }
 .foot-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 8px 24px;
+  gap: var(--sp-2) var(--sp-5);
   width: min(var(--frame), 100%);
   margin-inline: auto;
-  padding: 18px max(var(--gut), env(safe-area-inset-left)) 0 max(var(--gut), env(safe-area-inset-right));
+  padding: var(--sp-5) max(var(--gut), env(safe-area-inset-left)) 0 max(var(--gut), env(safe-area-inset-right));
   border-top: 1px solid var(--line);
 }
-.foot-copy { margin: 0; color: var(--mute); }
-.foot .lnk { min-height: 44px; font-size: 13.5px; }
+.foot-copy { margin: 0; color: var(--fg-3); }
+.foot .lnk { min-height: 44px; font-size: var(--text-sm); }

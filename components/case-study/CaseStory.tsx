@@ -28,7 +28,7 @@ function Figure({ shot, sizes, className }: { shot: CaseShot; sizes: string; cla
 function Chapter({ n, children, sub }: { n: number; children: ReactNode; sub?: string }) {
   const { id, title } = CHAPTERS[n];
   return (
-    <section id={id} className="ch" aria-labelledby={`${id}-title`}>
+    <section id={id} className="ch" aria-labelledby={`${id}-title`} data-reveal="">
       <div className="ch-head">
         <h2 id={`${id}-title`} className="ch-title">
           {title}
@@ -104,13 +104,13 @@ export function CaseStory({ id }: { id: string }) {
             <dd className="cv-links">
               {project.href && (
                 <a href={project.href} target="_blank" rel="noreferrer">
-                  Visit the site <span aria-hidden="true">↗</span>
+                  Visit the site <span className="arw-ne" aria-hidden="true">↗</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               )}
               {project.source && (
                 <a href={project.source} target="_blank" rel="noreferrer">
-                  GitHub <span aria-hidden="true">↗</span>
+                  GitHub <span className="arw-ne" aria-hidden="true">↗</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               )}
@@ -295,13 +295,13 @@ export function CaseStory({ id }: { id: string }) {
         <div className="out-links">
           {project.href && (
             <a className="btn" href={project.href} target="_blank" rel="noreferrer">
-              Visit the site <span aria-hidden="true">↗</span>
+              Visit the site <span className="arw-ne" aria-hidden="true">↗</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
           {project.source && (
             <a className={project.href ? "lnk" : "btn"} href={project.source} target="_blank" rel="noreferrer">
-              GitHub <span aria-hidden="true">↗</span>
+              GitHub <span className="arw-ne" aria-hidden="true">↗</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
@@ -310,7 +310,7 @@ export function CaseStory({ id }: { id: string }) {
       </Chapter>
 
       {email && (
-        <section className="cs-contact" aria-labelledby="cs-contact-h">
+        <section className="cs-contact" aria-labelledby="cs-contact-h" data-reveal="">
           <div className="cs-contact-card">
             <h2 id="cs-contact-h" className="cs-contact-h">
               Get in touch
