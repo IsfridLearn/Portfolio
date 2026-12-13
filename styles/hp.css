@@ -271,105 +271,7 @@ main.hp-col { flex: 1; }
 .hp-scroll-cue:hover,
 .hp-scroll-cue.is-end { color: var(--fg-strong); }
 
-/* ------------------------------------------------------------------- hero */
-.hp-hero { position: relative; z-index: 20; padding: clamp(56px, 8vh, 88px) 0 0; }
-.hp-hgrid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--sp-7); align-items: center; }
-@media (min-width: 900px) { .hp-hgrid { margin: 0 -48px; } }
-@media (max-width: 899px) and (min-width: 720px) {
-  .hp-hgrid { grid-template-columns: 216px minmax(0, 1fr); gap: var(--sp-6); }
-}
-
-/* Portrait: subtle ambient studio key-light breath + hover-to-ASCII scan (desktop) / tap (touch). */
-@keyframes hp-light-breath {
-  0%, 100% { opacity: .68; transform: scale(1); }
-  50% { opacity: .96; transform: scale(1.035); }
-}
-.hp-ph {
-  position: relative;
-  display: block;
-  width: 260px;
-  height: 316px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: crosshair;
-  outline-offset: 6px;
-}
-.hp-ph::before {
-  content: "";
-  position: absolute;
-  inset: -20px;
-  background: radial-gradient(rgb(242 242 242 / .15) 1px, transparent 1.5px) 0 0 / 8px 8px;
-  -webkit-mask: radial-gradient(closest-side at 50% 42%, #000 35%, transparent 100%);
-  mask: radial-gradient(closest-side at 50% 42%, #000 35%, transparent 100%);
-  pointer-events: none;
-}
-.hp-ph-lit {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(62% 52% at 50% 28%, rgb(242 242 242 / .13), transparent 72%);
-  animation: hp-light-breath 8s ease-in-out infinite;
-  pointer-events: none;
-}
-.hp-ph-clip {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  -webkit-mask: linear-gradient(#000 76%, transparent);
-  mask: linear-gradient(#000 76%, transparent);
-}
-.hp-ph-clip img { position: absolute; display: block; max-width: none; }
-.hp-ph .hp-ph-real { width: 400px; height: auto; left: -88px; top: -18px; transition: opacity var(--t-move) var(--o); }
-.hp-ph .hp-ph-asc { inset: 0; width: 100%; height: 100%; clip-path: inset(0 0 100% 0); transition: clip-path var(--t-enter) steps(14, end); }
-.hp-ph[data-ascii] .hp-ph-lit { animation-play-state: paused; }
-.hp-ph[data-ascii] .hp-ph-real { opacity: 0; }
-.hp-ph[data-ascii] .hp-ph-asc { clip-path: inset(0 0 0 0); }
-@media (hover: hover) {
-  .hp-ph:hover .hp-ph-lit { animation-play-state: paused; }
-  .hp-ph:hover .hp-ph-real { opacity: 0; }
-  .hp-ph:hover .hp-ph-asc { clip-path: inset(0 0 0 0); }
-}
-
-.hp-name {
-  margin: 0;
-  font: 600 var(--text-display)/.93 var(--sans);
-  letter-spacing: -.038em;
-  color: var(--fg-strong);
-  text-wrap: balance;
-}
-.hp-role { margin: 14px 0 0; color: var(--fg-3); }
-.hp-bio { margin: 22px 0 0; max-width: 46ch; font-size: 16px; line-height: 1.75; color: var(--fg-2); }
-.hp-bio-apps { margin-top: 12px; line-height: 2.15; }
-.hp-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: var(--sp-6); }
-.hp-links .hp-u { font: 500 var(--text-meta)/1 var(--mono); color: var(--fg-2); transition: color var(--t-ui) var(--ui); }
-.hp-links .hp-u:hover { color: var(--fg-strong); }
-
-/* Quiet inline typographic stack marks (no pill chrome so interactive app chips stand out). */
-.hp-tech {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 600;
-  color: var(--fg-strong);
-  white-space: nowrap;
-  vertical-align: baseline;
-}
-.hp-tech svg { display: inline-block; flex: none; width: 14px; height: 14px; translate: 0 1px; }
-
-/* Seamless architectural bridge from Hero into Selected Work. */
-.hp-bridge {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-4);
-  margin-top: clamp(44px, 7vh, 72px);
-  padding: 6px 0;
-  border-top: 1px solid var(--line);
-}
-.hp-bridge-note { color: var(--fg-3); }
-.hp-bridge-go { color: var(--fg-2); transition: color var(--t-ui) var(--ui); }
-.hp-bridge-go:hover { color: var(--fg-strong); }
-
+/* -------------------------------------------- hero CTA & interactive chips */
 .hp-cta {
   display: inline-flex;
   align-items: center;
@@ -386,7 +288,6 @@ main.hp-col { flex: 1; }
 .hp-cta:hover { background: transparent; color: var(--fg-strong); border-color: var(--fg-strong); }
 .hp-cta:active { transform: translateY(1px); }
 
-/* Interactive app chips inside the bio (only clickable projects carry chip framing). */
 .hp-chip {
   position: relative;
   display: inline-flex;
@@ -414,47 +315,12 @@ main.hp-col { flex: 1; }
 .hp-chip-btn:active { transform: translateY(1px); }
 .hp-chip-btn::before { content: ""; position: absolute; inset: -8px -2px; }
 .hp-chip-cue { display: inline-block; font: 500 11px/1 var(--mono); color: var(--fg-3); transition: color var(--t-ui) var(--ui), transform var(--t-sweep) var(--o); }
-.hp-pv:hover .hp-chip-btn,
 .hp-chip-btn:hover,
-.hp-chip-btn:focus-visible,
-.hp-pv[data-open] .hp-chip-btn { border-color: var(--line-hover); background: var(--surface-raised); }
-.hp-pv:hover .hp-chip-cue,
-.hp-chip-btn:hover .hp-chip-cue,
-.hp-pv[data-open] .hp-chip-cue { color: var(--fg-strong); }
+.hp-chip-btn:focus-visible { border-color: var(--line-hover); background: var(--surface-raised); }
+.hp-chip-btn:hover .hp-chip-cue { color: var(--fg-strong); }
 @media (hover: hover) {
-  .hp-pv:hover .hp-chip-cue,
   .hp-chip-btn:hover .hp-chip-cue { transform: translate(1.5px, -1.5px); }
 }
-
-/* App preview popover: 140ms hover-intent delay on open, 0ms exit; cleanly dismissible. */
-.hp-pv { position: relative; display: inline-block; }
-.hp-pop {
-  position: absolute;
-  z-index: 30;
-  left: 50%;
-  top: calc(100% + 10px);
-  width: 288px;
-  padding: var(--sp-2);
-  border-radius: var(--r-md);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  box-shadow: 0 24px 48px rgb(0 0 0 / .72);
-  line-height: 1.4;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate(-50%, 6px);
-  transition: opacity var(--t-ui) var(--o), transform var(--t-ui) var(--o), visibility 0s var(--t-ui);
-}
-.hp-pop::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; }
-.hp-pop img { display: block; width: 100%; height: 168px; object-fit: cover; object-position: left top; border-radius: var(--r-sm); }
-.hp-pop a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 var(--sp-2); font: 500 var(--text-meta)/1 var(--mono); color: var(--fg-strong); }
-.hp-pop-go { color: var(--fg-2); transition: color var(--t-ui) var(--ui); }
-.hp-pop a:hover .hp-pop-go { color: var(--fg-strong); }
-@media (hover: hover) {
-  .hp-pv:hover .hp-pop { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); transition-delay: var(--t-fast), var(--t-fast), var(--t-fast); }
-}
-.hp-pv[data-open] .hp-pop { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); transition-delay: 0s; }
 
 /* ------------------------------------------- sections & asymmetric rhythm */
 .hp-sec { padding: var(--sp-8) 0; border-top: 1px solid var(--line); }
