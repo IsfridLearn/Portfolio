@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { PageRail } from "@/components/hp/PageRail";
 import type { ContactDetails } from "@/types";
 
 const HeroCanvas = dynamic(
@@ -16,12 +17,6 @@ type HeroStageProps = {
   links: ContactDetails["links"];
 };
 
-const ACTS = [
-  { num: "01", label: "LIQUID", target: 0 },
-  { num: "02", label: "SCULPTURE", target: 0.50 },
-  { num: "03", label: "PISCES", target: 0.96 },
-] as const;
-
 /**
  * 3-Act Monochrome + Crimson (#040405 / #F2F2F2 / #E50920) Hero Stage:
  * 01 LIQUID (~165 Molten Obsidian-Crimson Droplets) -> 02 SCULPTURE (Raymarched 3D Organic Crimson Liquid Sculpture)
@@ -29,11 +24,15 @@ const ACTS = [
  */
 export function HeroStage({ email, resume, links }: HeroStageProps) {
   const runwayRef = useRef<HTMLDivElement>(null);
+  const hudRef = useRef<HTMLDivElement>(null);
+  const veilRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
+  const exitProgressRef = useRef(0);
   const pulseSignalRef = useRef(0);
   const visibleRef = useRef(true);
   const [beat, setBeat] = useState(0);
-  const [pct, setPct] = useState(0);
+  const [inPage, setInPage] = useState(false);
 
   useEffect(() => {
     const runway = runwayRef.current;
@@ -43,15 +42,47 @@ export function HeroStage({ email, resume, links }: HeroStageProps) {
     const sync = () => {
       raf = 0;
       const rect = runway.getBoundingClientRect();
-      const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
+      const vh = Math.max(1, window.innerHeight);
+      const maxScroll = Math.max(1, runway.offsetHeight - vh);
       const p = Math.max(0, Math.min(1, -rect.top / maxScroll));
       progressRef.current = p;
-      visibleRef.current = rect.bottom > -80;
+
+      // Track Selected Work entering the viewport so Pisces submerges cleanly behind ONE single obsidian veil
+      const projectsEl = document.getElementById("projects");
+      let exitP = 0;
+      let submergeVeil = 0;
+      let canvasActive = rect.bottom > -80;
+
+      if (projectsEl) {
+        const pRect = projectsEl.getBoundingClientRect();
+        // 0 when #projects enters bottom -> 1 when #projects aligns near top
+        exitP = Math.max(0, Math.min(1, (vh - pRect.top) / (vh * 0.88)));
+        // Single obsidian veil deepens 0 -> 0.84 (matching Temrysh's #veil while letting ~16% living Pisces ghost breathe)
+        const clearOut = Math.max(0, Math.min(1, (vh * 0.55 - pRect.bottom) / (vh * 0.45)));
+        submergeVeil = exitP * 0.84 + clearOut * 0.16;
+        // Pause WebGL completely once #projects clears the viewport (0% GPU burn in About..Contact)
+        canvasActive = pRect.bottom > vh * 0.08;
+      }
+
+      exitProgressRef.current = exitP;
+      visibleRef.current = canvasActive;
+
+      // Drive HUD exhale & obsidian submerge veil directly via CSS vars (zero React re-renders per scroll pixel)
+      if (hudRef.current) {
+        const hudOut = Math.max(0, Math.min(1, exitP * 1.65));
+        hudRef.current.style.setProperty("--exit", hudOut.toFixed(3));
+      }
+      if (veilRef.current) {
+        veilRef.current.style.setProperty("--submerge", submergeVeil.toFixed(3));
+      }
+      if (backdropRef.current) {
+        backdropRef.current.style.visibility = canvasActive ? "visible" : "hidden";
+      }
 
       const nextBeat = p < 0.30 ? 0 : p < 0.72 ? 1 : 2;
       setBeat((prev) => (prev === nextBeat ? prev : nextBeat));
-      const rounded = Math.round(p * 100);
-      setPct((prev) => (prev === rounded ? prev : rounded));
+      const nextInPage = exitP > 0.35;
+      setInPage((prev) => (prev === nextInPage ? prev : nextInPage));
     };
 
     const onScroll = () => {
@@ -79,11 +110,20 @@ export function HeroStage({ email, resume, links }: HeroStageProps) {
 
   return (
     <section className="hp-stage-runway" id="top" ref={runwayRef} aria-labelledby="hp-name">
-      <div className="hp-stage-sticky">
-        <HeroCanvas progressRef={progressRef} pulseSignalRef={pulseSignalRef} visibleRef={visibleRef} />
-        <div className="hp-stage-veil" aria-hidden="true" />
+      {/* Persistent fixed backdrop stays smoothly behind the rising Selected Work stage, then sleeps below it */}
+      <div className="hp-gl-backdrop" ref={backdropRef} aria-hidden="true">
+        <HeroCanvas
+          progressRef={progressRef}
+          exitProgressRef={exitProgressRef}
+          pulseSignalRef={pulseSignalRef}
+          visibleRef={visibleRef}
+        />
+        <div className="hp-stage-veil" />
+        <div className="hp-submerge-veil" ref={veilRef} />
+      </div>
 
-        <div className="hp-stage-hud">
+      <div className="hp-stage-sticky">
+        <div className="hp-stage-hud" ref={hudRef}>
           <div className="hp-stage-caption hp-lbl">
             <span>ANDREI SANCHEZ</span>
             <span aria-hidden="true">—</span>
@@ -173,25 +213,6 @@ export function HeroStage({ email, resume, links }: HeroStageProps) {
             </div>
           </div>
 
-          <nav className="hp-ruler" aria-label="Hero story progress">
-            <span className="hp-ruler-track" aria-hidden="true">
-              <span className="hp-ruler-fill" style={{ height: `${pct}%` }} />
-            </span>
-            {ACTS.map((act, idx) => (
-              <button
-                key={act.num}
-                type="button"
-                className="hp-ruler-tick"
-                aria-current={beat === idx ? "step" : undefined}
-                aria-label={`Jump to ${act.num} ${act.label}`}
-                onClick={() => jumpToStage(act.target)}
-              >
-                <span className="hp-ruler-bar" aria-hidden="true" />
-                <span className="hp-ruler-num">{act.num}</span>
-              </button>
-            ))}
-          </nav>
-
           <a
             className={beat === 2 ? "hp-scroll-cue hp-lbl is-end" : "hp-scroll-cue hp-lbl"}
             href="#projects"
@@ -201,6 +222,9 @@ export function HeroStage({ email, resume, links }: HeroStageProps) {
           </a>
         </div>
       </div>
+
+      {/* Unified Temrysh-style fixed right-edge index rail spanning 01..03 hero acts + Projects..Contact */}
+      <PageRail beat={beat} inPage={inPage} onJumpAct={jumpToStage} />
     </section>
   );
 }

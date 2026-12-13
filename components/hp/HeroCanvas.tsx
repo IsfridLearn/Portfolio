@@ -6,9 +6,11 @@ import * as THREE from "three";
 export type HeroCanvasProps = {
   /** Normalized 0..1 scroll progress across the Hero runway (ref for zero React re-renders). */
   progressRef: React.RefObject<number>;
+  /** Normalized 0..1 handoff progress as Selected Work rises over the veiled Pisces backdrop. */
+  exitProgressRef: React.RefObject<number>;
   /** Incremented on interactive surge trigger. */
   pulseSignalRef: React.RefObject<number>;
-  /** Whether the Hero runway is currently intersecting the viewport. */
+  /** Whether the Hero or Selected Work backdrop is currently intersecting the viewport. */
   visibleRef: React.RefObject<boolean>;
 };
 
@@ -690,7 +692,7 @@ const COMPOSITE_FRAG = /* glsl */ `
  * 02 · SCULPTURE : Droplets spiral into center & nucleate into ONE 3D Organic Crimson Liquid Sculpture
  * 03 · PISCES    : Sculpture twists & splits into TWO living translucent liquid-glass Pisces Koi fish
  */
-export function HeroCanvas({ progressRef, visibleRef }: HeroCanvasProps) {
+export function HeroCanvas({ progressRef, exitProgressRef, visibleRef }: HeroCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -716,7 +718,7 @@ export function HeroCanvas({ progressRef, visibleRef }: HeroCanvasProps) {
     const initH = Math.max(1, host.clientHeight);
     renderer.setPixelRatio(dpr);
     renderer.setSize(initW, initH);
-    renderer.setClearColor(0x040405, 1);
+    renderer.setClearColor(0x090909, 1);
     host.appendChild(renderer.domElement);
 
     const rtOpts: THREE.RenderTargetOptions = {
@@ -1334,6 +1336,7 @@ export function HeroCanvas({ progressRef, visibleRef }: HeroCanvasProps) {
     };
 
     let smoothP = reducedMotion ? 1.0 : 0;
+    let smoothExit = 0;
     let rafId = 0;
     const t0 = performance.now();
     let lastT = 0;
@@ -1344,7 +1347,9 @@ export function HeroCanvas({ progressRef, visibleRef }: HeroCanvasProps) {
 
       // Frame-rate independent silky scroll & pointer damping (works identically at 60/120/144Hz!)
       const targetP = reducedMotion ? 1.0 : (progressRef.current ?? 0);
+      const targetExit = reducedMotion ? 0 : (exitProgressRef.current ?? 0);
       smoothP += (targetP - smoothP) * (1 - Math.exp(-dt * 5.4));
+      smoothExit += (targetExit - smoothExit) * (1 - Math.exp(-dt * 4.6));
       ptr.x += (ptr.tx - ptr.x) * (1 - Math.exp(-dt * 4.8));
       ptr.y += (ptr.ty - ptr.y) * (1 - Math.exp(-dt * 4.8));
       ptr.idle += dt;
@@ -1385,12 +1390,14 @@ export function HeroCanvas({ progressRef, visibleRef }: HeroCanvasProps) {
 
       const fishBirth = smoothstep(0.60, 0.88, smoothP);
       const finUnfurl = smoothstep(0.16, 0.94, fishBirth);
-      const fishOpacity = smoothstep(0.02, 0.24, fishBirth);
+      // Single-veil handoff: keep Pisces crisp in WebGL (~85%) while the single obsidian veil darkens cleanly (like Temrysh)
+      const submerge = smoothstep(0.0, 1.0, smoothExit);
+      const fishOpacity = smoothstep(0.02, 0.24, fishBirth) * lerp(1.0, 0.85, submerge);
 
-      // Continuous sculptural camera choreography across all 3 acts
-      camera.position.x = ptr.x * 0.36;
-      camera.position.y = 0.16 + ptr.y * 0.22;
-      camera.position.z = lerp(6.35, lerp(5.55, 6.05, fishBirth), smoothstep(0.14, 0.86, smoothP));
+      // Continuous sculptural camera choreography across all 3 acts + gentle pullback during submerge
+      camera.position.x = ptr.x * 0.36 * (1.0 - submerge * 0.55);
+      camera.position.y = 0.16 + ptr.y * 0.22 * (1.0 - submerge * 0.55);
+      camera.position.z = lerp(6.35, lerp(5.55, 6.05 + submerge * 1.15, fishBirth), smoothstep(0.14, 0.86, smoothP));
       camera.lookAt(0.28, 0.08, 0);
 
       // 1. Update ~165 Molten Obsidian-Crimson Droplets (Vortex Suction into Stage 02 Nucleus)
@@ -1496,23 +1503,25 @@ export function HeroCanvas({ progressRef, visibleRef }: HeroCanvasProps) {
         const autoX = 0.52 + Math.sin(t * 0.34) * (isMobile ? 0.65 : 1.12);
         const autoY = 0.06 + Math.sin(t * 0.56) * 0.52;
 
-        // During birth (0->1), fish physically spiral outward from the sculpture's exact center (0.42, 0.08)!
+        // During birth (0->1), fish emerge from sculpture center; during submerge, they widen gracefully toward margins
         const freeT = smoothstep(0.18, 0.92, fishBirth);
-        const cx = lerp(0.42, autoX + (cursorX - autoX) * follow * 0.80, freeT);
-        const cy = lerp(0.08, autoY + (cursorY - autoY) * follow * 0.80, freeT);
-        const orbitR = lerp(0.20, (follow > 0.3 ? 0.95 : 1.18) * (1.0 - pulse * 0.22), freeT);
-        const orbitSpd = lerp(2.2, 0.74 + pulse * 0.85, freeT);
+        const followActive = follow * (1.0 - submerge * 0.85);
+        const cx = lerp(0.42, lerp(autoX + (cursorX - autoX) * followActive * 0.80, 0.28, submerge * 0.7), freeT);
+        const cy = lerp(0.08, lerp(autoY + (cursorY - autoY) * followActive * 0.80, 0.12, submerge * 0.7), freeT);
+        const baseOrbit = (followActive > 0.3 ? 0.95 : 1.18) * (1.0 - pulse * 0.22);
+        const orbitR = lerp(0.20, lerp(baseOrbit, isMobile ? 1.55 : 2.15, submerge), freeT);
+        const orbitSpd = lerp(2.2, lerp(0.74 + pulse * 0.85, 0.36, submerge), freeT);
 
         for (let idx = 0; idx < 2; idx++) {
           const f = koiPair[idx];
           const other = koiPair[1 - idx];
-          const liveScale = f.baseScale * lerp(0.24, 1.0, smoothstep(0.0, 0.78, fishBirth));
+          const liveScale = f.baseScale * lerp(0.24, 1.0, smoothstep(0.0, 0.78, fishBirth)) * lerp(1.0, 0.84, submerge);
           const segLen = 0.064 * liveScale;
 
           const pAng = t * orbitSpd + idx * Math.PI + Math.sin(t * 0.42 + idx) * 0.32 * freeT;
           let gx = cx + Math.cos(pAng) * orbitR;
-          let gy = cy + Math.sin(pAng) * orbitR * 0.76;
-          const gz = Math.sin(pAng + idx * Math.PI) * 0.42 * freeT;
+          let gy = cy + Math.sin(pAng) * orbitR * lerp(0.76, 0.54, submerge);
+          const gz = Math.sin(pAng + idx * Math.PI) * 0.42 * freeT - submerge * 1.15;
 
           const sx = f.x - other.x, sy = f.y - other.y;
           const sd = Math.hypot(sx, sy) + 0.001;
@@ -1706,7 +1715,7 @@ export function HeroCanvas({ progressRef, visibleRef }: HeroCanvasProps) {
       renderer.dispose();
       if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement);
     };
-  }, [progressRef, visibleRef]);
+  }, [progressRef, exitProgressRef, visibleRef]);
 
   return <div className="hp-gl-host" ref={hostRef} aria-hidden="true" />;
 }

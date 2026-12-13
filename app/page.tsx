@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HomeHeader } from "@/components/hp/HomeHeader";
 import { Hero } from "@/components/hp/Hero";
+import { PageEffects } from "@/components/hp/PageEffects";
 import { About, Certifications, Experience, GetInTouch, Github, HomeFooter, Projects, Stack } from "@/components/hp/Sections";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { pageMetadata } from "@/data/site";
@@ -11,8 +12,10 @@ export const metadata: Metadata = pageMetadata(
 );
 
 /**
- * The homepage, one centered column on black: the portrait and bio, the project deck,
- * experience, stack, certifications, GitHub and the close.
+ * Homepage:
+ * 3-act procedural WebGL hero (01 Liquid -> 02 Sculpture -> 03 Pisces) handing off through
+ * a single obsidian veil into a full-width 12-column Temrysh editorial architecture from
+ * Selected Work all the way to Contact.
  */
 export default function HomePage() {
   return (
@@ -22,10 +25,11 @@ export default function HomePage() {
       </a>
       <HomeHeader />
       <RevealObserver />
+      <PageEffects />
       <main id="main">
         <Hero />
-        <div className="hp-col">
-          <Projects />
+        <Projects />
+        <div className="hp-rest">
           <About />
           <Experience />
           <Stack />

@@ -1,16 +1,105 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { HomeContact } from "@/components/hp/Contact";
-import { DavaoClock } from "@/components/hp/DavaoClock";
-import { Deck, type DeckCardProps } from "@/components/hp/Deck";
+import { TemryshContact } from "@/components/hp/Contact";
 import { GithubGraph } from "@/components/hp/GithubGraph";
+import { WorkPlates, type MoreWorkItem, type PlateCallout, type WorkPlateData } from "@/components/hp/WorkPlates";
 import { contact } from "@/data/contact";
 import { about, certificates, deck, footerLine, githubUser, stackRows, timeline } from "@/data/home";
 import { projects } from "@/data/projects";
 import { tintLines } from "@/lib/tint";
 
-// Compact monochrome brand marks for verified core technologies (kept strictly in off-white).
+// Verified architectural callouts anchored to real UI regions & engineering choices per project.
+const PLATE_META: Record<
+  string,
+  { year: string; subtitle: string; figCaption: string; callouts: PlateCallout[] }
+> = {
+  isfridia: {
+    year: "Nov 2026",
+    subtitle: "Web app · Live · Solo full-stack",
+    figCaption: "Live interface — catalog, genres, and reading screens",
+    callouts: [
+      {
+        x: 68,
+        y: 16,
+        top: 6,
+        title: "Split caching",
+        body: "Public pages stay cached while bookmarks & progress load per signed-in reader.",
+      },
+      {
+        x: 34,
+        y: 44,
+        top: 38,
+        title: "Official chapters",
+        body: "MangaDex metadata links strictly to official publisher chapters.",
+      },
+      {
+        x: 56,
+        y: 74,
+        top: 70,
+        title: "Row-level security",
+        body: "Supabase RLS enforces visitor, reader, and admin visibility at the database layer.",
+      },
+    ],
+  },
+  dabashare: {
+    year: "May 2026",
+    subtitle: "Web app · Live · Solo rebuild",
+    figCaption: "Live landing & authentication screens for Davao City students",
+    callouts: [
+      {
+        x: 36,
+        y: 26,
+        top: 8,
+        title: "DB-side matching",
+        body: "Matching runs in PostgreSQL and explains every study-partner suggestion.",
+      },
+      {
+        x: 24,
+        y: 58,
+        top: 42,
+        title: "Realtime messaging",
+        body: "Supabase postgres_changes delivers live chat while forms work without JS.",
+      },
+      {
+        x: 42,
+        y: 82,
+        top: 74,
+        title: "RLS privacy rules",
+        body: "Database access rules ensure blocked students never see each other.",
+      },
+    ],
+  },
+  rentdavao: {
+    year: "Nov 2026",
+    subtitle: "Android app · In development · Solo",
+    figCaption: "System topology — Java client, on-device compression, Firebase Realtime DB",
+    callouts: [
+      {
+        x: 22,
+        y: 48,
+        top: 8,
+        title: "Feature modules",
+        body: "Activities & fragments grouped cleanly by sign-in, listings, tabs, and profile.",
+      },
+      {
+        x: 50,
+        y: 52,
+        top: 42,
+        title: "On-device shrink",
+        body: "Listing photos compress locally before encoding right into each record.",
+      },
+      {
+        x: 82,
+        y: 66,
+        top: 74,
+        title: "Live RTDB sync",
+        body: "Firebase Realtime Database pushes new and edited listings without refresh.",
+      },
+    ],
+  },
+};
+
 function StackMark({ name }: { name: string }) {
   switch (name) {
     case "Next.js":
@@ -94,15 +183,29 @@ function StackMark({ name }: { name: string }) {
   }
 }
 
-/** A section with its heading row and an optional secondary link on the right. */
-function Section({ id, title, side, children }: { id: string; title: string; side?: ReactNode; children: ReactNode }) {
+/** Shared Temrysh 12-column editorial section wrapper with top hairline header. */
+function TemryshSection({
+  id,
+  title,
+  meta,
+  className,
+  children,
+}: {
+  id: string;
+  title: string;
+  meta?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <section className="hp-sec" id={id} aria-labelledby={`${id}-h`} data-reveal="">
-      <div className="hp-sh">
-        <h2 id={`${id}-h`} className="hp-h2">
-          {title}
-        </h2>
-        {side}
+    <section
+      className={className ? `tm-sec tm-grid ${className}` : "tm-sec tm-grid"}
+      id={id}
+      aria-labelledby={`${id}-h`}
+    >
+      <div className="tm-head hp-lbl">
+        <h2 id={`${id}-h`}>{title}</h2>
+        {meta && <div className="tm-head-meta">{meta}</div>}
       </div>
       {children}
     </section>
@@ -110,27 +213,35 @@ function Section({ id, title, side, children }: { id: string; title: string; sid
 }
 
 export function Projects() {
-  // Only what the deck and technical readout show goes to the browser.
-  const cards: DeckCardProps[] = deck.map(({ project, kind, line, tools, live, ascii, source }) => {
+  const plates: WorkPlateData[] = deck.map(({ project, line, live, source }, idx) => {
     const startMatch = source.lines.match(/\d+/);
     const startLine = startMatch ? Number(startMatch[0]) : 1;
+    const meta = PLATE_META[project.id] ?? {
+      year: "2026",
+      subtitle: `${project.category} · ${project.label}`,
+      figCaption: project.title,
+      callouts: [],
+    };
     return {
       id: project.id,
+      num: `0${idx + 1}`,
+      year: meta.year,
       title: project.title,
-      kind,
+      subtitle: meta.subtitle,
       category: project.category,
-      line,
-      why: project.why,
-      decision: project.pitch.call,
-      stack: project.stack,
-      tools,
       live,
+      lead: line,
+      why: project.why,
+      role: project.role,
+      choices: project.choices,
+      stack: project.stack,
       logo: project.cover.src,
       shots: project.shots,
       categories: project.pitch.list?.items,
-      ascii,
       site: project.href,
       source: project.source,
+      figCaption: meta.figCaption,
+      callouts: meta.callouts,
       code: {
         file: source.file,
         lines: source.lines,
@@ -141,79 +252,95 @@ export function Projects() {
       },
     };
   });
+
   const portfolioProject = projects.find((p) => p.id === "portfolio");
-  return (
-    <Section
-      id="projects"
-      title="Selected work"
-      side={
-        <Link className="hp-u hp-side" href="/work">
-          All {projects.length} projects <span className="arw" aria-hidden="true">→</span>
-        </Link>
+  const moreItem: MoreWorkItem | undefined = portfolioProject
+    ? {
+        id: portfolioProject.id,
+        year: "Oct 2026",
+        title: portfolioProject.title,
+        role: "Personal site",
+        summary: "Next.js · TypeScript · Custom WebGL shaders",
+        blurb: portfolioProject.blurb,
+        choices: portfolioProject.choices,
+        stack: portfolioProject.stack,
+        image: portfolioProject.cover.src,
+        imageAlt: portfolioProject.cover.alt,
+        href: portfolioProject.href,
+        source: portfolioProject.source,
       }
-    >
-      <Deck cards={cards} />
-      {portfolioProject && (
-        <div className="hp-also">
-          <div className="hp-also-main">
-            <span className="hp-lbl hp-also-k">Also shipped</span>
-            <Link className="hp-also-link" href="/work/portfolio">
-              <span>{portfolioProject.title}</span>
-              <span className="hp-also-arw" aria-hidden="true">→</span>
+    : undefined;
+
+  return (
+    <section className="tm-work-stage" id="projects" aria-labelledby="projects-h">
+      <div className="tm-grid">
+        <div className="tm-head hp-lbl">
+          <h2 id="projects-h">Selected work</h2>
+          <div className="tm-head-meta">
+            <span>03 plates · 01 more below</span>
+            <Link className="hp-u tm-head-lnk" href="/work">
+              All {projects.length} projects <span className="arw" aria-hidden="true">→</span>
             </Link>
-            <p className="hp-also-line">{portfolioProject.blurb}</p>
           </div>
-          <span className="hp-also-meta hp-lbl" translate="no">
-            {portfolioProject.stack.join(" · ")}
-          </span>
         </div>
-      )}
-    </Section>
+        <WorkPlates plates={plates} moreItem={moreItem} />
+      </div>
+    </section>
   );
 }
 
 export function About() {
+  const [leadParagraph, ...restParagraphs] = about.summary;
+  const facts = [
+    ...about.facts,
+    { label: "Shipped", value: `${projects.filter((p) => p.label === "Live").length} live · 1 in dev` },
+  ];
+
   return (
-    <Section id="about" title="About">
-      <div className="hp-about">
-        <dl className="hp-about-meta">
-          {about.facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="hp-lbl">{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="hp-about-body">
-          {about.summary.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
+    <TemryshSection id="about" title="About" meta={<span>Davao City · UTC+8</span>}>
+      <p className="tm-about-big" data-lit="" data-reveal="">
+        {leadParagraph}
+      </p>
+      <div className="tm-about-prose" data-reveal="">
+        {restParagraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
       </div>
-    </Section>
+      <dl className="tm-facts" data-reveal="">
+        {facts.map((fact) => (
+          <div key={fact.label}>
+            <dt className="hp-lbl">{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </TemryshSection>
   );
 }
 
 export function Experience() {
   const resume = contact.resume.trim();
   return (
-    <Section
+    <TemryshSection
       id="experience"
       title="Experience & education"
-      side={
-        resume && (
-          <a className="hp-u hp-side" href={resume} target="_blank" rel="noreferrer">
-            Resume <span className="arw-ne" aria-hidden="true">↗</span>
-            <span className="sr-only"> (PDF, opens in a new tab)</span>
-          </a>
-        )
+      meta={
+        <>
+          <span>2025 — now</span>
+          {resume && (
+            <a className="hp-u tm-head-lnk" href={resume} target="_blank" rel="noreferrer">
+              Resume <span className="arw-ne" aria-hidden="true">↗</span>
+              <span className="sr-only"> (PDF, opens in a new tab)</span>
+            </a>
+          )}
+        </>
       }
     >
-      <ol className="hp-rows">
+      <ol className="tm-xp-rows" data-reveal="">
         {timeline.map((row) => (
-          <li key={`${row.when}-${row.title}`} className="hp-r">
-            <span className="hp-when hp-lbl">{row.when}</span>
-            <span className="hp-what">
+          <li key={`${row.when}-${row.title}`} className="tm-xp-row">
+            <span className="tm-xp-when hp-lbl">{row.when}</span>
+            <span className="tm-xp-title" data-lit="">
               {row.href ? (
                 <Link href={row.href}>
                   {row.title} <span className="arw" aria-hidden="true">→</span>
@@ -221,97 +348,108 @@ export function Experience() {
               ) : (
                 row.title
               )}
-              <span> · {row.state}</span>
             </span>
-            <span className="hp-o">{row.detail}</span>
+            <span className="tm-xp-state hp-lbl">
+              <b>{row.state}</b>
+            </span>
+            <span className="tm-xp-detail">{row.detail}</span>
           </li>
         ))}
       </ol>
-      <p className="hp-fine">Project dates are when each repository was created on GitHub.</p>
-    </Section>
+      <p className="tm-fine hp-lbl">Project dates are when each repository was created on GitHub.</p>
+    </TemryshSection>
   );
 }
 
 export function Stack() {
   return (
-    <Section id="stack" title="Technology stack">
-      <dl className="hp-stack">
-        {stackRows.map((row) => (
-          <div key={row.label} className="hp-grp">
-            <dt className="hp-lbl">{row.label}</dt>
-            <dd>
-              {row.items.map((item) => (
-                <span key={item.name} className={item.primary ? "hp-stk is-core" : "hp-stk"} translate="no">
-                  <StackMark name={item.name} />
-                  <span>{item.name}</span>
-                </span>
+    <TemryshSection id="stack" title="Technology stack" meta={<span>04 layers · core highlighted</span>}>
+      <div className="tm-stack-grid" data-reveal="">
+        {stackRows.map((group, idx) => (
+          <div key={group.label} className="tm-stack-cell">
+            <span className="tm-stack-num hp-lbl">0{idx + 1}</span>
+            <h3 className="tm-stack-h3">{group.label}</h3>
+            <ul className="tm-stack-list">
+              {group.items.map((item) => (
+                <li
+                  key={item.name}
+                  className={item.primary ? "tm-stack-item is-core" : "tm-stack-item"}
+                  translate="no"
+                >
+                  <span className="tm-stack-ic">
+                    <StackMark name={item.name} />
+                  </span>
+                  <span className="tm-stack-nm">{item.name}</span>
+                  {item.primary && <span className="tm-core-dot" aria-label="Primary tool" />}
+                </li>
               ))}
-            </dd>
+            </ul>
           </div>
         ))}
-      </dl>
-    </Section>
+      </div>
+    </TemryshSection>
   );
 }
 
 export function Certifications() {
   return (
-    <Section id="certifications" title="Certifications">
-      <ul className="hp-certs">
+    <TemryshSection id="certifications" title="Certifications" meta={<span>0{certificates.length} credentials</span>}>
+      <div className="tm-rec-list" data-reveal="">
         {certificates.map((cert) => {
-          const body = (
+          const inner = (
             <>
-              <span className="hp-lbl">{cert.issuer}</span>
-              <b>{cert.title}</b>
-              <span className="hp-cert-f">
-                <span>{cert.date}</span>
+              <strong data-lit="">{cert.title}</strong>
+              <span className="tm-rec-mid">
+                <span>{cert.issuer}</span>
                 {cert.verify ? (
-                  <span className="hp-verify">
+                  <span className="tm-rec-v hp-lbl">
                     Verify <span className="arw-ne" aria-hidden="true">↗</span>
                   </span>
                 ) : (
-                  <span className="hp-cert-done">Completed</span>
+                  <span className="tm-rec-done hp-lbl">Completed</span>
                 )}
               </span>
+              <span className="tm-rec-dt hp-lbl">{cert.date}</span>
             </>
           );
-          return (
-            <li key={cert.title}>
-              {cert.verify ? (
-                <a
-                  className="hp-cert"
-                  href={cert.verify}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${cert.title}, ${cert.issuer}, ${cert.date}. Verify certificate (opens in a new tab)`}
-                >
-                  {body}
-                </a>
-              ) : (
-                <div className="hp-cert is-static">{body}</div>
-              )}
-            </li>
+          return cert.verify ? (
+            <a
+              key={cert.title}
+              className="tm-rec-row is-link"
+              href={cert.verify}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${cert.title}, ${cert.issuer}, ${cert.date}. Verify certificate (opens in a new tab)`}
+            >
+              {inner}
+            </a>
+          ) : (
+            <div key={cert.title} className="tm-rec-row">
+              {inner}
+            </div>
           );
         })}
-      </ul>
-    </Section>
+      </div>
+    </TemryshSection>
   );
 }
 
 export function Github() {
   return (
-    <Section
+    <TemryshSection
       id="github"
       title="GitHub"
-      side={
-        <a className="hp-u hp-side" href={`https://github.com/${githubUser}`} target="_blank" rel="noreferrer">
+      meta={
+        <a className="hp-u tm-head-lnk" href={`https://github.com/${githubUser}`} target="_blank" rel="noreferrer">
           <span translate="no">@{githubUser}</span> <span className="arw-ne" aria-hidden="true">↗</span>
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       }
     >
-      <GithubGraph />
-    </Section>
+      <div className="tm-gh-col" data-reveal="">
+        <GithubGraph />
+      </div>
+    </TemryshSection>
   );
 }
 
@@ -320,40 +458,24 @@ export function GetInTouch() {
   const resume = contact.resume.trim();
   const socialLinks = contact.links.filter((link) => link.href.trim() !== "");
   if (!email) return null;
+
   return (
-    <Section id="contact" title="Get in touch">
-      <div className="hp-close">
-        <div className="hp-close-main">
-          <HomeContact email={email} />
-          <div className="hp-close-links" aria-label="Social and resume links">
-            {socialLinks.map((link) => (
-              <a key={link.label} className="hp-u hp-close-lnk" href={link.href} target="_blank" rel="noreferrer">
-                <span>{link.label}</span>
-                <span className="hp-close-handle hp-lbl" translate="no">
-                  {link.handle}
-                </span>
-                <span className="hp-arw-ne" aria-hidden="true">↗</span>
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ))}
-            {resume && (
-              <a className="hp-u hp-close-lnk" href={resume} target="_blank" rel="noreferrer">
-                <span>Resume</span>
-                <span className="hp-close-handle hp-lbl">PDF</span>
-                <span className="hp-arw-ne" aria-hidden="true">↗</span>
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-          </div>
-        </div>
-        <figure className="hp-close-ph">
+    <TemryshSection
+      id="contact"
+      title="Contact"
+      className="tm-contact-sec"
+      meta={<span>Open to internships &amp; freelance</span>}
+    >
+      <div className="tm-contact-wrap" data-reveal="">
+        <TemryshContact email={email} resume={resume} links={socialLinks} footerLine={footerLine} />
+        <figure className="tm-contact-ph">
           <div className="hp-close-frame">
             <Image
               src="/photos/print-dark.webp"
               alt="Andrei Sanchez in a black suit"
               width={896}
               height={1187}
-              sizes="(max-width: 719px) 160px, 184px"
+              sizes="(max-width: 820px) 156px, 210px"
             />
           </div>
           <figcaption className="hp-lbl">
@@ -362,22 +484,11 @@ export function GetInTouch() {
           </figcaption>
         </figure>
       </div>
-    </Section>
+    </TemryshSection>
   );
 }
 
 export function HomeFooter() {
-  return (
-    <footer className="hp-ft">
-      <div className="hp-col">
-        <span className="hp-tag">{footerLine}</span>
-        <div className="hp-ft-r">
-          <DavaoClock />
-          <a className="hp-u" href="#top">
-            Back to top <span className="arw-u" aria-hidden="true">↑</span>
-          </a>
-        </div>
-      </div>
-    </footer>
-  );
+  // Footer ledger is integrated cleanly into TemryshContact's bottom hairline bar.
+  return null;
 }

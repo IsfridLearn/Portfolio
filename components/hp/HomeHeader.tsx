@@ -1,32 +1,62 @@
 "use client";
 
-import { useActiveSection, useScrolled } from "@/hooks/useActiveSection";
+import { useActiveSection } from "@/hooks/useActiveSection";
 
 const LINKS = [
-  { id: "projects", label: "Projects" },
+  { id: "projects", label: "Work" },
+  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "stack", label: "Stack" },
   { id: "contact", label: "Contact" },
 ];
-// "top", about, certifications and github are tracked too, so nothing is marked while they are in view.
-const IDS = ["top", "projects", "about", "experience", "stack", "certifications", "github", "contact"];
 
-/** The slim bar, on the same column as the page: the name, and four links with the current one underlined in red. */
+const IDS = [
+  "top",
+  "projects",
+  "plate-isfridia",
+  "plate-dabashare",
+  "plate-rentdavao",
+  "about",
+  "experience",
+  "stack",
+  "certifications",
+  "github",
+  "contact",
+];
+
+/**
+ * Slim Temrysh-grade top header:
+ * Transparent over the 3-act WebGL hero; softly masked backdrop blur once Selected Work enters.
+ */
 export function HomeHeader() {
   const current = useActiveSection(IDS);
-  const scrolled = useScrolled(16);
+  const pastHero = current !== "top";
+
   return (
-    <header className="hp-hd" data-scrolled={scrolled || undefined}>
-      <div className="hp-col">
+    <header className="hp-hd" data-solid={pastHero || undefined}>
+      <div className="hp-hd-inner">
         <a className="hp-me hp-u" href="#top" translate="no">
           Andrei<span className="hp-me-last"> Sanchez</span>
+          <span className="hp-me-role hp-lbl" aria-hidden="true">
+            — Software developer
+          </span>
         </a>
         <nav className="hp-nav" aria-label="Sections">
-          {LINKS.map((link) => (
-            <a key={link.id} className="hp-u" href={`#${link.id}`} aria-current={current === link.id ? "true" : undefined}>
-              {link.label}
-            </a>
-          ))}
+          {LINKS.map((link) => {
+            const isActive =
+              current === link.id ||
+              (link.id === "projects" && current.startsWith("plate-"));
+            return (
+              <a
+                key={link.id}
+                className="hp-u"
+                href={`#${link.id}`}
+                aria-current={isActive ? "true" : undefined}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
       </div>
     </header>
