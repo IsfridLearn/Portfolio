@@ -56,8 +56,6 @@ export type MoreWorkItem = {
   blurb: string;
   choices: string[];
   stack: string[];
-  image: string;
-  imageAlt: string;
   href?: string;
   source?: string;
 };
@@ -409,14 +407,29 @@ export function WorkPlates({ plates, moreItem }: WorkPlatesProps) {
               </span>
             </summary>
             <div className="tm-w-body">
-              <div className="tm-w-pic">
-                <Image
-                  src={moreItem.image}
-                  alt={moreItem.imageAlt}
-                  width={896}
-                  height={1187}
-                  sizes="(max-width: 820px) 100vw, 340px"
-                />
+              <div className="tm-w-spec" aria-hidden="true">
+                <div className="tm-w-spec-top hp-lbl">
+                  <span>SYSTEM SPEC</span>
+                  <span>03 COLOURS · 03 ACTS</span>
+                </div>
+                <div className="tm-w-swatches">
+                  <div className="tm-swatch is-bg">
+                    <span className="hp-lbl">#090909</span>
+                    <small>Canvas</small>
+                  </div>
+                  <div className="tm-swatch is-fg">
+                    <span className="hp-lbl">#F2F2F2</span>
+                    <small>Reading</small>
+                  </div>
+                  <div className="tm-swatch is-red">
+                    <span className="hp-lbl">#E50920</span>
+                    <small>Signal</small>
+                  </div>
+                </div>
+                <div className="tm-w-spec-foot hp-lbl">
+                  <span>Host Grotesk · Martian Mono</span>
+                  <span>WebGL / GLSL</span>
+                </div>
               </div>
               <div className="tm-w-t">
                 <p>{moreItem.blurb}</p>

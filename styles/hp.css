@@ -1024,20 +1024,41 @@ details.tm-w {
   column-gap: var(--tm-g);
   padding: 20px 0 48px;
 }
-.tm-w-pic {
+.tm-w-spec {
   grid-column: 2 / 6;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
+  padding: 20px;
   border-radius: 3px;
   border: 1px solid var(--line-strong);
-  background: var(--surface);
+  background: linear-gradient(155deg, #101012 0%, #09090a 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
 }
-.tm-w-pic img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 16%;
+.tm-w-spec-top,
+.tm-w-spec-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--fg-3);
 }
+.tm-w-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.tm-swatch {
+  padding: 12px 10px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tm-swatch small { font-size: 11px; opacity: .72; }
+.tm-swatch.is-bg { background: #090909; color: #F2F2F2; }
+.tm-swatch.is-fg { background: #F2F2F2; color: #090909; border-color: #F2F2F2; }
+.tm-swatch.is-red { background: #E50920; color: #FFFFFF; border-color: #E50920; }
 .tm-w-t { grid-column: 7 / 12; }
 .tm-w-t > p {
   margin: 0 0 22px;
@@ -1047,19 +1068,36 @@ details.tm-w {
 }
 
 /* ----------------------------------------------------- About (Temrysh) */
+.tm-about-ph {
+  grid-column: 1 / 3;
+  margin: 4px 0 0;
+  align-self: start;
+  width: min(210px, 100%);
+}
+.tm-about-ph figcaption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  color: var(--fg-3);
+}
+.tm-about-copy {
+  grid-column: 3 / 13;
+  min-width: 0;
+}
 .tm-about-big {
-  grid-column: 3 / 12;
+  max-width: 28ch;
   margin: 0;
   font: 400 clamp(24px, 3vw, 44px)/1.18 var(--sans);
   letter-spacing: -.028em;
   color: var(--fg-strong);
 }
 .tm-about-prose {
-  grid-column: 3 / 11;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sp-5) var(--sp-7);
   margin-top: clamp(28px, 3.6vw, 44px);
+  max-width: 82ch;
 }
 .tm-about-prose p {
   margin: 0;
@@ -1274,7 +1312,7 @@ details.tm-w {
   align-items: end;
 }
 .tm-contact-main {
-  grid-column: 1 / 10;
+  grid-column: 1 / -1;
   min-width: 0;
 }
 .tm-contact-note {
@@ -1289,7 +1327,7 @@ details.tm-w {
   flex-direction: column;
   max-width: 100%;
   padding-bottom: 12px;
-  font: 500 clamp(30px, 6.2vw, 108px)/.94 var(--sans);
+  font: 500 clamp(32px, 6.8vw, 118px)/.94 var(--sans);
   letter-spacing: -.042em;
   color: var(--fg-strong);
   overflow-wrap: anywhere;
@@ -1310,12 +1348,6 @@ details.tm-w {
 .tm-mail:focus-visible::after,
 .tm-mail[data-copied]::after { transform: scaleX(1); }
 
-.tm-contact-ph {
-  grid-column: 10 / 13;
-  margin: 0;
-  justify-self: end;
-  width: min(210px, 100%);
-}
 .hp-close-frame {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -1336,13 +1368,6 @@ details.tm-w {
 }
 @media (hover: hover) {
   .hp-close-frame:hover img { transform: scale(1.03); }
-}
-.tm-contact-ph figcaption {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 10px;
-  color: var(--fg-3);
 }
 
 .tm-contact-links {
@@ -1390,8 +1415,8 @@ details.tm-w {
   .tm-plate .tm-fig { grid-column: 5 / 13; }
   .tm-plate.is-flip .tm-txt { grid-column: 9 / 13; }
   .tm-plate.is-flip .tm-fig { grid-column: 1 / 9; }
-  .tm-about-big,
-  .tm-about-prose,
+  .tm-about-ph { grid-column: 1 / 4; }
+  .tm-about-copy { grid-column: 4 / 13; }
   .tm-facts,
   .tm-rec-list,
   .tm-gh-col { grid-column: 1 / -1; }
@@ -1445,8 +1470,10 @@ details.tm-w {
   .tm-w-aw { grid-column: 1 / -1; }
   .tm-w-nm { grid-column: 1 / -1; }
   .tm-w-body { display: block; }
-  .tm-w-pic { margin-bottom: 20px; max-width: 340px; }
+  .tm-w-spec { margin-bottom: 20px; }
 
+  .tm-about-ph { grid-column: 1 / -1; width: 156px; margin-bottom: 24px; }
+  .tm-about-copy { grid-column: 1 / -1; }
   .tm-about-prose { grid-template-columns: 1fr; gap: 16px; }
   .tm-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
   .tm-facts > div:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -1456,9 +1483,6 @@ details.tm-w {
 
   .tm-rec-row { grid-template-columns: 1fr; row-gap: 6px; }
   .tm-rec-dt { text-align: left; }
-
-  .tm-contact-main { grid-column: 1 / -1; }
-  .tm-contact-ph { grid-column: 1 / -1; justify-self: start; margin-top: 32px; width: 160px; }
 }
 
 @media (max-width: 640px) {

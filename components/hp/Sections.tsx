@@ -264,8 +264,6 @@ export function Projects() {
         blurb: portfolioProject.blurb,
         choices: portfolioProject.choices,
         stack: portfolioProject.stack,
-        image: portfolioProject.cover.src,
-        imageAlt: portfolioProject.cover.alt,
         href: portfolioProject.href,
         source: portfolioProject.source,
       }
@@ -298,13 +296,30 @@ export function About() {
 
   return (
     <TemryshSection id="about" title="About" meta={<span>Davao City · UTC+8</span>}>
-      <p className="tm-about-big" data-lit="" data-reveal="">
-        {leadParagraph}
-      </p>
-      <div className="tm-about-prose" data-reveal="">
-        {restParagraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+      <figure className="tm-about-ph" data-reveal="">
+        <div className="hp-close-frame">
+          <Image
+            src="/photos/print-dark.webp"
+            alt="Andrei Sanchez in a black suit"
+            width={896}
+            height={1187}
+            sizes="(max-width: 880px) 156px, 220px"
+          />
+        </div>
+        <figcaption className="hp-lbl">
+          <span className="hp-dot" aria-hidden="true" />
+          <span>Andrei Sanchez</span>
+        </figcaption>
+      </figure>
+      <div className="tm-about-copy">
+        <p className="tm-about-big" data-lit="" data-reveal="">
+          {leadParagraph}
+        </p>
+        <div className="tm-about-prose" data-reveal="">
+          {restParagraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </div>
       <dl className="tm-facts" data-reveal="">
         {facts.map((fact) => (
@@ -468,21 +483,6 @@ export function GetInTouch() {
     >
       <div className="tm-contact-wrap" data-reveal="">
         <TemryshContact email={email} resume={resume} links={socialLinks} footerLine={footerLine} />
-        <figure className="tm-contact-ph">
-          <div className="hp-close-frame">
-            <Image
-              src="/photos/print-dark.webp"
-              alt="Andrei Sanchez in a black suit"
-              width={896}
-              height={1187}
-              sizes="(max-width: 820px) 156px, 210px"
-            />
-          </div>
-          <figcaption className="hp-lbl">
-            <span className="hp-dot" aria-hidden="true" />
-            <span>Davao City · UTC+8</span>
-          </figcaption>
-        </figure>
       </div>
     </TemryshSection>
   );
