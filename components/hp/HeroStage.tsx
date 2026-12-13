@@ -18,14 +18,14 @@ type HeroStageProps = {
 
 const ACTS = [
   { num: "01", label: "LIQUID", target: 0 },
-  { num: "02", label: "PLANET", target: 0.50 },
-  { num: "03", label: "GALAXY", target: 0.96 },
+  { num: "02", label: "SCULPTURE", target: 0.50 },
+  { num: "03", label: "PISCES", target: 0.96 },
 ] as const;
 
 /**
  * 3-Act Monochrome + Crimson (#040405 / #F2F2F2 / #E50920) Hero Stage:
- * 01 LIQUID (Obsidian Bokeh Spheres) -> 02 PLANET (Raymarched Cratered Crescent Planet)
- * -> 03 GALAXY (36,000-Star Volumetric Spiral Galaxy).
+ * 01 LIQUID (~165 Molten Obsidian-Crimson Droplets) -> 02 SCULPTURE (Raymarched 3D Organic Crimson Liquid Sculpture)
+ * -> 03 PISCES (Two Living 3D Translucent Liquid-Glass Pisces Koi Fish).
  */
 export function HeroStage({ email, resume, links }: HeroStageProps) {
   const runwayRef = useRef<HTMLDivElement>(null);
@@ -105,7 +105,7 @@ export function HeroStage({ email, resume, links }: HeroStageProps) {
             </p>
             <p className={beat === 2 ? "hp-hero-ttl is-on" : "hp-hero-ttl"} aria-hidden={beat !== 2}>
               <span>Built to</span>
-              <span>expand</span>
+              <span>move</span>
             </p>
           </div>
 
@@ -154,16 +154,16 @@ export function HeroStage({ email, resume, links }: HeroStageProps) {
             </div>
 
             <div className={beat === 1 ? "hp-note is-on" : "hp-note"} aria-hidden={beat !== 1}>
-              <span className="hp-beat-k hp-lbl">02 · PLANET</span>
+              <span className="hp-beat-k hp-lbl">02 · SCULPTURE</span>
               <p className="hp-stage-bio">
-                Pulling loose ideas into solid architecture — PostgreSQL row-level security, realtime Firebase listeners, and clean TypeScript interfaces. Move your cursor to shift the light across the surface.
+                Pulling loose ideas into living form — PostgreSQL row-level security, realtime Firebase listeners, and clean TypeScript interfaces. Move your cursor to orbit the sculpture or click to surge.
               </p>
             </div>
 
             <div className={beat === 2 ? "hp-note is-on" : "hp-note"} aria-hidden={beat !== 2}>
-              <span className="hp-beat-k hp-lbl">03 · GALAXY</span>
+              <span className="hp-beat-k hp-lbl">03 · PISCES</span>
               <p className="hp-stage-bio">
-                Small components orchestrated into full, living systems — across browsers and Android devices. Scroll down to explore the projects I’ve shipped.
+                Two living systems moving in balance — responsive web interfaces and native Android apps built to feel natural. Move your cursor to guide the pair, or scroll down to explore the projects I’ve shipped.
               </p>
               <div className="hp-stage-acts">
                 <a className="hp-u hp-lbl" href="#projects">
