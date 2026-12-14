@@ -179,7 +179,7 @@ function StackMark({ name }: { name: string }) {
         </svg>
       );
     default:
-      return null;
+      return <span className="tm-stack-dash" aria-hidden="true" />;
   }
 }
 
@@ -307,7 +307,6 @@ export function About() {
           />
         </div>
         <figcaption className="hp-lbl">
-          <span className="hp-dot" aria-hidden="true" />
           <span>Andrei Sanchez</span>
         </figcaption>
       </figure>
@@ -357,15 +356,16 @@ export function Experience() {
             <span className="tm-xp-when hp-lbl">{row.when}</span>
             <span className="tm-xp-title" data-lit="">
               {row.href ? (
-                <Link href={row.href}>
+                <Link className="tm-xp-link" href={row.href}>
                   {row.title} <span className="arw" aria-hidden="true">→</span>
                 </Link>
               ) : (
                 row.title
               )}
             </span>
-            <span className="tm-xp-state hp-lbl">
-              <b>{row.state}</b>
+            <span className={row.state === "live" ? "tm-xp-state is-live hp-lbl" : "tm-xp-state hp-lbl"}>
+              {row.state === "live" && <span className="hp-dot" aria-hidden="true" />}
+              <span>{row.state}</span>
             </span>
             <span className="tm-xp-detail">{row.detail}</span>
           </li>
@@ -378,11 +378,10 @@ export function Experience() {
 
 export function Stack() {
   return (
-    <TemryshSection id="stack" title="Technology stack" meta={<span>04 layers · core highlighted</span>}>
+    <TemryshSection id="stack" title="Technology stack" meta={<span>Core &amp; supporting tools</span>}>
       <div className="tm-stack-grid" data-reveal="">
-        {stackRows.map((group, idx) => (
+        {stackRows.map((group) => (
           <div key={group.label} className="tm-stack-cell">
-            <span className="tm-stack-num hp-lbl">0{idx + 1}</span>
             <h3 className="tm-stack-h3">{group.label}</h3>
             <ul className="tm-stack-list">
               {group.items.map((item) => (
@@ -395,7 +394,6 @@ export function Stack() {
                     <StackMark name={item.name} />
                   </span>
                   <span className="tm-stack-nm">{item.name}</span>
-                  {item.primary && <span className="tm-core-dot" aria-label="Primary tool" />}
                 </li>
               ))}
             </ul>
@@ -414,17 +412,15 @@ export function Certifications() {
           const inner = (
             <>
               <strong data-lit="">{cert.title}</strong>
-              <span className="tm-rec-mid">
-                <span>{cert.issuer}</span>
-                {cert.verify ? (
-                  <span className="tm-rec-v hp-lbl">
+              <span className="tm-rec-issuer">{cert.issuer}</span>
+              <span className="tm-rec-end hp-lbl">
+                {cert.verify && (
+                  <span className="tm-rec-v">
                     Verify <span className="arw-ne" aria-hidden="true">↗</span>
                   </span>
-                ) : (
-                  <span className="tm-rec-done hp-lbl">Completed</span>
                 )}
+                <span className="tm-rec-dt">{cert.date}</span>
               </span>
-              <span className="tm-rec-dt hp-lbl">{cert.date}</span>
             </>
           );
           return cert.verify ? (
@@ -479,7 +475,7 @@ export function GetInTouch() {
       id="contact"
       title="Contact"
       className="tm-contact-sec"
-      meta={<span>Open to internships &amp; freelance</span>}
+      meta={<span>Davao City · UTC+8</span>}
     >
       <div className="tm-contact-wrap" data-reveal="">
         <TemryshContact email={email} resume={resume} links={socialLinks} footerLine={footerLine} />

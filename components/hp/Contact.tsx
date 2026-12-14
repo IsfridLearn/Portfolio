@@ -99,8 +99,13 @@ export function TemryshContact({ email, resume, links, footerLine }: TemryshCont
 
       <div className="tm-contact-links hp-lbl">
         <div className="tm-contact-left">
-          <button type="button" className="tm-copy-inline" onClick={copy}>
-            {state === "copied" ? "Email copied ✓" : state === "failed" ? "Copy unavailable" : "Copy email"}
+          <button
+            type="button"
+            className="tm-copy-inline"
+            data-copied={state === "copied" || undefined}
+            onClick={copy}
+          >
+            {state === "copied" ? "Copied" : state === "failed" ? "Copy unavailable" : "Copy email"}
           </button>
           {links.map((link) => (
             <a key={link.label} href={link.href} target="_blank" rel="noreferrer">

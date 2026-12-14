@@ -186,16 +186,16 @@ function PlateItem({ plate, flip }: { plate: WorkPlateData; flip: boolean }) {
         </details>
 
         <div className="tm-plate-acts hp-lbl">
-          <Link className="hp-u" href={`/work/${plate.id}`}>
+          <Link className="hp-u tm-act-primary" href={`/work/${plate.id}`}>
             Case study <span className="arw" aria-hidden="true">→</span>
           </Link>
           {plate.site && (
-            <a className="hp-u" href={plate.site} target="_blank" rel="noreferrer">
-              Live site <span className="arw-ne" aria-hidden="true">↗</span>
+            <a className="hp-u tm-act-sec" href={plate.site} target="_blank" rel="noreferrer">
+              Live <span className="arw-ne" aria-hidden="true">↗</span>
             </a>
           )}
           {plate.source && (
-            <a className="hp-u" href={plate.source} target="_blank" rel="noreferrer">
+            <a className="hp-u tm-act-sec" href={plate.source} target="_blank" rel="noreferrer">
               GitHub <span className="arw-ne" aria-hidden="true">↗</span>
             </a>
           )}
@@ -273,7 +273,7 @@ function PlateItem({ plate, flip }: { plate: WorkPlateData; flip: boolean }) {
                     <line x1="162" y1="78" x2="238" y2="78" className="tm-d-wire" />
                     <circle cx="200" cy="78" r="3" className="tm-d-dot" />
 
-                    <rect x="238" y="42" width="164" height="72" rx="4" className="tm-d-node is-accent" />
+                    <rect x="238" y="42" width="164" height="72" rx="4" className="tm-d-node" />
                     <text x="320" y="73" textAnchor="middle" className="tm-d-title">
                       IMAGE COMPRESSOR
                     </text>
@@ -281,7 +281,7 @@ function PlateItem({ plate, flip }: { plate: WorkPlateData; flip: boolean }) {
                       On-device scaleDown()
                     </text>
 
-                    <line x1="402" y1="64" x2="478" y2="42" className="tm-d-wire is-red" />
+                    <line x1="402" y1="64" x2="478" y2="42" className="tm-d-wire" />
                     <line x1="402" y1="92" x2="478" y2="116" className="tm-d-wire is-red" />
 
                     <rect x="478" y="14" width="154" height="54" rx="4" className="tm-d-node" />
@@ -304,9 +304,7 @@ function PlateItem({ plate, flip }: { plate: WorkPlateData; flip: boolean }) {
 
                 {plate.categories && (
                   <div className="tm-arch-cats hp-lbl">
-                    {plate.categories.map((cat) => (
-                      <span key={cat}>{cat}</span>
-                    ))}
+                    <span>{plate.categories.join(" · ")}</span>
                   </div>
                 )}
               </div>
@@ -409,20 +407,23 @@ export function WorkPlates({ plates, moreItem }: WorkPlatesProps) {
             <div className="tm-w-body">
               <div className="tm-w-spec" aria-hidden="true">
                 <div className="tm-w-spec-top hp-lbl">
-                  <span>SYSTEM SPEC</span>
-                  <span>03 COLOURS · 03 ACTS</span>
+                  <span>System palette</span>
+                  <span>03 tokens</span>
                 </div>
-                <div className="tm-w-swatches">
-                  <div className="tm-swatch is-bg">
-                    <span className="hp-lbl">#090909</span>
+                <div className="tm-w-swatches hp-lbl">
+                  <div className="tm-swatch">
+                    <i className="tm-chip-sq is-bg" />
+                    <span>#090909</span>
                     <small>Canvas</small>
                   </div>
-                  <div className="tm-swatch is-fg">
-                    <span className="hp-lbl">#F2F2F2</span>
+                  <div className="tm-swatch">
+                    <i className="tm-chip-sq is-fg" />
+                    <span>#F2F2F2</span>
                     <small>Reading</small>
                   </div>
-                  <div className="tm-swatch is-red">
-                    <span className="hp-lbl">#E50920</span>
+                  <div className="tm-swatch">
+                    <i className="tm-chip-sq is-red" />
+                    <span>#E50920</span>
                     <small>Signal</small>
                   </div>
                 </div>
