@@ -2,14 +2,6 @@
 
 import { useActiveSection } from "@/hooks/useActiveSection";
 
-const LINKS = [
-  { id: "projects", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "stack", label: "Stack" },
-  { id: "contact", label: "Contact" },
-];
-
 const IDS = [
   "top",
   "projects",
@@ -25,7 +17,7 @@ const IDS = [
 ];
 
 /**
- * Slim Temrysh-grade top header:
+ * Minimal top wordmark (navigation lives on the right-edge PageRail):
  * Transparent over the 3-act WebGL hero; softly masked backdrop blur once Selected Work enters.
  */
 export function HomeHeader() {
@@ -41,23 +33,6 @@ export function HomeHeader() {
             — Software developer
           </span>
         </a>
-        <nav className="hp-nav" aria-label="Sections">
-          {LINKS.map((link) => {
-            const isActive =
-              current === link.id ||
-              (link.id === "projects" && current.startsWith("plate-"));
-            return (
-              <a
-                key={link.id}
-                className="hp-u"
-                href={`#${link.id}`}
-                aria-current={isActive ? "true" : undefined}
-              >
-                {link.label}
-              </a>
-            );
-          })}
-        </nav>
       </div>
     </header>
   );

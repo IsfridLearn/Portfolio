@@ -100,11 +100,6 @@ html:has(.hp) { scroll-padding-top: calc(var(--bar) + var(--sp-5)); }
   font-size: 10.5px;
   letter-spacing: .08em;
 }
-.hp-nav { display: flex; gap: clamp(16px, 2vw, 28px); }
-.hp-nav a { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); transition: color var(--t-ui) var(--ui); }
-.hp-nav a:hover,
-.hp-nav a[aria-current] { color: var(--fg-strong); }
-.hp-nav a[aria-current]::after { transform: scaleX(1); }
 
 /* --------------------------------------------------- 3-act 3D hero stage */
 /* LOCKED: Stages 01 (Liquid), 02 (Sculpture), 03 (Pisces) preserved intact. */
@@ -171,19 +166,10 @@ html:has(.hp) { scroll-padding-top: calc(var(--bar) + var(--sp-5)); }
 .hp-stage-hud a,
 .hp-stage-hud button { pointer-events: auto; }
 
-.hp-stage-caption {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  letter-spacing: .10em;
-  color: var(--fg-3);
-}
-
 /* Per-line staggered focus-blur headlines */
 .hp-stage-titles {
   position: relative;
-  margin-top: clamp(14px, 2.4vh, 26px);
+  margin-top: clamp(12px, 2.2vh, 22px);
   min-height: 210px;
 }
 .hp-hero-ttl {
@@ -250,7 +236,6 @@ html:has(.hp) { scroll-padding-top: calc(var(--bar) + var(--sp-5)); }
   text-shadow: 0 2px 18px rgb(0 0 0 / .85);
 }
 .hp-stage-bio b { color: var(--fg-strong); font-weight: 500; }
-.hp-stage-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
 .hp-stage-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 14px; }
 .hp-stage-acts .hp-u { color: var(--fg-2); transition: color var(--t-ui) var(--ui); }
 .hp-stage-acts .hp-u:hover { color: var(--fg-strong); }
@@ -271,54 +256,6 @@ html:has(.hp) { scroll-padding-top: calc(var(--bar) + var(--sp-5)); }
 }
 .hp-scroll-cue:hover,
 .hp-scroll-cue.is-end { color: var(--fg-strong); }
-
-/* Hero CTA & chips */
-.hp-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--fg);
-  border-radius: var(--r-sm);
-  background: var(--fg);
-  color: var(--bg);
-  font: 600 13.5px/1 var(--sans);
-  transition: background-color var(--t-ui) var(--ui), color var(--t-ui) var(--ui), border-color var(--t-ui) var(--ui), transform var(--t-fast) var(--o);
-}
-.hp-cta:hover { background: transparent; color: var(--fg-strong); border-color: var(--fg-strong); }
-.hp-cta:active { transform: translateY(1px); }
-
-.hp-chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 29px;
-  padding: 0 9px;
-  margin: 0 1px;
-  border-radius: var(--r-sm);
-  font: 600 14.5px/1 var(--sans);
-  letter-spacing: -.01em;
-  color: var(--fg-strong);
-  vertical-align: middle;
-  white-space: nowrap;
-}
-.hp-chip-btn {
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  cursor: pointer;
-  transition: border-color var(--t-ui) var(--ui), background-color var(--t-ui) var(--ui), transform var(--t-fast) var(--o);
-}
-.hp-chip-btn:active { transform: translateY(1px); }
-.hp-chip-btn::before { content: ""; position: absolute; inset: -8px -2px; }
-.hp-chip-cue { display: inline-block; font: 500 11px/1 var(--mono); color: var(--fg-3); transition: color var(--t-ui) var(--ui), transform var(--t-sweep) var(--o); }
-.hp-chip-btn:hover,
-.hp-chip-btn:focus-visible { border-color: var(--line-hover); background: var(--surface-raised); }
-.hp-chip-btn:hover .hp-chip-cue { color: var(--fg-strong); }
-@media (hover: hover) {
-  .hp-chip-btn:hover .hp-chip-cue { transform: translate(1.5px, -1.5px); }
-}
 
 .hp-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex: none; }
 .hp-ring { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--fg); flex: none; }
@@ -1490,8 +1427,6 @@ details.tm-w {
   .hp-stage-notes { width: calc(100vw - 40px); bottom: 44px; }
   .hp-scroll-cue { bottom: 14px; }
   .hp-me-last { display: none; }
-  .hp-nav { gap: 12px; }
-  .hp-nav a { font-size: 10px; }
   .tm-head { flex-direction: column; gap: 6px; }
   .tm-head-meta { flex-wrap: wrap; gap: 8px 16px; }
   .tm-stack-cell { grid-column: span 12; }

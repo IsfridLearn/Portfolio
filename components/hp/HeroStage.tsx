@@ -1,28 +1,20 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PageRail } from "@/components/hp/PageRail";
-import type { ContactDetails } from "@/types";
 
 const HeroCanvas = dynamic(
   () => import("@/components/hp/HeroCanvas").then((mod) => mod.HeroCanvas),
   { ssr: false },
 );
 
-type HeroStageProps = {
-  email: string;
-  resume: string;
-  links: ContactDetails["links"];
-};
-
 /**
  * 3-Act Monochrome + Crimson (#040405 / #F2F2F2 / #E50920) Hero Stage:
  * 01 LIQUID (~165 Molten Obsidian-Crimson Droplets) -> 02 SCULPTURE (Raymarched 3D Organic Crimson Liquid Sculpture)
  * -> 03 PISCES (Two Living 3D Translucent Liquid-Glass Pisces Koi Fish).
  */
-export function HeroStage({ email, resume, links }: HeroStageProps) {
+export function HeroStage() {
   const runwayRef = useRef<HTMLDivElement>(null);
   const hudRef = useRef<HTMLDivElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
@@ -124,12 +116,6 @@ export function HeroStage({ email, resume, links }: HeroStageProps) {
 
       <div className="hp-stage-sticky">
         <div className="hp-stage-hud" ref={hudRef}>
-          <div className="hp-stage-caption hp-lbl">
-            <span>ANDREI SANCHEZ</span>
-            <span aria-hidden="true">—</span>
-            <span>SOFTWARE DEVELOPER</span>
-          </div>
-
           <div className="hp-stage-titles">
             <h1
               id="hp-name"
@@ -155,42 +141,6 @@ export function HeroStage({ email, resume, links }: HeroStageProps) {
               <p className="hp-stage-bio">
                 Software developer in Davao City. Every product starts as separate ideas in motion — I turn them into real full-stack web apps in <b>Next.js</b> &amp; <b>Supabase</b> and Android apps in <b>Java</b>.
               </p>
-              <div className="hp-stage-chips">
-                <Link className="hp-chip hp-chip-btn" href="/work/isfridia">
-                  <span className="hp-dot" aria-hidden="true" />
-                  <span translate="no">Isfridia</span>
-                  <span className="hp-chip-cue" aria-hidden="true">↗</span>
-                </Link>
-                <Link className="hp-chip hp-chip-btn" href="/work/dabashare">
-                  <span className="hp-dot" aria-hidden="true" />
-                  <span translate="no">DabaShare</span>
-                  <span className="hp-chip-cue" aria-hidden="true">↗</span>
-                </Link>
-                <Link className="hp-chip hp-chip-btn" href="/work/rentdavao">
-                  <span className="hp-ring" aria-hidden="true" />
-                  <span translate="no">RentDavao</span>
-                  <span className="hp-chip-cue" aria-hidden="true">↗</span>
-                </Link>
-              </div>
-              <div className="hp-stage-acts">
-                {email && (
-                  <a className="hp-cta" href="#contact">
-                    Email me
-                  </a>
-                )}
-                {links.map((link) => (
-                  <a key={link.label} className="hp-u hp-lbl" href={link.href} target="_blank" rel="noreferrer">
-                    {link.label} <span className="arw-ne" aria-hidden="true">↗</span>
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                ))}
-                {resume && (
-                  <a className="hp-u hp-lbl" href={resume} target="_blank" rel="noreferrer">
-                    Resume <span className="arw-ne" aria-hidden="true">↗</span>
-                    <span className="sr-only"> (PDF, opens in a new tab)</span>
-                  </a>
-                )}
-              </div>
             </div>
 
             <div className={beat === 1 ? "hp-note is-on" : "hp-note"} aria-hidden={beat !== 1}>
