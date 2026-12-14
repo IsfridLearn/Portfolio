@@ -155,11 +155,6 @@ export function HeroStage() {
               <p className="hp-stage-bio">
                 Two living systems moving in balance — responsive web interfaces and native Android apps built to feel natural. Move your cursor to guide the pair, or scroll down to explore the projects I’ve shipped.
               </p>
-              <div className="hp-stage-acts">
-                <a className="hp-u hp-lbl" href="#projects">
-                  Selected work <span className="arw-d" aria-hidden="true">↓</span>
-                </a>
-              </div>
             </div>
           </div>
 

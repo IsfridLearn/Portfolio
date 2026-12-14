@@ -1,47 +1,57 @@
 import { useEffect, useState } from "react";
 
 /**
- * Returns the id of the section currently in view, with a bottom-of-page fallback so short
- * closing sections (such as #contact) always highlight when scrolled to the bottom.
- * Scroll checks are rAF-throttled to avoid synchronous layout reads per scroll pixel.
- * `sectionIds` must be a stable array, such as a module-level constant.
+ * Deterministic scroll-spy for section & nested-plate navigation:
+ * - Resolves the deepest/latest tracked element whose top has crossed 32% of the viewport,
+ *   working identically when scrolling downward or upward (including nested #projects > #plate-*).
+ * - Preserves top-of-page and bottom-of-page fallbacks so short closing sections always highlight.
+ * - Uses one rAF-throttled passive scroll/resize listener (zero synchronous layout reads per pixel).
  */
 export function useActiveSection(sectionIds: string[]): string {
-  const [activeId, setActiveId] = useState(sectionIds[0]);
+  const [activeId, setActiveId] = useState(sectionIds[0] ?? "");
 
   useEffect(() => {
+    if (sectionIds.length === 0) return;
+    const firstId = sectionIds[0];
     const lastId = sectionIds[sectionIds.length - 1];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
-        }
-      },
-      { rootMargin: "-20% 0px -60% 0px" },
-    );
-
-    for (const id of sectionIds) {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    }
 
     let raf = 0;
-    const onScroll = () => {
-      if (raf) return;
-      raf = window.requestAnimationFrame(() => {
-        raf = 0;
-        if (window.scrollY <= 8) {
-          setActiveId(sectionIds[0]);
-        } else if (lastId && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
-          setActiveId(lastId);
+    const update = () => {
+      raf = 0;
+      if (window.scrollY <= 8) {
+        setActiveId((prev) => (prev === firstId ? prev : firstId));
+        return;
+      }
+
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+        setActiveId((prev) => (prev === lastId ? prev : lastId));
+        return;
+      }
+
+      const triggerY = window.innerHeight * 0.32;
+      let next = firstId;
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) {
+          next = id;
         }
-      });
+      }
+
+      setActiveId((prev) => (prev === next ? prev : next));
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const schedule = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
       if (raf) window.cancelAnimationFrame(raf);
     };
   }, [sectionIds]);

@@ -1,28 +1,38 @@
 "use client";
 
-import { useActiveSection } from "@/hooks/useActiveSection";
-
-const IDS = [
-  "top",
-  "projects",
-  "plate-isfridia",
-  "plate-dabashare",
-  "plate-rentdavao",
-  "about",
-  "experience",
-  "stack",
-  "certifications",
-  "github",
-  "contact",
-];
+import { useEffect, useState } from "react";
 
 /**
  * Minimal top wordmark (navigation lives on the right-edge PageRail):
- * Transparent over the 3-act WebGL hero; softly masked backdrop blur once Selected Work enters.
+ * Transparent over the 3-act WebGL hero; softly masked backdrop blur once Selected Work rises,
+ * and cleanly reverses immediately when scrolling back up into Pisces.
  */
 export function HomeHeader() {
-  const current = useActiveSection(IDS);
-  const pastHero = current !== "top";
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
+      const projects = document.getElementById("projects");
+      const next = projects
+        ? projects.getBoundingClientRect().top <= window.innerHeight * 0.42
+        : window.scrollY > 24;
+      setPastHero((prev) => (prev === next ? prev : next));
+    };
+    const schedule = () => {
+      if (!raf) raf = window.requestAnimationFrame(sync);
+    };
+
+    sync();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
     <header className="hp-hd" data-solid={pastHero || undefined}>

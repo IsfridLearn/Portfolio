@@ -1159,9 +1159,11 @@ export function HeroCanvas({ progressRef, exitProgressRef, visibleRef }: HeroCan
     let pulseAge = 99;
     const ptr = { tx: 0.12, ty: 0.02, x: 0.12, y: 0.02, active: false, idle: 99 };
     const onPointerMove = (e: PointerEvent) => {
-      const r = host.getBoundingClientRect();
-      ptr.tx = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
-      ptr.ty = -(((e.clientY - r.top) / Math.max(1, r.height)) * 2 - 1);
+      if (!visibleRef.current) return;
+      const w = Math.max(1, window.innerWidth);
+      const h = Math.max(1, window.innerHeight);
+      ptr.tx = (e.clientX / w) * 2 - 1;
+      ptr.ty = -((e.clientY / h) * 2 - 1);
       ptr.active = true;
       ptr.idle = 0;
     };
@@ -1171,29 +1173,23 @@ export function HeroCanvas({ progressRef, exitProgressRef, visibleRef }: HeroCan
       ptr.ty = 0.02;
     };
     const onPointerDown = (e: PointerEvent) => {
+      if (!visibleRef.current || (exitProgressRef.current ?? 0) > 0.35 || reducedMotion) return;
       const targetEl = e.target as HTMLElement | null;
-      if (targetEl && targetEl.closest("a, button")) return;
-      if (reducedMotion) return;
+      if (targetEl && targetEl.closest("a, button, summary")) return;
 
       pulseAge = 0;
 
       if (dropletMesh.visible) {
-        const r = host.getBoundingClientRect();
-        if (
-          e.clientX >= r.left &&
-          e.clientX <= r.right &&
-          e.clientY >= r.top &&
-          e.clientY <= r.bottom
-        ) {
-          const nx = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
-          const ny = -(((e.clientY - r.top) / Math.max(1, r.height)) * 2 - 1);
-          const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
-          const halfW = halfH * camera.aspect;
-          clickRipple.x = nx * halfW * 0.85 + 0.28;
-          clickRipple.y = ny * halfH * 0.85 + 0.08;
-          clickRipple.age = 0;
-          clickRipple.active = true;
-        }
+        const w = Math.max(1, window.innerWidth);
+        const h = Math.max(1, window.innerHeight);
+        const nx = (e.clientX / w) * 2 - 1;
+        const ny = -((e.clientY / h) * 2 - 1);
+        const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
+        const halfW = halfH * camera.aspect;
+        clickRipple.x = nx * halfW * 0.85 + 0.28;
+        clickRipple.y = ny * halfH * 0.85 + 0.08;
+        clickRipple.age = 0;
+        clickRipple.active = true;
       }
     };
     window.addEventListener("pointermove", onPointerMove, { passive: true });

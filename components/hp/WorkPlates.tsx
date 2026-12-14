@@ -248,7 +248,8 @@ function PlateItem({ plate, flip }: { plate: WorkPlateData; flip: boolean }) {
 
                 <div className="tm-arch-center">
                   <div className="tm-arch-id">
-                    <Image src={plate.logo} alt={`${plate.title} mark`} width={48} height={48} />
+                    {/* eslint-disable-next-line @next/next/no-img-element -- local SVG brand mark (outside /photos image optimizer pattern) */}
+                    <img src={plate.logo} alt={`${plate.title} mark`} width={44} height={44} loading="lazy" />
                     <div>
                       <strong translate="no">RentDavao</strong>
                       <span className="hp-lbl">Davao City peer-to-peer rental marketplace</span>
@@ -340,14 +341,17 @@ function PlateItem({ plate, flip }: { plate: WorkPlateData; flip: boolean }) {
             })}
           </svg>
 
-          {/* Side margin callout annotations (hover highlights matching SVG leader in #E50920) */}
+          {/* Side margin callout annotations (hover/focus highlights matching SVG leader in #E50920) */}
           {plate.callouts.map((c, idx) => (
             <div
               key={c.title}
+              tabIndex={0}
               className={hotCall === idx ? "tm-call is-hot" : "tm-call"}
               style={{ top: `${c.top}%`, ["--i" as string]: idx }}
               onMouseEnter={() => setHotCall(idx)}
               onMouseLeave={() => setHotCall(null)}
+              onFocus={() => setHotCall(idx)}
+              onBlur={() => setHotCall(null)}
             >
               <span className="tm-call-n hp-lbl" aria-hidden="true">
                 0{idx + 1}

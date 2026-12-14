@@ -56,11 +56,18 @@ export function PageEffects() {
       if (!raf) raf = window.requestAnimationFrame(flush);
     };
 
+    const onScroll = () => {
+      if (px < -500) return;
+      if (!raf) raf = window.requestAnimationFrame(flush);
+    };
+
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("mouseleave", onLeave, { passive: true });
     return () => {
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("mouseleave", onLeave);
       if (raf) window.cancelAnimationFrame(raf);
     };
