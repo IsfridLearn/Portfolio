@@ -29,19 +29,24 @@
   --red: #E50920;
   --red-text: #FF6B78; /* 6.8:1 on #111111 for small syntax/status labels */
 
-  /* Typography */
+  /* Typography — Host Grotesk (editorial display & prose) + Martian Mono (condensed labels & code) */
   --sans: var(--hp-sans), "Helvetica Neue", Arial, sans-serif;
   --display: var(--hp-sans), "Helvetica Neue", Arial, sans-serif;
   --mono: var(--hp-mono), ui-monospace, Consolas, monospace;
 
-  --text-display: clamp(40px, 6.2vw, 60px);
-  --text-h1: clamp(34px, 5.4vw, 50px);
-  --text-h2: clamp(21px, 2.5vw, 24px);
-  --text-h3: 16.5px;
-  --text-lead: clamp(17px, 2vw, 19.5px);
-  --text-body: 15.5px;
-  --text-sm: 14px;
-  --text-meta: 12px;
+  /* Intentional role scale (desktop-to-mobile responsive, tracking floored at -0.034em) */
+  --text-display: clamp(44px, 6.6vw, 96px);
+  --text-h1: clamp(32px, 4.6vw, 50px);
+  --text-h2: clamp(22px, 2.4vw, 28px);
+  --text-h3: clamp(18px, 1.55vw, 22px);
+  --text-lead: clamp(17px, 1.7vw, 19.5px);
+  --text-body: 1rem; /* 16px readable floor on dark surfaces */
+  --text-sm: 14.5px;
+  --text-meta: 11px;
+
+  /* Mono optical width presets (uses Martian Mono variable wdth axis) */
+  --mono-wdth-label: "wdth" 90;
+  --mono-wdth-code: "wdth" 88;
 
   /* Spacing Scale (4/8 grid + intentional asymmetric section rhythm) */
   --sp-1: 4px;
@@ -115,8 +120,11 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 400 var(--text-body)/1.65 var(--sans);
+  font: 400 var(--text-body)/1.68 var(--sans);
+  letter-spacing: .005em;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 .site { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-x: clip; }
@@ -143,8 +151,10 @@ b, strong { font-weight: 600; color: var(--fg-strong); }
 
 /* ------------------------------------------------------------- typography */
 .t-meta {
-  font: 500 var(--text-meta)/1.45 var(--mono);
-  letter-spacing: .01em;
+  font: 500 11.5px/1.45 var(--mono);
+  letter-spacing: .04em;
+  font-variation-settings: var(--mono-wdth-label);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ----------------------------------------- shared interactive primitives */
@@ -257,15 +267,17 @@ b, strong { font-weight: 600; color: var(--fg-strong); }
   margin: 0 0 var(--sp-4);
   max-width: 54ch;
   font-size: var(--text-body);
+  line-height: 1.66;
   color: var(--fg-2);
+  text-wrap: pretty;
 }
 .hp-mail {
   position: relative;
   display: inline-block;
   max-width: 100%;
   padding-bottom: 6px;
-  font: 600 clamp(22px, 5.2vw, 42px)/1.12 var(--sans);
-  letter-spacing: -.03em;
+  font: 500 clamp(22px, 4.6vw, 40px)/1.12 var(--sans);
+  letter-spacing: -.028em;
   color: var(--fg-strong);
   text-decoration: none;
   overflow-wrap: anywhere;

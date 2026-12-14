@@ -3,17 +3,19 @@ import { Host_Grotesk, Martian_Mono } from "next/font/google";
 import { pageMetadata, siteUrl } from "@/data/site";
 import "./globals.css";
 
-// One text face and one mono across the whole site, keeping Martian Mono's width axis for code.
+// One text face (400/500/600 only — no unused weights) and one variable mono with condensed width axis.
 const sans = Host_Grotesk({
   variable: "--hp-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 const mono = Martian_Mono({
   variable: "--hp-mono",
   subsets: ["latin"],
   axes: ["wdth"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
