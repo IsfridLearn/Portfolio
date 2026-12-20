@@ -160,56 +160,6 @@ function StackMark({ name }: { name: string }) {
           <path d="M7 8v8M9 6h3a5 5 0 0 1 5 4" />
         </svg>
       );
-    case "HTML":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M8 7 3 12l5 5M16 7l5 5-5 5M13.5 5.5l-3 13" />
-        </svg>
-      );
-    case "CSS":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M4 5h16l-1.6 13L12 20l-6.4-2L4 5Z" />
-          <path d="M8 9.5h8l-.6 5-3.4 1-3.4-1" />
-        </svg>
-      );
-    case "Tailwind CSS":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M4 10c1.4-2.8 3.6-3.8 6.4-2.6 1.5.7 2.4 2.1 4 2.6 1.8.6 3.5-.2 5.6-2.4" />
-          <path d="M4 16c1.4-2.8 3.6-3.8 6.4-2.6 1.5.7 2.4 2.1 4 2.6 1.8.6 3.5-.2 5.6-2.4" />
-        </svg>
-      );
-    case "Zod":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 3 4.5 6.5V12c0 4.6 3.2 7.8 7.5 9 4.3-1.2 7.5-4.4 7.5-9V6.5L12 3Z" />
-          <path d="m9 12 2 2 4-4" />
-        </svg>
-      );
-    case "VS Code":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M16 4 20 6v12l-4 2-9-8 9-8Z" />
-          <path d="M4 9.5 16 18M4 14.5 16 6" />
-        </svg>
-      );
-    case "Android Studio":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M6 14a6 6 0 0 1 12 0v3H6v-3Z" />
-          <path d="m8.5 8.5-1.5-2.5M15.5 8.5 17 6" />
-          <circle cx="9.8" cy="13.5" r=".7" fill="currentColor" stroke="none" />
-          <circle cx="14.2" cy="13.5" r=".7" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "Vitest":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M5 5.5 12 19l7-13.5" />
-          <path d="m9.5 10.5 2.5 4.5 4-7" />
-        </svg>
-      );
     default:
       return <span className="tm-stack-dash" aria-hidden="true" />;
   }
@@ -324,7 +274,7 @@ export function Projects() {
 }
 
 export function About() {
-  const resume = contact.resume.trim();
+  const [leadParagraph, ...restParagraphs] = about.summary;
   const facts = [
     ...about.facts,
     { label: "Shipped", value: `${projects.filter((p) => p.label === "Live").length} live · 1 in dev` },
@@ -333,70 +283,43 @@ export function About() {
   return (
     <TemryshSection id="about" title="About" meta={<span>Davao City · UTC+8</span>}>
       <figure className="tm-about-ph" data-reveal="">
-        <span className="tm-about-tag hp-lbl">/ Identity · Andrei Sanchez</span>
         <div className="hp-close-frame">
           <Image
             src="/photos/print-dark.webp"
             alt="Andrei Sanchez in a black suit"
             width={896}
             height={1187}
-            sizes="(max-width: 880px) 240px, 460px"
+            sizes="(max-width: 880px) 156px, 220px"
           />
         </div>
-        <figcaption className="tm-about-cap hp-lbl">
-          <span>
-            <small>Location</small>
-            <b>Davao City, PH</b>
-          </span>
-          <span>
-            <small>Status</small>
-            <b className="tm-about-avail">
-              <span className="hp-dot" aria-hidden="true" />
-              Open to work
-            </b>
-          </span>
+        <figcaption className="hp-lbl">
+          <span>Andrei Sanchez</span>
         </figcaption>
       </figure>
-
       <div className="tm-about-copy">
         <p className="tm-about-big" data-lit="" data-reveal="">
-          {about.headline}
+          {leadParagraph}
         </p>
-
         <div className="tm-about-prose" data-reveal="">
-          {about.summary.map((paragraph) => (
+          {restParagraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-
-        <dl className="tm-facts" data-reveal="">
-          {facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="hp-lbl">{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        {resume && (
-          <div className="tm-about-act" data-reveal="">
-            <a className="hp-u hp-lbl" href={resume} target="_blank" rel="noreferrer">
-              Download resume <span className="arw-ne" aria-hidden="true">↗</span>
-              <span className="sr-only"> (PDF, opens in a new tab)</span>
-            </a>
-          </div>
-        )}
       </div>
+      <dl className="tm-facts" data-reveal="">
+        {facts.map((fact) => (
+          <div key={fact.label}>
+            <dt className="hp-lbl">{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
     </TemryshSection>
   );
 }
 
 export function Experience() {
   const resume = contact.resume.trim();
-  const educationRows = timeline.filter((row) => row.kind === "education");
-  const experienceRows = timeline.filter((row) => row.kind === "experience");
-  const milestoneRows = timeline.filter((row) => row.kind === "milestone");
-
   return (
     <TemryshSection
       id="experience"
@@ -413,115 +336,50 @@ export function Experience() {
         </>
       }
     >
-      {/* Clear 2-column Education vs. Experience editorial split (LUIQUE / Experience. / Education.) */}
-      <div className="tm-xp-split" data-reveal="">
-        <div className="tm-xp-group">
-          <h3 className="tm-xp-sub">Education</h3>
-          <ol className="tm-xp-cards">
-            {educationRows.map((row) => (
-              <li key={`${row.when}-${row.title}`} className="tm-xp-entry">
-                <div className="tm-xp-entry-top">
-                  <strong>{row.title}</strong>
-                  <span className="hp-lbl">{row.when}</span>
-                </div>
-                <div className="tm-xp-entry-meta">
-                  <span>{row.detail}</span>
-                  <span className="hp-lbl">{row.state}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <div className="tm-xp-group">
-          <h3 className="tm-xp-sub">Experience</h3>
-          <ol className="tm-xp-cards">
-            {experienceRows.map((row) => (
-              <li key={`${row.when}-${row.title}`} className="tm-xp-entry">
-                <div className="tm-xp-entry-top">
-                  <strong>{row.title}</strong>
-                  <span className="hp-lbl">{row.when}</span>
-                </div>
-                <div className="tm-xp-entry-meta">
-                  <span>{row.detail}</span>
-                  <span className="hp-lbl">{row.state}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-
-      {/* Vertical hairline software build timeline (My Professional Experiences rail + aligned dates) */}
-      <div className="tm-tl-wrap" data-reveal="">
-        <div className="tm-tl-head hp-lbl">
-          <span>Software milestones</span>
-          <span>0{milestoneRows.length} builds · GitHub dates</span>
-        </div>
-
-        <ol className="tm-tl-list">
-          {milestoneRows.map((row) => {
-            const isLive = row.state === "live";
-            return (
-              <li key={`${row.when}-${row.title}`} className="tm-tl-row">
-                <span className={isLive ? "tm-tl-node is-live" : "tm-tl-node"} aria-hidden="true" />
-                <span className="tm-tl-title" data-lit="">
-                  {row.href ? (
-                    <Link className="tm-xp-link" href={row.href}>
-                      {row.title} <span className="arw" aria-hidden="true">→</span>
-                    </Link>
-                  ) : (
-                    row.title
-                  )}
-                </span>
-                <span className={isLive ? "tm-tl-state is-live hp-lbl" : "tm-tl-state hp-lbl"}>
-                  {row.state}
-                </span>
-                <span className="tm-tl-detail">{row.detail}</span>
-                <span className="tm-tl-when hp-lbl">{row.when}</span>
-              </li>
-            );
-          })}
-        </ol>
-        <p className="tm-fine hp-lbl">Project dates are when each repository was created on GitHub.</p>
-      </div>
+      <ol className="tm-xp-rows" data-reveal="">
+        {timeline.map((row) => (
+          <li key={`${row.when}-${row.title}`} className="tm-xp-row">
+            <span className="tm-xp-when hp-lbl">{row.when}</span>
+            <span className="tm-xp-title" data-lit="">
+              {row.href ? (
+                <Link className="tm-xp-link" href={row.href}>
+                  {row.title} <span className="arw" aria-hidden="true">→</span>
+                </Link>
+              ) : (
+                row.title
+              )}
+            </span>
+            <span className={row.state === "live" ? "tm-xp-state is-live hp-lbl" : "tm-xp-state hp-lbl"}>
+              {row.state === "live" && <span className="hp-dot" aria-hidden="true" />}
+              <span>{row.state}</span>
+            </span>
+            <span className="tm-xp-detail">{row.detail}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="tm-fine hp-lbl">Project dates are when each repository was created on GitHub.</p>
     </TemryshSection>
   );
 }
 
 export function Stack() {
   return (
-    <TemryshSection
-      id="stack"
-      title="Technology stack"
-      meta={
-        <span className="tm-st-legend">
-          <span className="hp-dot" aria-hidden="true" />
-          Core stack · 0{stackRows.length} layers
-        </span>
-      }
-    >
-      {/* Tinloof horizontal hairline architecture: indexed category + description left, monochrome icon matrix right */}
-      <div className="tm-st-rows" data-reveal="">
-        {stackRows.map((group, idx) => (
-          <div key={group.label} className="tm-st-row">
-            <span className="tm-st-num hp-lbl">0{idx + 1}.</span>
-            <div className="tm-st-head">
-              <h3 className="tm-st-h3">{group.label}</h3>
-              <p className="tm-st-note">{group.note}</p>
-            </div>
-            <ul className="tm-st-items">
+    <TemryshSection id="stack" title="Technology stack" meta={<span>Core &amp; supporting tools</span>}>
+      <div className="tm-stack-grid" data-reveal="">
+        {stackRows.map((group) => (
+          <div key={group.label} className="tm-stack-cell">
+            <h3 className="tm-stack-h3">{group.label}</h3>
+            <ul className="tm-stack-list">
               {group.items.map((item) => (
                 <li
                   key={item.name}
-                  className={item.primary ? "tm-st-item is-core" : "tm-st-item"}
+                  className={item.primary ? "tm-stack-item is-core" : "tm-stack-item"}
                   translate="no"
                 >
                   <span className="tm-stack-ic">
                     <StackMark name={item.name} />
                   </span>
                   <span className="tm-stack-nm">{item.name}</span>
-                  {item.primary && <span className="tm-st-core" aria-label="Core technology" />}
                 </li>
               ))}
             </ul>
