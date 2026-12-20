@@ -147,13 +147,30 @@
   color: var(--fg-strong);
   text-wrap: balance;
 }
-.ch-sub { margin: var(--sp-2) 0 0; max-width: 58ch; color: var(--fg-3); font-size: 15px; line-height: 1.56; text-wrap: pretty; }
+.ch-sub { margin: var(--sp-2) 0 0; max-width: 58ch; color: var(--fg-3); font-size: 14.5px; line-height: 1.56; text-wrap: pretty; }
 .ch-body { min-width: 0; }
 .ch-lead { margin: 0; max-width: 60ch; font: 400 var(--text-lead)/1.56 var(--sans); color: var(--fg-strong); text-wrap: pretty; }
 .out-time { margin: var(--sp-3) 0 0; color: var(--fg-3); }
 
+@media (min-width: 900px) {
+  .ch {
+    display: grid;
+    grid-template-columns: minmax(0, 224px) minmax(0, 1fr);
+    column-gap: var(--sp-7);
+    align-items: start;
+  }
+  .ch-head {
+    position: sticky;
+    top: calc(var(--bar) + var(--sp-5));
+    margin-bottom: 0;
+  }
+  .ch-sub { max-width: 24ch; }
+  .ch-body > .blk:first-child { margin-top: 0; }
+  .ch-body > .dec:first-child { padding-top: 0; border-top: 0; }
+}
+
 .notes { margin: var(--sp-6) 0 0; border-top: 1px solid var(--line); }
-.notes > div { display: grid; grid-template-columns: minmax(0, 152px) minmax(0, 1fr); gap: 6px var(--sp-5); padding: 14px 0; border-bottom: 1px solid var(--line); }
+.notes > div { display: grid; grid-template-columns: minmax(0, 148px) minmax(0, 1fr); gap: 6px var(--sp-5); padding: 14px 0; border-bottom: 1px solid var(--line); }
 .notes dt { padding-top: 2px; color: var(--fg-3); }
 .notes dd { margin: 0; max-width: var(--measure); color: var(--body); font-size: var(--text-body); line-height: 1.7; text-wrap: pretty; }
 
@@ -163,8 +180,8 @@
 .prose p + p, .prose .ledger + p, .prose p + .ledger, .prose .flow + p { margin-top: 14px; }
 
 .ledger { margin: 0; padding: 0; list-style: none; counter-reset: led; border-top: 1px solid var(--line); }
-.ledger li { position: relative; max-width: 68ch; padding: 12px 0 12px 24px; border-bottom: 1px solid var(--line); color: var(--body); font-size: 15px; line-height: 1.62; text-wrap: pretty; counter-increment: led; }
-.ledger li::before { content: ""; position: absolute; left: 4px; top: 1.25em; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+.ledger li { position: relative; max-width: var(--measure-body); padding: 13px 0 13px 24px; border-bottom: 1px solid var(--line); color: var(--body); font-size: var(--text-body); line-height: 1.66; text-wrap: pretty; counter-increment: led; }
+.ledger li::before { content: ""; position: absolute; left: 4px; top: 1.3em; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
 ol.ledger li { padding-left: 34px; }
 ol.ledger li::before { content: counter(led, decimal-leading-zero); top: 14px; left: 0; width: auto; height: auto; border-radius: 0; background: none; color: var(--fg-3); font: 500 var(--text-meta)/1.4 var(--mono); font-variation-settings: var(--mono-wdth-label); font-variant-numeric: tabular-nums; }
 
@@ -220,14 +237,14 @@ ol.ledger li::before { content: counter(led, decimal-leading-zero); top: 14px; l
 .dec-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
 .dec-cols .t-meta { margin: 0 0 var(--sp-2); color: var(--fg-3); }
 .dec-cols .t-meta b { color: var(--red-text); font-weight: 500; }
-.dec-cols p:not(.t-meta) { margin: 0; color: var(--body); font-size: var(--text-sm); line-height: 1.64; text-wrap: pretty; }
+.dec-cols p:not(.t-meta) { margin: 0; color: var(--body); font-size: 15px; line-height: 1.66; text-wrap: pretty; }
 .dec-call p:not(.t-meta) { color: var(--fg-strong); }
 .dec .fig { margin-top: var(--sp-5); }
 
 .spec { margin: 0; border-top: 1px solid var(--line); }
-.spec > div { display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr); gap: 6px var(--sp-5); padding: 14px 0; border-bottom: 1px solid var(--line); }
+.spec > div { display: grid; grid-template-columns: minmax(0, 172px) minmax(0, 1fr); gap: 6px var(--sp-5); padding: 14px 0; border-bottom: 1px solid var(--line); }
 .spec dt { font: 500 15px/1.35 var(--sans); color: var(--fg-strong); }
-.spec dd { margin: 0; max-width: var(--measure); color: var(--body); font-size: var(--text-sm); line-height: 1.64; text-wrap: pretty; }
+.spec dd { margin: 0; max-width: var(--measure); color: var(--body); font-size: 15px; line-height: 1.66; text-wrap: pretty; }
 
 .code { margin: var(--sp-7) 0 0; }
 .code figcaption { margin-bottom: 10px; color: var(--fg-3); }
@@ -291,10 +308,10 @@ ol.ledger li::before { content: counter(led, decimal-leading-zero); top: 14px; l
 .index-list > li:nth-child(4) { animation-delay: calc(var(--stagger) * 4); }
 .index-row {
   display: grid;
-  grid-template-columns: 204px minmax(0, 1fr) auto;
-  gap: var(--sp-4) var(--sp-5);
+  grid-template-columns: 224px minmax(0, 1fr) auto;
+  gap: var(--sp-4) var(--sp-6);
   align-items: start;
-  padding: 26px 0;
+  padding: 28px 0;
   border-bottom: 1px solid var(--line);
   color: var(--fg);
   text-decoration: none;
@@ -333,8 +350,8 @@ ol.ledger li::before { content: counter(led, decimal-leading-zero); top: 14px; l
 .index-name { font: 500 clamp(20px, 2.2vw, 24px)/1.2 var(--sans); letter-spacing: -.02em; color: var(--fg-strong); transition: color var(--t-ui) var(--ui), transform var(--t-sweep) var(--o); }
 .index-meta { color: var(--fg-3); }
 .index-meta b { color: var(--fg); font-weight: 500; }
-.index-blurb { margin: 8px 0 0; max-width: 60ch; color: var(--body); font-size: var(--text-sm); line-height: 1.62; text-wrap: pretty; }
-.index-call { margin: 8px 0 0; max-width: 60ch; color: var(--fg-3); font-size: var(--text-caption); line-height: 1.54; text-wrap: pretty; }
+.index-blurb { margin: 8px 0 0; max-width: 60ch; color: var(--body); font-size: 15px; line-height: 1.64; text-wrap: pretty; }
+.index-call { margin: 6px 0 0; max-width: 60ch; color: var(--fg-3); font-size: var(--text-caption); line-height: 1.54; text-wrap: pretty; }
 .index-stack { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; color: var(--fg-3); }
 .index-stack span + span::before { content: "·"; margin-right: 12px; color: var(--dim); }
 .index-go { align-self: center; color: var(--red); font-size: 20px; transition: transform var(--t-sweep) var(--o); }

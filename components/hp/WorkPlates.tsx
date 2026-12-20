@@ -320,11 +320,11 @@ function PlateItem({ plate, flip }: { plate: WorkPlateData; flip: boolean }) {
             aria-hidden="true"
           >
             {plate.callouts.map((c, idx) => {
-              const ax = flip ? 240 + c.x * 7.6 : c.x * 7.6;
+              const ax = flip ? 270 + c.x * 7.3 : c.x * 7.3;
               const ay = c.y * 6.25;
               const ly = c.top * 6.25 + 14;
-              const elbowX = flip ? 222 : 778;
-              const endX = flip ? 204 : 796;
+              const elbowX = flip ? 252 : 748;
+              const endX = flip ? 236 : 764;
               const d = `M ${ax.toFixed(1)} ${ay.toFixed(1)} L ${elbowX} ${ay.toFixed(1)} L ${elbowX} ${ly.toFixed(1)} L ${endX} ${ly.toFixed(1)}`;
               const isHot = hotCall === idx;
               const isDim = hotCall !== null && !isHot;

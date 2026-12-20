@@ -70,6 +70,7 @@
   --sp-9: 88px;
   --sp-10: 104px;
   --sec-gap: clamp(72px, 9.5vw, 136px);
+  --sec-gap-sm: clamp(52px, 6.4vw, 88px);
   --head-gap: clamp(32px, 4.2vw, 56px);
 
   /* 8. Architectural Radii (crisp 0–2px edges; pill reserved strictly for floating mobile control) */
@@ -82,7 +83,7 @@
 
   /* 9. Grid Containers & Horizontal Margins */
   --container-editorial: 1440px;
-  --container-reading: 860px;
+  --container-reading: 960px;
   --frame: var(--container-reading);
   --gutter: clamp(18px, 2.2vw, 28px);
   --gut: var(--gutter);
