@@ -119,6 +119,7 @@ create policy "Users add own bookmarks"
 ];
 
 export type TimelineRow = {
+  kind: "education" | "experience" | "milestone";
   when: string;
   title: string;
   /** Linked when there is a case study. */
@@ -128,24 +129,25 @@ export type TimelineRow = {
 };
 
 export const timeline: TimelineRow[] = [
-  { when: "2025–2029", title: "BS Information Technology", state: "second year", detail: "Holy Cross of Davao College" },
-  { when: "Nov 2026", title: "Isfridia", href: "/work/isfridia", state: "live", detail: "Next.js, Supabase · built solo" },
-  { when: "Nov 2026", title: "RentDavao", href: "/work/rentdavao", state: "in development", detail: "Java, Firebase · built solo" },
-  { when: "Oct 2026", title: "This portfolio", href: "/work/portfolio", state: "live", detail: "Next.js, TypeScript" },
-  { when: "May 2026", title: "DabaShare", href: "/work/dabashare", state: "live", detail: "HCI class project, rebuilt in Next.js" },
-  { when: "3 weeks", title: "ICT Office Intern", state: "on-the-job training", detail: "Jose Maria College" },
+  { kind: "education", when: "2025–2029", title: "BS Information Technology", state: "second year", detail: "Holy Cross of Davao College" },
+  { kind: "milestone", when: "Nov 2026", title: "Isfridia", href: "/work/isfridia", state: "live", detail: "Next.js, Supabase · built solo" },
+  { kind: "milestone", when: "Nov 2026", title: "RentDavao", href: "/work/rentdavao", state: "in development", detail: "Java, Firebase · built solo" },
+  { kind: "milestone", when: "Oct 2026", title: "This portfolio", href: "/work/portfolio", state: "live", detail: "Next.js, TypeScript" },
+  { kind: "milestone", when: "May 2026", title: "DabaShare", href: "/work/dabashare", state: "live", detail: "HCI class project, rebuilt in Next.js" },
+  { kind: "experience", when: "3 weeks", title: "ICT Office Intern", state: "on-the-job training", detail: "Jose Maria College" },
 ];
 
 export type AboutFacts = {
+  headline: string;
   summary: string[];
   facts: Array<{ label: string; value: string }>;
 };
 
 export const about: AboutFacts = {
+  headline: "Building full-stack web & Android software with structure and restraint.",
   summary: [
-    "I'm Andrei Sanchez, a second-year BS Information Technology student at Holy Cross of Davao College in Davao City. Most of what I know comes from building full applications end to end—shipping Isfridia and DabaShare live on the web, and currently building RentDavao for Android.",
-    "I care about both how software works underneath and how it feels to use. A strong interest in visual design keeps me focused on typography, spacing and restraint, while working through databases, sign-in and row-level security taught me to plan structure and access rules before styling the screens.",
-    "Right now I'm focused on finishing RentDavao's core Android and Firebase flows, sharpening my backend and testing fundamentals in Next.js and PostgreSQL, and looking for an internship or client project where I can contribute to real production software.",
+    "I'm Andrei Sanchez, a second-year BS Information Technology student at Holy Cross of Davao College in Davao City. I build complete applications end to end—shipping Isfridia and DabaShare live on the web with Next.js and Supabase, and building RentDavao for Android in Java and Firebase.",
+    "Working through authentication, relational schemas, and row-level security taught me to plan structure and access rules before styling the screens. Right now I'm finishing RentDavao's core Android flows and open to internships or client projects where I can contribute to production software.",
   ],
   facts: [
     { label: "Based in", value: "Davao City, PH (UTC+8)" },
@@ -155,11 +157,12 @@ export const about: AboutFacts = {
 };
 
 export type StackItem = { name: string; primary?: boolean };
-export type StackGroup = { label: string; items: StackItem[] };
+export type StackGroup = { label: string; note: string; items: StackItem[] };
 
 export const stackRows: StackGroup[] = [
   {
     label: "Programming Languages",
+    note: "Type-safe application logic for web and native Android.",
     items: [
       { name: "TypeScript", primary: true },
       { name: "JavaScript", primary: true },
@@ -170,6 +173,7 @@ export const stackRows: StackGroup[] = [
   },
   {
     label: "Frontend",
+    note: "Server-rendered React interfaces, layout systems, and styling.",
     items: [
       { name: "Next.js", primary: true },
       { name: "React", primary: true },
@@ -178,6 +182,7 @@ export const stackRows: StackGroup[] = [
   },
   {
     label: "Backend & Databases",
+    note: "Relational schemas, row-level security, realtime sync, and server validation.",
     items: [
       { name: "Supabase", primary: true },
       { name: "PostgreSQL", primary: true },
@@ -187,6 +192,7 @@ export const stackRows: StackGroup[] = [
   },
   {
     label: "Tools & Workflow",
+    note: "Version control, local Android builds, automated tests, and deployments.",
     items: [
       { name: "Git" },
       { name: "GitHub" },
