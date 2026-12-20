@@ -1,54 +1,64 @@
 /* ==================================================================
-   DESIGN SYSTEM FOUNDATION — Andrei Sanchez Portfolio
-   Palette: Deep black #090909, layered dark surfaces (#111111 / #171717),
-   cool crisp off-white #F2F2F2, and controlled #E50920 accent.
-   Type: Host Grotesk (display, headings, body) + Martian Mono (data & code).
+   DESIGN SYSTEM FOUNDATION — Andrei Sanchez Portfolio (Phase 1)
+   Palette: Deep black #090909, obsidian surfaces (#111111 / #171717),
+   off-white #F2F2F2 / #FFFFFF, and restrained #E50920 signal accent.
+   Type: Host Grotesk (400 / 500 / 600) + Martian Mono (variable wdth).
+   Geometry: Swiss architectural hairlines & crisp 0–2px edges.
    ================================================================== */
 :root {
-  /* Color — Surfaces */
+  /* 1. Color — Surfaces & Foreground (WCAG AA verified on #090909 & #111111) */
   --bg: #090909;
   --surface: #111111;
   --surface-raised: #171717;
-  --ink: #090909;
-  --ink-2: #111111;
-  --paper: #F2F2F2;
   --white: #FFFFFF;
 
-  /* Color — Foreground & Hairlines (WCAG AA verified on #090909 & #111111) */
   --fg: #F2F2F2;
   --fg-strong: #FFFFFF;
   --fg-2: rgb(242 242 242 / .74);
   --fg-3: rgb(242 242 242 / .64);
-  --mute: var(--fg-2);
   --dim: rgb(242 242 242 / .42);
+
+  /* 2. Borders & Hairline Dividers */
   --line: rgb(242 242 242 / .11);
+  --line-frame: rgb(242 242 242 / .14);
   --line-strong: rgb(242 242 242 / .24);
   --line-hover: rgb(242 242 242 / .50);
+  --border-hairline: 1px solid var(--line);
+  --border-frame: 1px solid var(--line-frame);
+  --border-strong: 1px solid var(--line-strong);
 
-  /* Color — Controlled Signal Accent (never glowing, never beside the name) */
+  /* 3. Controlled Signal Accent (never glowing, never beside the name) */
   --red: #E50920;
   --red-text: #FF6B78; /* 6.8:1 on #111111 for small syntax/status labels */
 
-  /* Typography — Host Grotesk (editorial display & prose) + Martian Mono (condensed labels & code) */
+  /* 4. Typography Families & Optical Mono Widths */
   --sans: var(--hp-sans), "Helvetica Neue", Arial, sans-serif;
   --display: var(--hp-sans), "Helvetica Neue", Arial, sans-serif;
   --mono: var(--hp-mono), ui-monospace, Consolas, monospace;
-
-  /* Intentional role scale (desktop-to-mobile responsive, tracking floored at -0.034em) */
-  --text-display: clamp(44px, 6.6vw, 96px);
-  --text-h1: clamp(32px, 4.6vw, 50px);
-  --text-h2: clamp(22px, 2.4vw, 28px);
-  --text-h3: clamp(18px, 1.55vw, 22px);
-  --text-lead: clamp(17px, 1.7vw, 19.5px);
-  --text-body: 1rem; /* 16px readable floor on dark surfaces */
-  --text-sm: 14.5px;
-  --text-meta: 11px;
-
-  /* Mono optical width presets (uses Martian Mono variable wdth axis) */
   --mono-wdth-label: "wdth" 90;
   --mono-wdth-code: "wdth" 88;
 
-  /* Spacing Scale (4/8 grid + intentional asymmetric section rhythm) */
+  /* 5. Typography Role Scale (desktop-to-mobile responsive, tracking floor -0.034em) */
+  --text-display: clamp(44px, 6.6vw, 96px);
+  --text-plate: clamp(32px, 3.3vw, 50px);
+  --text-h1: clamp(32px, 4.4vw, 50px);
+  --text-h2: clamp(22px, 2.35vw, 30px);
+  --text-h3: clamp(18px, 1.55vw, 22px);
+  --text-lead: clamp(16.5px, 1.5vw, 19px);
+  --text-body: 1rem; /* 16px readable floor on dark surfaces */
+  --text-sm: 14.5px;
+  --text-caption: 13.5px;
+  --text-code: 12px;
+  --text-meta: 11px;
+
+  /* 6. Reading Measure Limits */
+  --measure-display: 28ch;
+  --measure-statement: 34ch;
+  --measure-lead: 44ch;
+  --measure-body: 64ch;
+  --measure: var(--measure-body);
+
+  /* 7. Spacing Scale (4/8 grid + consistent vertical section cadence) */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -59,22 +69,27 @@
   --sp-8: 64px;
   --sp-9: 88px;
   --sp-10: 104px;
+  --sec-gap: clamp(72px, 9.5vw, 136px);
+  --head-gap: clamp(32px, 4.2vw, 56px);
 
-  /* Radii — Architectural & restrained (no bubbly over-rounding) */
-  --r-xs: 4px;
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 12px;
+  /* 8. Architectural Radii (crisp 0–2px edges; pill reserved strictly for floating mobile control) */
+  --r-none: 0px;
+  --r-xs: 2px;
+  --r-sm: 2px;
+  --r-md: 2px;
+  --r-lg: 2px;
+  --r-pill: 999px;
 
-  /* Layout & Columns */
-  --col: 720px;
-  --col-wide: 820px;
-  --frame: var(--col-wide);
+  /* 9. Grid Containers & Horizontal Margins */
+  --container-editorial: 1440px;
+  --container-reading: 860px;
+  --frame: var(--container-reading);
+  --gutter: clamp(18px, 2.2vw, 28px);
+  --gut: var(--gutter);
+  --rail-clearance: 46px;
   --bar: 56px;
-  --gut: clamp(20px, 4vw, 28px);
-  --measure: 65ch;
 
-  /* Motion Curves & Durations — one cohesive motion language site-wide */
+  /* 10. Motion Curves & Durations — one cohesive motion language site-wide */
   --o: cubic-bezier(.16, 1, .3, 1);   /* expressive deceleration: reveals, moves, sweeps, zoom */
   --ui: cubic-bezier(.2, 0, 0, 1);    /* crisp UI state transitions: color, border, exits */
   --t-fast: 140ms;
@@ -103,7 +118,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 html {
   background: var(--bg);
   color-scheme: dark;
-  scroll-padding-top: calc(var(--bar) + var(--sp-4));
+  scroll-padding-top: calc(var(--bar) + var(--sp-5));
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -150,9 +165,12 @@ b, strong { font-weight: 600; color: var(--fg-strong); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ------------------------------------------------------------- typography */
-.t-meta {
-  font: 500 11.5px/1.45 var(--mono);
-  letter-spacing: .04em;
+/* Single unified editorial label voice shared by / (.hp-lbl) and /work/* (.t-meta). */
+.t-meta,
+.hp-lbl {
+  font: 500 var(--text-meta)/1.45 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
   font-variation-settings: var(--mono-wdth-label);
   font-variant-numeric: tabular-nums;
 }
@@ -187,8 +205,7 @@ b, strong { font-weight: 600; color: var(--fg-strong); }
   a:hover .arw-ne, a:hover .hp-arw-ne, button:hover .arw-ne, button:hover .hp-arw-ne { transform: translate(2px, -2px); }
 }
 
-/* Progressive child-level cascading scroll reveal (visible by default; waits only below fold via RevealObserver).
-   Keeping transform on children rather than the section itself preserves rock-solid hairline dividers & stacking contexts. */
+/* Progressive child-level cascading scroll reveal (visible by default; waits only below fold via RevealObserver). */
 [data-reveal="wait"] > * {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
@@ -202,7 +219,7 @@ b, strong { font-weight: 600; color: var(--fg-strong); }
 [data-reveal="in"] > :nth-child(3) { transition-delay: 140ms; }
 [data-reveal="in"] > :nth-child(4) { transition-delay: 200ms; }
 
-/* Sweep underline link (used in headers, hero links, section right-side actions). */
+/* Sweep underline link (used in headers, section actions, plate links). */
 .hp-u {
   position: relative;
   display: inline-flex;
@@ -227,20 +244,23 @@ b, strong { font-weight: 600; color: var(--fg-strong); }
 .hp-u:hover::after,
 .hp-u:focus-visible::after { transform: scaleX(1); }
 
-/* Primary & Secondary standardized buttons across / and /work/*. */
+/* Primary & Secondary Swiss architectural buttons across / and /work/*. */
 .btn,
 .hp-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 20px;
   border: 1px solid var(--fg);
   border-radius: var(--r-sm);
   background: var(--fg);
   color: var(--bg);
-  font: 600 var(--text-sm)/1 var(--sans);
+  font: 500 var(--text-meta)/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-variation-settings: var(--mono-wdth-label);
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--t-ui) var(--ui), color var(--t-ui) var(--ui), border-color var(--t-ui) var(--ui), transform var(--t-fast) var(--o);
@@ -254,7 +274,6 @@ b, strong { font-weight: 600; color: var(--fg-strong); }
   background: transparent;
   color: var(--fg);
   border-color: var(--line-strong);
-  font-weight: 500;
 }
 .hp-btn-o:hover {
   border-color: var(--fg-strong);
@@ -262,10 +281,10 @@ b, strong { font-weight: 600; color: var(--fg-strong); }
   color: var(--fg-strong);
 }
 
-/* Shared Contact block primitives (reused on / #contact and /work/* .cs-contact). */
+/* Shared Contact block primitives (reused on /work/* .cs-contact). */
 .hp-ct-note {
   margin: 0 0 var(--sp-4);
-  max-width: 54ch;
+  max-width: var(--measure-lead);
   font-size: var(--text-body);
   line-height: 1.66;
   color: var(--fg-2);

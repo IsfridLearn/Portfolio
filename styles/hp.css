@@ -10,11 +10,9 @@
 }
 
 .hp {
-  --tm-g: clamp(18px, 2.2vw, 28px);
-  --tm-max: 1440px;
-  --tm-rail-pad: 46px;
-  --sec-gap: clamp(72px, 9.5vw, 136px);
-  --head-gap: clamp(32px, 4.2vw, 56px);
+  --tm-g: var(--gutter);
+  --tm-max: var(--container-editorial);
+  --tm-rail-pad: var(--rail-clearance);
   --mx: -999px;
   --my: -999px;
   flex: 1;
@@ -28,13 +26,6 @@
 }
 html:has(.hp) { scroll-padding-top: calc(var(--bar) + var(--sp-5)); }
 .hp a { color: inherit; text-decoration: none; }
-.hp-lbl {
-  font: 500 var(--text-meta)/1.45 var(--mono);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  font-variation-settings: var(--mono-wdth-label);
-  font-variant-numeric: tabular-nums;
-}
 
 /* Subtle monochrome silver-white cursor spotlight on large display titles (zero rainbow). */
 @media (hover: hover) and (pointer: fine) {
@@ -250,7 +241,7 @@ html:has(.hp) { scroll-padding-top: calc(var(--bar) + var(--sp-5)); }
 .hp-beat-k { display: block; margin-bottom: 10px; color: var(--red-text); letter-spacing: .09em; }
 .hp-stage-bio {
   margin: 0;
-  max-width: 44ch;
+  max-width: var(--measure-lead);
   font-size: 15px;
   line-height: 1.64;
   letter-spacing: .005em;
@@ -416,8 +407,8 @@ html:has(.hp) { scroll-padding-top: calc(var(--bar) + var(--sp-5)); }
   gap: 9px;
   min-height: 44px;
   padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  border: var(--border-strong);
   background: rgb(14 14 16 / .90);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -637,7 +628,7 @@ html:has(.hp) { scroll-padding-top: calc(var(--bar) + var(--sp-5)); }
 
 .tm-plate-h3 {
   margin: clamp(24px, 2.8vw, 38px) 0 8px;
-  font: 500 clamp(32px, 3.3vw, 50px)/1.02 var(--sans);
+  font: 500 var(--text-plate)/1.02 var(--sans);
   letter-spacing: -.028em;
   color: var(--fg-strong);
   text-wrap: balance;
@@ -747,10 +738,10 @@ html:has(.hp) { scroll-padding-top: calc(var(--bar) + var(--sp-5)); }
   padding: 12px 12px 12px 8px;
   border-radius: var(--r-xs);
   background: #0b0b0c;
-  border: 1px solid var(--line);
+  border: var(--border-hairline);
   overflow: auto;
   max-height: 250px;
-  font: 400 12px/1.64 var(--mono);
+  font: 400 var(--text-code)/1.64 var(--mono);
   letter-spacing: 0;
   font-variation-settings: var(--mono-wdth-code);
   white-space: pre;
@@ -785,8 +776,8 @@ html:has(.hp) { scroll-padding-top: calc(var(--bar) + var(--sp-5)); }
   width: 76%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 3px;
-  border: 1px solid rgb(242 242 242 / .14);
+  border-radius: var(--r-sm);
+  border: var(--border-frame);
   background: #0b0b0d;
 }
 .tm-plate.is-flip .tm-media {
@@ -988,7 +979,7 @@ html:has(.hp) { scroll-padding-top: calc(var(--bar) + var(--sp-5)); }
 .tm-call span {
   display: block;
   margin-top: 4px;
-  font-size: 13.5px;
+  font-size: var(--text-caption);
   line-height: 1.48;
   color: rgb(242 242 242 / .68);
   text-wrap: pretty;
@@ -1134,8 +1125,8 @@ details.tm-w {
 .tm-w-spec {
   grid-column: 3 / 7;
   padding: 18px 20px;
-  border-radius: 3px;
-  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  border: var(--border-hairline);
   background: #0c0c0d;
   display: flex;
   flex-direction: column;
@@ -1202,7 +1193,7 @@ details.tm-w {
   min-width: 0;
 }
 .tm-about-big {
-  max-width: 34ch;
+  max-width: var(--measure-statement);
   margin: 0;
   font: 400 clamp(22px, 2.35vw, 34px)/1.28 var(--sans);
   letter-spacing: -.022em;
@@ -1414,8 +1405,8 @@ details.tm-w {
   grid-auto-columns: minmax(0, 1fr);
   gap: 3px;
   padding: var(--sp-4);
-  border-radius: 3px;
-  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  border: var(--border-hairline);
   background: var(--surface);
   content-visibility: auto;
   contain-intrinsic-size: auto 128px;
@@ -1489,8 +1480,8 @@ details.tm-w {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 3px;
-  border: 1px solid rgb(242 242 242 / .14);
+  border-radius: var(--r-sm);
+  border: var(--border-frame);
   background: var(--surface);
 }
 .hp-close-frame img {

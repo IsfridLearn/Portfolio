@@ -1685,17 +1685,45 @@ export function HeroCanvas({ progressRef, exitProgressRef, visibleRef }: HeroCan
     };
 
     const tick = (now: number) => {
-      rafId = window.requestAnimationFrame(tick);
-      if (!visibleRef.current || document.hidden || reducedMotion) return;
+      if (!visibleRef.current || document.hidden || reducedMotion) {
+        rafId = 0;
+        return;
+      }
       renderScene((now - t0) * 0.001);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    let wakeId = 0;
+    const ensureLoop = () => {
+      if (reducedMotion || rafId !== 0) return;
+      if (visibleRef.current && !document.hidden) {
+        lastT = (performance.now() - t0) * 0.001;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    // Defer wake by one rAF so HeroStage's scroll sync updates visibleRef.current first
+    const scheduleWake = () => {
+      if (reducedMotion || rafId !== 0 || wakeId !== 0) return;
+      wakeId = window.requestAnimationFrame(() => {
+        wakeId = 0;
+        ensureLoop();
+      });
     };
 
     renderScene(0);
-    if (!reducedMotion) rafId = window.requestAnimationFrame(tick);
+    ensureLoop();
+
+    window.addEventListener("scroll", scheduleWake, { passive: true });
+    window.addEventListener("resize", scheduleWake, { passive: true });
+    document.addEventListener("visibilitychange", scheduleWake);
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      window.cancelAnimationFrame(wakeId);
       ro.disconnect();
+      window.removeEventListener("scroll", scheduleWake);
+      window.removeEventListener("resize", scheduleWake);
+      document.removeEventListener("visibilitychange", scheduleWake);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("pointerdown", onPointerDown);
