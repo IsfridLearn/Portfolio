@@ -23,8 +23,9 @@ export default function WorkIndexPage() {
         <h1 className="index-title">All projects</h1>
       </header>
       <ul className="index-list">
-        {projects.map((project) => {
+        {projects.map((project, idx) => {
           const leadShot = project.shots[0];
+          const isLive = project.label === "Live";
           return (
             <li key={project.id}>
               <Link className="index-row" href={caseStudyHref(project)}>
@@ -35,7 +36,7 @@ export default function WorkIndexPage() {
                       alt={leadShot.alt}
                       width={leadShot.width}
                       height={leadShot.height}
-                      sizes="(max-width: 719px) 100vw, 220px"
+                      sizes="(max-width: 719px) 100vw, 240px"
                     />
                   ) : (
                     <div className="index-thumb-mark">
@@ -55,18 +56,20 @@ export default function WorkIndexPage() {
                 <div className="index-body">
                   <div className="index-top">
                     <span className="index-name" translate="no">
+                      <span className="index-num t-meta">0{idx + 1}</span>
                       {project.title}
                     </span>
                     <span className="index-meta t-meta">
-                      {project.category} · <b>{project.label}</b>
+                      <span className={isLive ? "index-dot" : "index-ring"} aria-hidden="true" />
+                      <span>
+                        {project.category} · <b>{project.label}</b>
+                      </span>
                     </span>
                   </div>
                   <p className="index-blurb">{project.blurb}</p>
                   <p className="index-call">{project.pitch.call}</p>
                   <div className="index-stack t-meta" translate="no">
-                    {project.stack.map((tool) => (
-                      <span key={tool}>{tool}</span>
-                    ))}
+                    [ {project.stack.join(" · ")} ]
                   </div>
                 </div>
 

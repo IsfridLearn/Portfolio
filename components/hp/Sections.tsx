@@ -3,40 +3,38 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { TemryshContact } from "@/components/hp/Contact";
 import { GithubGraph } from "@/components/hp/GithubGraph";
-import { WorkPlates, type MoreWorkItem, type PlateCallout, type WorkPlateData } from "@/components/hp/WorkPlates";
+import { WorkPlates, type MoreWorkItem, type PlateHighlight, type WorkPlateData } from "@/components/hp/WorkPlates";
 import { contact } from "@/data/contact";
 import { about, certificates, deck, footerLine, githubUser, stackRows, timeline } from "@/data/home";
 import { projects } from "@/data/projects";
 import { tintLines } from "@/lib/tint";
 
-// Verified architectural callouts anchored to real UI regions & engineering choices per project.
+// Verified architectural metadata & tailored presentation layout per project (zero invented facts).
 const PLATE_META: Record<
   string,
-  { year: string; subtitle: string; figCaption: string; callouts: PlateCallout[] }
+  {
+    year: string;
+    layout: WorkPlateData["layout"];
+    subtitle: string;
+    figCaption: string;
+    highlights: PlateHighlight[];
+  }
 > = {
   isfridia: {
     year: "Nov 2026",
+    layout: "flagship",
     subtitle: "Web app · Live · Solo full-stack",
-    figCaption: "Live interface — catalog, genres, and reading screens",
-    callouts: [
+    figCaption: "Catalog, comic details, and library screens",
+    highlights: [
       {
-        x: 68,
-        y: 16,
-        top: 6,
         title: "Split caching",
         body: "Public pages stay cached while bookmarks & progress load per signed-in reader.",
       },
       {
-        x: 34,
-        y: 44,
-        top: 38,
         title: "Official chapters",
         body: "MangaDex metadata links strictly to official publisher chapters.",
       },
       {
-        x: 56,
-        y: 74,
-        top: 70,
         title: "Row-level security",
         body: "Supabase RLS enforces visitor, reader, and admin visibility at the database layer.",
       },
@@ -44,27 +42,19 @@ const PLATE_META: Record<
   },
   dabashare: {
     year: "May 2026",
+    layout: "split-left",
     subtitle: "Web app · Live · Solo rebuild",
-    figCaption: "Live landing & authentication screens for Davao City students",
-    callouts: [
+    figCaption: "Live landing & sign-in screens for Davao City students",
+    highlights: [
       {
-        x: 36,
-        y: 26,
-        top: 8,
         title: "DB-side matching",
         body: "Matching runs in PostgreSQL and explains every study-partner suggestion.",
       },
       {
-        x: 24,
-        y: 58,
-        top: 42,
         title: "Realtime messaging",
         body: "Supabase postgres_changes delivers live chat while forms work without JS.",
       },
       {
-        x: 42,
-        y: 82,
-        top: 74,
         title: "RLS privacy rules",
         body: "Database access rules ensure blocked students never see each other.",
       },
@@ -72,27 +62,19 @@ const PLATE_META: Record<
   },
   rentdavao: {
     year: "Nov 2026",
+    layout: "split-right",
     subtitle: "Android app · In development · Solo",
-    figCaption: "System topology — Java client, on-device compression, Firebase Realtime DB",
-    callouts: [
+    figCaption: "Java client, on-device compression, Firebase Realtime DB",
+    highlights: [
       {
-        x: 22,
-        y: 48,
-        top: 8,
         title: "Feature modules",
         body: "Activities & fragments grouped cleanly by sign-in, listings, tabs, and profile.",
       },
       {
-        x: 50,
-        y: 52,
-        top: 42,
         title: "On-device shrink",
         body: "Listing photos compress locally before encoding right into each record.",
       },
       {
-        x: 82,
-        y: 66,
-        top: 74,
         title: "Live RTDB sync",
         body: "Firebase Realtime Database pushes new and edited listings without refresh.",
       },
@@ -218,20 +200,24 @@ export function Projects() {
     const startLine = startMatch ? Number(startMatch[0]) : 1;
     const meta = PLATE_META[project.id] ?? {
       year: "2026",
+      layout: "split-left" as const,
       subtitle: `${project.category} · ${project.label}`,
       figCaption: project.title,
-      callouts: [],
+      highlights: [],
     };
     return {
       id: project.id,
       num: `0${idx + 1}`,
       year: meta.year,
+      layout: meta.layout,
       title: project.title,
       subtitle: meta.subtitle,
       category: project.category,
       live,
       lead: line,
       why: project.why,
+      pitchCall: project.pitch.call,
+      statusNote: project.pitch.now,
       role: project.role,
       choices: project.choices,
       stack: project.stack,
@@ -241,7 +227,7 @@ export function Projects() {
       site: project.href,
       source: project.source,
       figCaption: meta.figCaption,
-      callouts: meta.callouts,
+      highlights: meta.highlights,
       code: {
         file: source.file,
         lines: source.lines,

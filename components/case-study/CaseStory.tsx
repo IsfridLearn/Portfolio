@@ -32,6 +32,10 @@ function Chapter({ n, children, sub }: { n: number; children: ReactNode; sub?: s
   return (
     <section id={id} className="ch" aria-labelledby={`${id}-title`} data-reveal="">
       <div className="ch-head">
+        <span className="ch-idx t-meta" aria-hidden="true">
+          <i />
+          <span>0{n + 1} / 04</span>
+        </span>
         <h2 id={`${id}-title`} className="ch-title">
           {title}
         </h2>
@@ -122,17 +126,21 @@ export function CaseStory({ id }: { id: string }) {
         </dl>
 
         <nav className="cv-chapters" aria-label="Chapters">
-          {CHAPTERS.map((chapter) => (
+          {CHAPTERS.map((chapter, idx) => (
             <a key={chapter.id} href={`#${chapter.id}`}>
+              <span>0{idx + 1}</span>
               {chapter.title}
             </a>
           ))}
         </nav>
 
         {story.lead ? (
-          <div className="cv-lead">
-            <ContentImage image={story.lead} sizes="(max-width: 899px) 100vw, 820px" preload />
-          </div>
+          <figure className="cv-lead">
+            <div className="cv-lead-frame">
+              <ContentImage image={story.lead} sizes="(max-width: 960px) 100vw, 960px" preload />
+            </div>
+            <figcaption className="t-meta">Fig. 01 — {story.lead.caption}</figcaption>
+          </figure>
         ) : (
           project.cover.kind === "logo" && (
             <div className="cv-art">
